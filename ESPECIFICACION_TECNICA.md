@@ -403,3 +403,13 @@ La página no puede usar el micrófono (restricción del entorno), así que: la 
 - **Tablero de equipo** (ya en el modelo desde v0.4): ahora también en el CRM funcional. Se activa en Ajustes eligiendo plantilla (ciclo completo: cazador → consultor → closer → granjero; o calle + backoffice) y solo se muestra si hay al menos dos papeles distintos asignados. Al cambiar de etapa una oportunidad, su tarjeta pasa a la columna correspondiente y al compañero de ese papel con menos carga, que recibe una tarea «Tarjeta recibida». Reasignación manual dentro del mismo papel. Aviso de tarjeta atascada al superar el plazo de la columna.
 - **Resumen de la reunión como documento del cliente**: cada resumen revisado (grabación propia, Plaud o nota importada) se guarda como documento del cliente y se adjunta a sus tarjetas activas del tablero; viaja con la tarjeta en los traspasos, se ve en la ficha del cliente y se puede descargar como archivo. La supresión RGPD limpia también estos documentos.
 - Pruebas: `pruebas/test_grabaciones.py` (37 comprobaciones, incluido el traspaso cazador → closer con el resumen adjunto).
+
+## 22. Agenda: vistas diaria, semanal y mensual
+
+- Selector Día / Semana / Mes, con navegación anterior / siguiente y «Hoy».
+- **Día:** franjas de 7:00 a 21:00 con las citas en su hora y las tareas del día arriba.
+- **Semana:** lunes a domingo en columnas (en el móvil, días apilados); el día de hoy resaltado; pulsar un día abre su vista diaria.
+- **Mes:** calendario con las dos primeras citas de cada día y el número del resto (en el móvil, un indicador con el número de citas); pulsar un día abre su vista diaria.
+- **Preferencia por usuario:** la vista elegida se guarda en el perfil de la persona y se aplica en todos sus dispositivos (PC y móvil); por defecto, semanal.
+- Colores por tipo (visita, llamada, reunión o videollamada, tarea); detalle de cada cita con acceso a la videollamada, «Hecho», ver cliente y el recordatorio de grabar.
+- **Mandos:** selector «Agenda de»: la mía, todo el equipo o una persona concreta.

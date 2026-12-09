@@ -90,6 +90,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{font-size:12px;color:var(--mut);font-weight:600}
 .small{font-size:12px;color:var(--mut)}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.semana .dia{min-height:220px;padding:8px;gap:6px}
+.dia.hoy,.celda.hoy{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.diah{border:0;background:none;display:flex;gap:6px;align-items:center;padding:2px;font-size:13px;text-transform:capitalize;text-align:left}
+.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.celda{border:1px solid var(--line);border-radius:8px;background:var(--sf);min-height:92px;padding:4px 5px;display:flex;flex-direction:column;gap:2px;align-items:stretch;text-align:left;font-size:13px;position:relative}
+.mini{display:block;font-size:11px;line-height:1.25;border-left:3px solid;padding-left:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.punto{display:none}
 .bnav{display:none}
 @media(max-width:800px){
 .app{grid-template-columns:minmax(0,1fr)}
@@ -105,6 +113,11 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .bnav svg{width:22px;height:22px}
 .line{grid-template-columns:minmax(0,1fr) 60px 84px;}
 .line .dto{grid-column:1/3}
+.semana{grid-template-columns:minmax(0,1fr)}
+.semana .dia{min-height:0}
+.celda{min-height:52px;align-items:center;padding:4px 2px}
+.celda .mini,.celda .small{display:none}
+.celda .punto{display:inline-block;background:var(--acc);color:var(--accink);border-radius:999px;font-size:10px;font-weight:700;padding:0 6px}
 .funnel{grid-auto-flow:row;grid-auto-columns:auto;overflow-x:visible}
 .col .empty{padding:2px 4px}
 }
@@ -298,14 +311,42 @@ function prevision(os){
   return {prob, total, aprendida};
 }
 
+const VISTAS_AG = [['dia','Día'],['semana','Semana'],['mes','Mes']];
+const vistaAg = () => S.vistaAg || yo()?.vistaAgenda || (()=>{ try{ return localStorage.getItem('vistaAgenda'); }catch(e){ return null; } })() || 'semana';
+const lunes = d => { const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
+const dISO = d => hoyISO2(d);
+const TIPO_COL = {visita:'var(--warn)', llamada:'var(--mut)', reunion:'var(--acc)', video:'var(--acc)', tarea:'var(--ok)'};
+function agFiltrados(){ const quien = S.agQuien || 'mia'; return S.ag.filter(e=>e.inicio && visible(e.ownerId) && !e.cancelado && (quien==='equipo' && esMando() ? true : quien!=='mia' && esMando() ? e.ownerId===quien : (!yo() || e.ownerId===yo().id))); }
+function chipCita(e, corto){ const cli=S.cli.find(c=>c.id===e.clienteId); const hora=e.inicio&&e.inicio.length>10?e.inicio.slice(11,16):''; return `<button class="opp" data-act="verCita" data-id="${h(e.id)}" style="padding:6px 8px;gap:2px;border-left:4px solid ${TIPO_COL[e.tipo]||'var(--acc)'};${e.hecho?'opacity:.55;':''}"><span class="small num">${hora||'tarea'}${esMando()&&S.agQuien==='equipo'?' · '+h(nombre(e.ownerId)):''}</span><b style="font-size:13px;line-height:1.25">${h(e.titulo)}</b>${corto?'':`<span class="small">${h(cli?.nombre||'')}</span>`}</button>`; }
 function vAgenda(){
-  const desde = new Date(); desde.setHours(0,0,0,0);
-  const es = S.ag.filter(e=>visible(e.ownerId) && !e.hecho && new Date(e.inicio) >= new Date(desde.getTime()-7*864e5)).sort((a,b)=>a.inicio<b.inicio?-1:1);
-  const dias = {}; es.forEach(e => (dias[(e.inicio||'').slice(0,10)] ||= []).push(e));
-  return `<div class="bar"><div><h1>Agenda</h1><div class="sub">Citas, llamadas, videollamadas y tareas pendientes</div></div><button class="btn p" data-act="nuevaCita">Nueva cita</button></div>
-  ${Object.keys(dias).length ? Object.entries(dias).map(([d,xs])=>`<section class="card"><h2>${d===hoyISO()?'Hoy':h(new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))}</h2><div class="list">${xs.map(itemCita).join('')}</div></section>`).join('') : '<section class="card"><div class="empty">No hay nada pendiente en la agenda.</div></section>'}`;
+  const v = vistaAg(); const ref = new Date(S.agRef || hoyISO()+'T12:00'); const es = agFiltrados(); const hoy=hoyISO();
+  const porDia = {}; es.forEach(e => (porDia[(e.inicio||'').slice(0,10)] ||= []).push(e)); Object.values(porDia).forEach(xs=>xs.sort((a,b)=>a.inicio<b.inicio?-1:1));
+  let titulo, cuerpo;
+  if (v==='dia'){
+    const d=dISO(ref); const xs=porDia[d]||[]; const tareas=xs.filter(e=>e.inicio.length<=10); const citas=xs.filter(e=>e.inicio.length>10);
+    titulo = ref.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const horas=[...Array(14)].map((_,k)=>k+7);
+    cuerpo = `<section class="card">${tareas.length?`<h3>Tareas del día</h3><div class="list">${tareas.map(itemCita).join('')}</div>`:''}
+      <div style="display:grid;grid-template-columns:52px minmax(0,1fr);">${horas.map(hh=>{ const en=citas.filter(e=>+e.inicio.slice(11,13)===hh); return `<span class="small num" style="padding:8px 0;border-top:1px solid var(--line)">${pad(hh)}:00</span><div style="padding:6px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:40px">${en.map(e=>chipCita(e,false)).join('')}</div>`; }).join('')}</div>
+      ${citas.filter(e=>+e.inicio.slice(11,13)<7||+e.inicio.slice(11,13)>20).length?`<div class="small">Fuera de 7:00–21:00: ${citas.filter(e=>+e.inicio.slice(11,13)<7||+e.inicio.slice(11,13)>20).length}</div>`:''}</section>`;
+  } else if (v==='semana'){
+    const l=lunes(ref); const dias=[...Array(7)].map((_,k)=>{ const x=new Date(l); x.setDate(l.getDate()+k); return x; });
+    titulo = `Semana del ${dias[0].toLocaleDateString('es-ES',{day:'numeric',month:'long'})} al ${dias[6].toLocaleDateString('es-ES',{day:'numeric',month:'long'})}`;
+    cuerpo = `<div class="semana">${dias.map(x=>{ const d=dISO(x); const xs=porDia[d]||[]; return `<section class="col dia ${d===hoy?'hoy':''}" aria-label="${h(x.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'}))}"><button class="diah" data-act="irDia" data-d="${d}"><b>${h(x.toLocaleDateString('es-ES',{weekday:'short'}))}</b> <span class="num">${x.getDate()}</span>${xs.length?`<span class="chip mut">${xs.length}</span>`:''}</button>${xs.map(e=>chipCita(e,true)).join('') || '<div class="empty" style="padding:2px">—</div>'}</section>`; }).join('')}</div>`;
+  } else {
+    const p1=new Date(ref.getFullYear(), ref.getMonth(), 1); const ini=lunes(p1); const celdas=[...Array(42)].map((_,k)=>{ const x=new Date(ini); x.setDate(ini.getDate()+k); return x; });
+    const filas = celdas[35].getMonth()===ref.getMonth() ? 6 : 5;
+    titulo = ref.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+    cuerpo = `<section class="card" style="padding:10px"><div class="mes">${['L','M','X','J','V','S','D'].map(d=>`<span class="small" style="text-align:center;font-weight:600">${d}</span>`).join('')}${celdas.slice(0,filas*7).map(x=>{ const d=dISO(x); const xs=porDia[d]||[]; const fuera=x.getMonth()!==ref.getMonth(); return `<button class="celda ${d===hoy?'hoy':''}" data-act="irDia" data-d="${d}" style="${fuera?'opacity:.45':''}" aria-label="${h(x.toLocaleDateString('es-ES',{day:'numeric',month:'long'}))}: ${xs.length} citas"><span class="num">${x.getDate()}</span>${xs.slice(0,2).map(e=>`<span class="mini" style="border-color:${TIPO_COL[e.tipo]||'var(--acc)'}">${h((e.inicio.length>10?e.inicio.slice(11,16)+' ':'')+e.titulo)}</span>`).join('')}${xs.length>2?`<span class="small">+${xs.length-2}</span>`:''}${xs.length?`<span class="punto">${xs.length}</span>`:''}</button>`; }).join('')}</div></section>`;
+  }
+  const quien = esMando() ? `<label class="f" style="min-width:180px">Agenda de<select id="agQuien"><option value="mia" ${(!S.agQuien||S.agQuien==='mia')?'selected':''}>La mía</option><option value="equipo" ${S.agQuien==='equipo'?'selected':''}>Todo el equipo</option>${S.eq.filter(m=>m.id!==yo()?.id).map(m=>`<option value="${h(m.id)}" ${S.agQuien===m.id?'selected':''}>${h(m.nombre)}</option>`).join('')}</select></label>` : '';
+  return `<div class="bar"><div><h1>Agenda</h1><div class="sub" style="text-transform:none">${h(titulo.charAt(0).toUpperCase()+titulo.slice(1))}</div></div><button class="btn p" data-act="nuevaCita">Nueva cita</button></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="tabs" role="group" aria-label="Vista de la agenda">${VISTAS_AG.map(([k,t])=>`<button data-act="vistaAg" data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>
+    <div class="row"><button class="btn s" data-act="agMover" data-n="-1" aria-label="Anterior">‹</button><button class="btn s" data-act="agHoy">Hoy</button><button class="btn s" data-act="agMover" data-n="1" aria-label="Siguiente">›</button></div>
+    ${quien}
+  </div>${cuerpo}`;
 }
-
 function itemPre(p){ const c=S.cli.find(x=>x.id===p.clienteId); const est={borrador:['mut','Borrador'],pendiente_aprobacion:['warn','Pendiente de valoración'],listo:['','Listo para enviar'],enviado:['','Enviado'],aceptado:['ok','Aceptado'],rechazado:['err','Rechazado'],caducado:['mut','Caducado']}[p.estado]||['mut',p.estado]; return `<button class="it" data-act="verPre" data-id="${h(p.id)}"><span class="t"><b>${h(p.numero)} · ${h(c?.nombre||'')}</b><span>${h(nombre(p.ownerId))} · ${fFecha(p.creado)}</span></span><span class="chip ${est[0]}">${est[1]}</span><span class="num">${eur(totales(p).total)}</span></button>`; }
 function vPresupuestos(){
   if (S.sel) return vPre(S.sel);
@@ -468,6 +509,11 @@ const A = {
   async guardarAj(){ const f=document.getElementById('aLogo').files[0]; let logo = cfg().marca?.logo || ''; if(f){ const as = await claude.use('assets'); if(!as){ toast('No se pueden subir imágenes desde esta vista'); } else { try{ const r = await as.upload(f); logo = r.url; }catch(e){ toast('No se pudo subir el logo'); } } } const bot = legible(document.getElementById('aBot').value); await put('config','empresa',{...cfg(), empresa:document.getElementById('aEmp').value, modoVenta:document.getElementById('aModo').value, margenMinimo:+document.getElementById('aMar').value, marca:{...(cfg().marca||{}), cabecera:document.getElementById('aCab').value, boton:bot, logo}}); toast('Guardado'); },
   async guardarNiv(){ const n={}; ['comercial','mando','director'].forEach(r=>n[r]={dto:+document.getElementById(`n_${r}_d`).value, importe:+document.getElementById(`n_${r}_i`).value}); await put('config','empresa',{...cfg(), niveles:{...(cfg().niveles||{}), ...n}}); toast('Niveles guardados'); },
   nuevoMiembro(){ editarMiembro({}); },
+  async vistaAg(el){ S.vistaAg=el.dataset.v; try{ localStorage.setItem('vistaAgenda', el.dataset.v); }catch(e){} render(); if(yo()) { try{ await S.db.collection('equipo').doc(yo().id).update({vistaAgenda:el.dataset.v}); }catch(e){} } },
+  agMover(el){ const n=+el.dataset.n; const v=vistaAg(); const r=new Date(S.agRef||hoyISO()+'T12:00'); if(v==='dia') r.setDate(r.getDate()+n); else if(v==='semana') r.setDate(r.getDate()+7*n); else { r.setDate(1); r.setMonth(r.getMonth()+n); } S.agRef=dISO(r)+'T12:00'; render(); },
+  agHoy(){ S.agRef=null; render(); },
+  irDia(el){ S.agRef=el.dataset.d+'T12:00'; S.vistaAg='dia'; render(); },
+  verCita(el){ const e=S.ag.find(x=>x.id===el.dataset.id); const cli=S.cli.find(c=>c.id===e.clienteId); openDlg(`<h2>${h(e.titulo)}</h2><div class="small">${fFecha(e.inicio)} · ${h(e.tipo||'')} · ${h(nombre(e.ownerId))}</div>${cli?`<div>${h(cli.nombre)}</div>`:''}${e.tipo&&e.tipo!=='tarea'?'<div class="note">Recuerda grabar la reunión y avisar a los asistentes.</div>':''}<div class="row">${e.enlace&&/^https:\/\//.test(e.enlace)?`<a class="btn p" href="${h(e.enlace)}" target="_blank" rel="noopener">Entrar a la videollamada</a>`:''}${!e.hecho?`<button class="btn" data-act="hecho" data-id="${h(e.id)}" data-close="1">Hecho</button>`:''}${cli?`<button class="btn" data-act="verCli" data-id="${h(cli.id)}" data-close="1">Ver cliente</button>`:''}<button class="btn" data-close="1">Cerrar</button></div>`); },
   tarjeta(el){ const o=S.opp.find(x=>x.id===el.dataset.id); const col=colDe(o.etapa); const c=S.cli.find(x=>x.id===o.clienteId); const gente=col?S.eq.filter(m=>m.rolEquipo===col[2]):[];
     openDlg(`<h2>${h(c?.nombre||'')} · ${eur(o.importe)}</h2><div class="small">${h(col?col[1]:'')} · responsable: ${h(o.asignadoId?nombre(o.asignadoId):'sin asignar')} · cliente de ${h(nombre(o.ownerId))}</div>
     <div class="row">${ETAPAS.map(([k,t])=>`<button class="btn ${k===o.etapa?'p':''}" data-act="aEtapa" data-id="${h(o.id)}" data-e="${k}">${t}</button>`).join('')}<button class="btn p" data-act="ganar" data-id="${h(o.id)}">Ganada</button><button class="btn" data-act="perder" data-id="${h(o.id)}">Perdida</button></div>
@@ -524,6 +570,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el=e.target;
   if (el.dataset.l!=null && S.draft){ const l=S.draft.lineas[+el.dataset.l]; const k=el.dataset.k; l[k] = k==='especial'?el.checked : k==='concepto'?el.value : +el.value; if(k==='concepto'){ const p=(cfg().catalogo||[]).find(x=>x.nombre===el.value); if(p){ l.precio=p.precio; l.coste=p.coste||0; } } render(); }
+  if (el.id==='agQuien'){ S.agQuien=el.value; render(); }
   if (el.id==='pCli' && S.draft){ S.draft.clienteId=el.value; render(); }
 });
 addEventListener('hashchange', ()=>{ closeDlg(); const v=location.hash.slice(1); if(VR[v] && v!==S.view){ S.view=v; S.sel=null; render(); } });
