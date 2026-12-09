@@ -1,0 +1,246 @@
+{
+  "ciclo": 3,
+  "version_modelo": "0.3",
+  "incidencias": [
+    {
+      "id": "TWIN-FP-RUIDO",
+      "severidad": "alta",
+      "area": "twin",
+      "canal": "pc",
+      "titulo": "Alertas del Twin por ruido estadístico (indicadores con pocos datos en la ventana)",
+      "detalle": "Un comercial que cumple recibe alertas por variaciones normales: falta muestra mínima y confirmación sostenida.",
+      "ejemplo": "Comercial Málaga · visitas_mes · 2027-06-05 · real 4.77 vs esperado 12.56",
+      "ocurrencias": 1
+    },
+    {
+      "id": "LEAD-SLA",
+      "severidad": "media",
+      "area": "leads",
+      "canal": "móvil",
+      "titulo": "Aviso de lead sin atender incorrecto (falta o sobra)",
+      "detalle": "4 leads",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "TWIN-NO-DETECTA-seguimiento_5d_pct",
+      "severidad": "media",
+      "area": "twin",
+      "canal": "pc",
+      "titulo": "El Twin no detecta una desviación real en «seguimiento_5d_pct»",
+      "detalle": "Comercial Málaga desde 2027-01-01",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ajustes_empresa-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ajustes de empresa, plan e integraciones (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-alta_usuario_dna-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Alta de usuario + vínculo DNA (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-coaching_comercial-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Coaching y retos del comercial (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ficha_cliente-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ficha de cliente (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-okr-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: OKR (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-panel_direccion-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Panel de dirección (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-tablero_equipo-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Tablero de equipo (tipo Trello) (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-tablero_equipo-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Tablero de equipo (tipo Trello) (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    }
+  ],
+  "resumen": {
+    "alta": 1,
+    "media": 2,
+    "baja": 16
+  },
+  "metricas": {
+    "leads_web": 276,
+    "acciones_pc": 11986,
+    "acciones_móvil": 17340,
+    "seg_denegado_ok": 251,
+    "seg_director_ok": 251,
+    "seg_multiempresa_ok": 251,
+    "seg_rol_ok": 251,
+    "wa_mensajes": 1279,
+    "wa_eventos": 1187,
+    "wa_confirmacion_boton": 797,
+    "wa_audio_rechazado_amable": 92,
+    "wa_abandonadas": 63,
+    "wa_aclaraciones": 42,
+    "twin_alertas": 7,
+    "twin_alertas_correctas": 6,
+    "twin_falsas_alarmas": 1,
+    "okr_individual_bloqueado_plan": 1,
+    "segundos_simulacion": 5.7,
+    "alarmas_total": 1066,
+    "traspasos_Distribuciones Norte": 433,
+    "traspasos_Reformas Levante": 452,
+    "avisos_sla": 414,
+    "leads_sla_avisos": 269,
+    "eventos": 1066,
+    "oportunidades": 1586,
+    "actividades": 26260,
+    "clientes": 1500
+  },
+  "latencia_p95_ms": {
+    "run_alarms": 0.0,
+    "run_reports": 0.0,
+    "run_automations": 0.28,
+    "web_lead": 0.04,
+    "twin_daily": 5.06,
+    "recompute_krs": 10.61,
+    "log_activity": 0.0,
+    "create_account": 0.16,
+    "create_contact": 0.01,
+    "create_deal": 0.05,
+    "create_task": 0.0,
+    "move_deal": 0.04,
+    "wa_inbound": 0.88,
+    "complete_task": 0.0
+  }
+}

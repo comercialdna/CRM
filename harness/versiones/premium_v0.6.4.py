@@ -1,0 +1,230 @@
+"""Funciones v0.6: agenda premium (reservas, disponibilidad), llamadas con grabación y resumen,
+secuencias de email y asistente de IA sobre los datos del CRM.
+
+Se añaden a la clase CRM al final de model.py.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date, datetime, time, timedelta
+
+RESERVA_HORARIO = (9, 19)          # franja que se ofrece a clientes externos
+RESERVA_ANTELACION = timedelta(hours=2)
+RESERVA_BUFFER = timedelta(minutes=15)
+RETENCION_GRABACIONES = timedelta(days=90)
+EMAIL_HORARIO = (9, 19)
+
+
+class PremiumMixin:
+    # ------------------------------------------------------------ disponibilidad y reservas
+    def _busy(self, user_id, desde, hasta):
+        return [(e["inicio"], e["fin"]) for e in self.t["events"].values()
+                if e["user_id"] == user_id and e.get("estado", "programada") == "programada"
+                and e["inicio"] < hasta and e["fin"] > desde]
+
+    def availability(self, user, desde, dias, duracion, now):
+        """Huecos libres para clientes: laborables, sin festivos ni ausencias, franja 9-19, con margen entre citas."""
+        from .model import UTC
+        tz = self.tz(user["tenant_id"])
+        slots = []
+        for k in range(dias):
+            d = desde + timedelta(days=k)
+            if d.weekday() >= 5 or d in self.holidays[user["tenant_id"]] or self.is_absent(user, d):
+                continue
+            day0 = datetime.combine(d, time(0)).replace(tzinfo=tz).astimezone(UTC)
+            ocupado = self._busy(user["id"], day0, day0 + timedelta(days=1, hours=2))
+            for m in range(RESERVA_HORARIO[0] * 60, RESERVA_HORARIO[1] * 60 - duracion + 1, 30):
+                ini = datetime.combine(d, time(m // 60, m % 60)).replace(tzinfo=tz).astimezone(UTC)
+                fin = ini + timedelta(minutes=duracion)
+                if ini < now + RESERVA_ANTELACION:
+                    continue
+                if any(ini < b + RESERVA_BUFFER and a < fin + RESERVA_BUFFER for a, b in ocupado):
+                    continue
+                slots.append(ini)
+        return slots
+
+    def create_booking_page(self, actor, duracion=30, dias=14, video=True):
+        self.require(actor["tenant_id"], "reservas")
+        token = f"rsv-{next(self._ids)}"
+        self.t["booking_pages"][token] = {"id": token, "tenant_id": actor["tenant_id"], "user_id": actor["id"],
+                                          "duracion": duracion, "dias": dias, "video": video, "activa": True}
+        return token
+
+    def booking_slots(self, token, now):
+        pg = self.t["booking_pages"][token]
+        u = self.t["users"][pg["user_id"]]
+        hoy = self.local(u["tenant_id"], now).date()
+        return self.availability(u, hoy, pg["dias"], pg["duracion"], now)
+
+    def book_slot(self, token, inicio_utc, cliente, now):
+        from .model import CRMError
+        pg = self.t["booking_pages"].get(token)
+        if not pg or not pg["activa"] or not self.t["users"][pg["user_id"]]["activo"]:
+            raise CRMError("Página de reservas no disponible")
+        if inicio_utc not in set(self.booking_slots(token, now)):
+            raise CRMError("Ese hueco ya no está disponible")
+        u = self.t["users"][pg["user_id"]]
+        loc = self.local(u["tenant_id"], inicio_utc).replace(tzinfo=None)
+        ev = self.create_event(u, f"Reunión con {cliente['nombre']}", loc, pg["duracion"], now, tipo="reunion",
+                               video=pg["video"], invitados=[cliente["email"]], origen="reserva",
+                               contact_id=cliente.get("contact_id"), recordar_cliente=True)
+        enlace = f" Enlace: {ev['video']['unirse']}" if ev.get("video") else ""
+        self.outbox.append({"tenant_id": u["tenant_id"], "user_id": None, "canal": "email", "tipo": "confirmacion_reserva",
+                            "texto": f"Cita confirmada el {self.local(u['tenant_id'], ev['inicio']):%d/%m %H:%M}.{enlace}",
+                            "ts": now, "phone": None, "ref": ev["id"], "email": cliente["email"]})
+        self._send(u["tenant_id"], u["id"], "push", f"Nueva reserva: {cliente['nombre']}", now, tipo="reserva", ref=ev["id"])
+        return ev
+
+    def free_busy(self, actor, user_id, desde, hasta):
+        """Agenda del equipo: los compañeros ven ocupado/libre; el propio usuario y dirección ven el detalle."""
+        from .model import PermissionDenied
+        u = self._get("users", user_id)
+        if u["tenant_id"] != actor["tenant_id"]:
+            raise PermissionDenied("agenda")
+        detalle = actor["id"] == user_id or actor["rol"] in ("director", "admin_empresa") or u.get("manager_id") == actor["id"]
+        out = []
+        for e in self.t["events"].values():
+            if e["user_id"] == user_id and e.get("estado", "programada") == "programada" and e["inicio"] < hasta and e["fin"] > desde:
+                out.append({"inicio": e["inicio"], "fin": e["fin"], **({"titulo": e["titulo"], "video": e.get("video")} if detalle else {"titulo": "Ocupado"})})
+        return sorted(out, key=lambda x: x["inicio"])
+
+    # ------------------------------------------------------------ llamadas
+    def update_contact(self, actor, contact_id, **campos):
+        con = self._get("contacts", contact_id)
+        self.get_account(actor, con["account_id"])
+        for k in ("email", "whatsapp_optin", "telefono"):
+            if k in campos:
+                con[k] = campos[k]
+        return con
+
+    @staticmethod
+    def _summarize(texto):
+        frases = [f.strip() for f in re.split(r"(?<=[.!?])\s+", texto) if f.strip()]
+        comp = [f for f in frases if re.search(r"\b(enviar|mandar|llamar|presupuesto|reuni[oó]n|visita|demo)\b", f, re.I)]
+        return " ".join(frases[:2]), comp
+
+    def call(self, actor, contact_id, now, duracion_s, acepta_grabacion, transcripcion=None):
+        """Llamada desde el CRM: siempre se reproduce el aviso legal; solo se graba si el cliente lo acepta.
+        El resumen se hace sobre el contenido; nunca se analiza la voz ni las emociones (AI Act)."""
+        self.require(actor["tenant_id"], "llamadas")
+        con = self._get("contacts", contact_id)
+        acc = self.get_account(actor, con["account_id"])
+        grabada = bool(acepta_grabacion)
+        resumen, compromisos = self._summarize(transcripcion) if grabada and transcripcion else (None, [])
+        act = self.log_activity(actor, "llamada", now, account_id=acc["id"], contact_id=contact_id, origen="telefonia",
+                                resumen=resumen or "Llamada sin grabación")
+        return self._new("calls", tenant_id=actor["tenant_id"], user_id=actor["id"], contact_id=contact_id,
+                         activity_id=act["id"], ts=now, duracion_s=duracion_s, aviso_grabacion=True, grabada=grabada,
+                         grabacion=f"rec://{act['id']}" if grabada else None,
+                         transcripcion=transcripcion if grabada else None, resumen=resumen,
+                         compromisos_propuestos=compromisos, purgada=None)
+
+    def _purge_recordings(self, now):
+        for c in self.t["calls"].values():
+            if c["grabada"] and not c["purgada"] and now - c["ts"] > RETENCION_GRABACIONES:
+                c.update(grabacion=None, transcripcion=None, purgada=now)  # el resumen queda en la ficha
+
+    # ------------------------------------------------------------ secuencias de email
+    def create_sequence(self, actor, nombre, pasos):
+        self.require(actor["tenant_id"], "secuencias_email")
+        return self._new("sequences", tenant_id=actor["tenant_id"], nombre=nombre, pasos=list(pasos), autor=actor["id"])
+
+    def enroll(self, actor, contact_id, seq_id, now):
+        from .model import CRMError
+        con = self._get("contacts", contact_id)
+        self.get_account(actor, con["account_id"])
+        if not con.get("email"):
+            raise CRMError("El contacto no tiene email")
+        if con.get("baja_comercial") or con.get("suprimido"):
+            raise CRMError("El contacto se dio de baja de comunicaciones comerciales")
+        if any(e["contact_id"] == contact_id and e["estado"] == "activa" for e in self.t["enrollments"].values()):
+            raise CRMError("Ya está en una secuencia activa")
+        seq = self._get("sequences", seq_id)
+        return self._new("enrollments", tenant_id=con["tenant_id"], contact_id=contact_id, seq_id=seq_id, user_id=actor["id"],
+                         paso=0, estado="activa", inicio=now, proximo=now + timedelta(days=seq["pasos"][0]["dias"]))
+
+    def email_inbound(self, contact_id, now, tipo="respuesta"):
+        con = self._get("contacts", contact_id)
+        if tipo == "baja":
+            con["baja_comercial"] = now
+        for e in self.t["enrollments"].values():
+            if e["contact_id"] == contact_id and e["estado"] == "activa":
+                e["estado"] = "baja" if tipo == "baja" else "respondida"
+                e["fin"] = now
+                if tipo == "respuesta":
+                    self._send(e["tenant_id"], e["user_id"], "push", f"{con['nombre']} ha respondido a tu secuencia", now, tipo="bandeja")
+
+    def _tenant_business(self, tenant_id, now, franja):
+        loc = self.local(tenant_id, now)
+        return loc.weekday() < 5 and loc.date() not in self.holidays[tenant_id] and franja[0] <= loc.hour < franja[1]
+
+    def run_sequences(self, now):
+        for e in self.t["enrollments"].values():
+            if e["estado"] != "activa" or e["proximo"] > now or not self._tenant_business(e["tenant_id"], now, EMAIL_HORARIO):
+                continue
+            con = self.t["contacts"][e["contact_id"]]
+            if con.get("baja_comercial") or con.get("suprimido"):
+                e["estado"] = "baja"
+                continue
+            seq = self.t["sequences"][e["seq_id"]]
+            paso = seq["pasos"][e["paso"]]
+            nombre = con["nombre"].split()[0]
+            texto = paso["cuerpo"].replace("{nombre}", nombre) + "\n\nSi no desea recibir más comunicaciones: [Darse de baja]"
+            self.outbox.append({"tenant_id": e["tenant_id"], "user_id": None, "canal": "email", "tipo": "secuencia",
+                                "texto": texto, "asunto": paso["asunto"].replace("{nombre}", nombre), "ts": now,
+                                "phone": None, "ref": e["id"], "email": con["email"]})
+            e["paso"] += 1
+            if e["paso"] >= len(seq["pasos"]):
+                e["estado"] = "completada"
+            else:
+                e["proximo"] = e["inicio"] + timedelta(days=seq["pasos"][e["paso"]]["dias"])
+
+    # ------------------------------------------------------------ asistente de IA
+    def ask(self, actor, pregunta, now):
+        """Asistente sobre los datos del CRM. En producción: LLM con herramientas limitadas a los permisos
+        del usuario. Aquí, un intérprete determinista con exactamente las mismas reglas de alcance."""
+        from .model import PROB_ETAPA, STAGE_TYPE
+        self.require(actor["tenant_id"], "asistente_ia")
+        tid, q = actor["tenant_id"], pregunta.lower()
+        tz = self.tz(tid)
+        hoy = self.local(tid, now).date()
+        if "este mes" in q:
+            ini = hoy.replace(day=1)
+        elif "este trimestre" in q:
+            ini = date(hoy.year, 3 * ((hoy.month - 1) // 3) + 1, 1)
+        else:
+            ini = date(hoy.year, 1, 1)
+        terr = next((t for t in self.t["territories"].values() if t["tenant_id"] == tid and t["nombre"].lower() in q), None)
+        if terr and actor["rol"] not in ("director", "admin_empresa") and terr["id"] not in actor["territory_ids"]:
+            return {"respuesta": f"No tienes acceso a los datos de {terr['nombre']}.", "denegado": True}
+
+        def en_alcance(d):
+            acc = self.t["accounts"][d["account_id"]]
+            if d["tenant_id"] != tid or not self.can_view_account(actor, acc):
+                return False
+            if terr:
+                return acc["territory_id"] == terr["id"]
+            return actor["rol"] in ("director", "admin_empresa") or d["owner_id"] == actor["id"]
+
+        deals = [d for d in self.t["deals"].values() if en_alcance(d)]
+        if "vend" in q:
+            won = [d for d in deals if d["stage"] == "ganada" and ini <= d["cierre"].astimezone(tz).date() <= hoy]
+            v = round(sum(d["importe"] for d in won), 2)
+            return {"respuesta": f"{v:,.2f} € en {len(won)} ventas desde el {ini:%d/%m}", "valor": v, "fuentes": [d["id"] for d in won]}
+        if "pipeline" in q or "previsi" in q:
+            ab = [d for d in deals if STAGE_TYPE[d["stage"]] == "abierta"]
+            v = round(sum(d["importe"] * PROB_ETAPA[d["stage"]] for d in ab), 2)
+            return {"respuesta": f"Pipeline ponderado: {v:,.2f} € en {len(ab)} oportunidades", "valor": v, "fuentes": [d["id"] for d in ab]}
+        if "sin próxima acción" in q or "sin proxima accion" in q:
+            ab = [d for d in deals if STAGE_TYPE[d["stage"]] == "abierta"
+                  and not any(t["estado"] == "pendiente" for t in self.tasks_by_deal[d["id"]])]
+            return {"respuesta": f"{len(ab)} oportunidades sin próxima acción", "valor": len(ab), "fuentes": [d["id"] for d in ab]}
+        if "próxima cita" in q or "proxima cita" in q:
+            evs = sorted((e for e in self.t["events"].values() if e["user_id"] == actor["id"] and e["inicio"] > now
+                          and e.get("estado", "programada") == "programada"), key=lambda e: e["inicio"])
+            if not evs:
+                return {"respuesta": "No tienes citas próximas.", "valor": None, "fuentes": []}
+            e = evs[0]
+            return {"respuesta": f"{e['titulo']} el {self.local(tid, e['inicio']):%d/%m a las %H:%M}", "valor": e["id"], "fuentes": [e["id"]]}
+        return {"respuesta": "No sé responder a eso todavía. Prueba con ventas, pipeline, próxima cita u oportunidades sin próxima acción.",
+                "valor": None, "fuentes": []}

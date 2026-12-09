@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Valoraciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+button{font-family:inherit;cursor:pointer}
+a{color:#0275CC}
+.card{background:#FFFFFF;border:1px solid #E3E6EB;border-radius:12px}
+.muted{color:#5A6170}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.ok{background:#E6F4EA;color:#1E7B3A}.warn{background:#FDF0E6;color:#A8480A}.err{background:#FCE8E6;color:#B42318}.info{background:#E1EEF9;color:#0275CC}
+.btn{padding:10px 14px;border:none;border-radius:8px;background:#0275CC;color:#FFFFFF;font-size:14px;font-weight:600}
+.btn2{padding:10px 14px;border:1px solid #E3E6EB;border-radius:8px;background:#FFFFFF;color:#15181E;font-size:14px}
+h1{margin:0;font-family:'Space Grotesk';font-weight:600}
+h2{margin:0;font-size:16px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center}
+.bar{height:6px;border-radius:3px;background:#EEF0F3}.bar>div{height:6px;border-radius:3px;background:#0275CC}
+</style>
+</helmet>
+<div style="min-height: 940px; background: #F5F6F8; display: flex; flex-direction: column">
+  <div style="height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+    <div><h1 style="font-size: 28px">Valoraciones y coaching</h1><p class="muted" style="margin: 4px 0 0; font-size: 14px">Peticiones de valoración con tope por mando · coaching y retos del comercial</p></div>
+    <div role="tablist" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E6EB; "><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" onClick="{{t.pick}}" style="{{t.est}}">{{t.t}}</button></sc-for></div>
+    <sc-if value="{{es_aprob}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="card" aria-label="Pendientes" style="flex: 1 1 320px; min-width: 0; overflow: hidden">
+  <div style="padding: 14px 16px; border-bottom: 1px solid #E3E6EB"><h2>Pendientes de tu valoración · 3</h2></div>
+  <div style="padding: 12px 16px; background: #E1EEF9; font-size: 13px"><b>P-2027-00038</b> · Comercial Sevilla<div class="muted">Descuento 30% · 4.812 €</div></div>
+  <div style="padding: 12px 16px; border-top: 1px solid #EEF0F3; font-size: 13px"><b>P-2027-00041</b> · Comercial Cádiz<div class="muted">Descuento especial · cliente estratégico</div></div>
+  <div style="padding: 12px 16px; border-top: 1px solid #EEF0F3; font-size: 13px"><b>P-2027-00042</b> · Comercial Jaén<div class="muted">Margen 22% &lt; 25%</div></div>
+</section>
+<section class="card" aria-label="Detalle" style="flex: 3 1 620px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+  <div class="row" style="justify-content: space-between; flex-wrap: wrap"><h2>P-2027-00038 · Distribuciones Guadalquivir</h2><span class="chip warn">Supera tu tope</span></div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 13px">
+    <div style="padding: 12px; border-radius: 10px; background: #F5F6F8">Descuento pedido<b style="display: block; font-size: 20px">30%</b><span class="muted">rango del comercial 10%</span></div>
+    <div style="padding: 12px; border-radius: 10px; background: #F5F6F8">Tu tope como Directora<b style="display: block; font-size: 20px">25%</b><span class="muted">fijado en la implantación</span></div>
+    <div style="padding: 12px; border-radius: 10px; background: #F5F6F8">Margen resultante<b style="display: block; font-size: 20px">27%</b><span class="muted">mínimo 25%</span></div>
+  </div>
+  <div style="font-size: 13px; line-height: 1.6"><b>Motivos:</b> descuento 30% &gt; 10% permitido.<br><b>Comentario del comercial:</b> competidor ofrece 28% y el cliente renueva 3 años.</div>
+  <div style="padding: 12px; border-radius: 10px; background: #FDF0E6; color: #7A3A0C; font-size: 13px; line-height: 1.5">Supera tu nivel de decisión. Puedes rechazarlo con comentario o <b>escalarlo al Director Comercial</b>, que es quien puede aprobarlo.</div>
+  <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Comentario (obligatorio para rechazar)<textarea rows="3" style="padding: 9px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit">Propón 25% con pago anticipado.</textarea></label>
+  <div class="row" style="flex-wrap: wrap"><button class="btn">Escalar al Director Comercial</button><button class="btn2">Rechazar con comentario</button><button class="btn2">Ver presupuesto</button></div>
+  <div class="muted" style="font-size: 12px">Historial: creada 29/06 10:42 · notificada a Directora Regional · nadie aprueba lo suyo · queda registrado en auditoría.</div>
+</section></div></sc-if>
+    <sc-if value="{{es_coach}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="card" aria-label="Retos" style="flex: 2 1 520px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+  <div class="row" style="justify-content: space-between"><h2>Comercial Málaga · coaching y retos</h2><span class="chip info">Visible también para el comercial</span></div>
+  <div style="padding: 14px; border-radius: 10px; border: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 8px">
+    <div class="row" style="justify-content: space-between"><b style="font-size: 14px">Reto de la semana: seguimiento en 5 días</b><span style="font-size: 13px; color: #0275CC; font-weight: 600">3 / 5</span></div>
+    <div class="bar"><div style="width: 60%"></div></div>
+    <div class="muted" style="font-size: 12px">Seguimiento a 5 días: 81% frente al 90% esperado por su perfil. Motivadores DNA: reconocimiento visible, competición sana.</div>
+  </div>
+  <h2 style="font-size: 14px">Sesiones 1:1</h2>
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+    <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px"><span><b>26/05</b> · Revisión de propuestas abiertas</span><span class="chip ok">Hecha</span></div>
+    <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px"><span><b>10/05</b> · Plantilla de seguimiento por WhatsApp</span><span class="chip ok">Hecha</span></div>
+    <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px"><span><b>03/06</b> · Siguiente 1:1</span><span class="chip info">Agendada</span></div>
+  </div>
+</section>
+<section class="card" aria-label="Propuesta" style="flex: 1 1 340px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.6">
+  <h2>Propuesta del Twin</h2>
+  <div>Plantear un reto corto y visible en el tablero: cerrar el seguimiento de 5 propuestas esta semana.</div>
+  <div>Reconocer en la reunión del lunes los seguimientos hechos a tiempo.</div>
+  <div class="muted" style="font-size: 12px">Solo conducta comercial medida en el CRM. Sin análisis de emociones. La decisión de cómo actuar es del responsable.</div>
+  <button class="btn">Agendar 1:1</button>
+</section></div></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+const TABS = ["aprob", "coach"];
+const LAB = ["Peticiones de valoración", "Coaching y retos"];
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: TABS[0] }; }
+  renderVals() {
+    const v = { tabs: TABS.map((t, i) => ({ t: LAB[i], pick: () => this.setState({ tab: t }),
+      est: this.state.tab === t ? 'padding: 9px 12px; border: none; border-bottom: 2px solid #0275CC; background: transparent; color: #0275CC; font-size: 14px; font-weight: 600' : 'padding: 9px 12px; border: none; border-bottom: 2px solid transparent; background: transparent; color: #5A6170; font-size: 14px' })) };
+    TABS.forEach((t) => { v['es_' + t] = this.state.tab === t; });
+    return typeof extra === 'function' ? Object.assign(v, extra(this)) : v;
+  }
+}
+</script>
+</body>
+</html>

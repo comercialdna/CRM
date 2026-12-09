@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Personas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+button{font-family:inherit;cursor:pointer}
+a{color:#0275CC}
+.card{background:#FFFFFF;border:1px solid #E3E6EB;border-radius:12px}
+.muted{color:#5A6170}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.ok{background:#E6F4EA;color:#1E7B3A}.warn{background:#FDF0E6;color:#A8480A}.err{background:#FCE8E6;color:#B42318}.info{background:#E1EEF9;color:#0275CC}
+.btn{padding:10px 14px;border:none;border-radius:8px;background:#0275CC;color:#FFFFFF;font-size:14px;font-weight:600}
+.btn2{padding:10px 14px;border:1px solid #E3E6EB;border-radius:8px;background:#FFFFFF;color:#15181E;font-size:14px}
+h1{margin:0;font-family:'Space Grotesk';font-weight:600}
+h2{margin:0;font-size:16px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center}
+.bar{height:6px;border-radius:3px;background:#EEF0F3}.bar>div{height:6px;border-radius:3px;background:#0275CC}
+</style>
+</helmet>
+<div style="min-height: 1000px; background: #F5F6F8; display: flex; flex-direction: column">
+  <div style="height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+    <div><h1 style="font-size: 28px">Personas y mandos</h1><p class="muted" style="margin: 4px 0 0; font-size: 14px">Alta de usuarios con vínculo DNA · avatar recomendado para un nuevo mando</p></div>
+    <div role="tablist" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E6EB; "><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" onClick="{{t.pick}}" style="{{t.est}}">{{t.t}}</button></sc-for></div>
+    <sc-if value="{{es_alta}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="card" aria-label="Alta" style="flex: 3 1 560px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+  <h2>Nuevo usuario · Comercial Huelva</h2>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 13px">
+    <label style="display: flex; flex-direction: column; gap: 4px">Nombre y apellidos<input value="Lucía Prieto Ramos" style="padding: 9px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit"></label>
+    <label style="display: flex; flex-direction: column; gap: 4px">Email corporativo<input value="lucia.prieto@equipoandalucia.es" style="padding: 9px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit"></label>
+    <label style="display: flex; flex-direction: column; gap: 4px">Móvil (obligatorio: WhatsApp y alarmas)<input value="+34 612 345 678" style="padding: 9px; border: 1px solid #0275CC; border-radius: 8px; font: inherit"><span class="muted" style="font-size: 11px">Se verifica con un código por WhatsApp antes de activar la cuenta.</span></label>
+    <label style="display: flex; flex-direction: column; gap: 4px">Rol<select style="padding: 9px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit"><option>Comercial</option><option>Responsable</option><option>Director</option></select></label>
+    <label style="display: flex; flex-direction: column; gap: 4px">Responsable directo<select style="padding: 9px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit"><option>Directora Regional</option></select></label>
+    <label style="display: flex; flex-direction: column; gap: 4px">Territorio<select style="padding: 9px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit"><option>Huelva</option></select></label>
+  </div>
+  <div style="padding: 12px; border-radius: 10px; background: #F5F6F8; font-size: 13px; line-height: 1.5">Cartera: <b>43 clientes heredados</b> de la persona anterior, con informe de traspaso por cliente. Periodo de gracia del Twin: 30 días.</div>
+  <div class="row" style="flex-wrap: wrap"><button class="btn">Dar de alta y enviar acceso</button><button class="btn2">Guardar borrador</button></div>
+</section>
+<section class="card" aria-label="Informe DNA" style="flex: 2 1 380px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+  <div class="row" style="justify-content: space-between"><h2>Vínculo con el informe Comercial DNA</h2><span class="chip ok">Vinculado</span></div>
+  <div style="font-size: 13px" class="muted">Informe DNA-2027-0188 · test del 02/02/2027 · consentimiento firmado</div>
+  <div class="row"><span style="font-size: 13px">Arquetipo</span><b style="font-size: 15px">Cazador</b></div>
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+    <div><div class="row" style="justify-content: space-between"><span>Prospección</span><b>86</b></div><div class="bar"><div style="width: 86%"></div></div></div>
+    <div><div class="row" style="justify-content: space-between"><span>Relación</span><b>61</b></div><div class="bar"><div style="width: 61%"></div></div></div>
+    <div><div class="row" style="justify-content: space-between"><span>Seguimiento</span><b>48</b></div><div class="bar"><div style="width: 48%"></div></div></div>
+    <div><div class="row" style="justify-content: space-between"><span>Resultados</span><b>79</b></div><div class="bar"><div style="width: 79%"></div></div></div>
+  </div>
+  <div style="font-size: 13px; line-height: 1.5">El Twin fijará sus expectativas a partir de este perfil tras 30 días de rampa. Motivadores: <b>retos a corto plazo, reconocimiento visible</b>.</div>
+  <div class="muted" style="font-size: 11px">No se usan datos de salud, edad, género ni otros atributos protegidos.</div>
+</section></div></sc-if>
+    <sc-if value="{{es_avatar}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="card" aria-label="Puesto" style="flex: 1 1 340px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+  <h2>Nuevo mando</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="btn2" style="font-size: 13px">Jefe de equipo</span><span class="btn2" style="font-size: 13px">Jefe de zona</span><span class="btn2" style="font-size: 13px; border-color: #0275CC; background: #E1EEF9; color: #0275CC; font-weight: 600">Director regional</span><span class="btn2" style="font-size: 13px">Director comercial</span></div>
+  <div style="font-size: 13px; line-height: 1.6">Equipo a dirigir: <b>8 comerciales</b> (2 cazadores, 2 consultores, 2 granjeros, 2 estrategas).<br>Activo de venta: B2B, ticket medio 7.000 €, ciclo 45 días, venta consultiva.</div>
+  <div class="muted" style="font-size: 12px">El avatar se calcula desde el activo de venta y la composición real del equipo.</div>
+</section>
+<section class="card" aria-label="Avatar" style="flex: 2 1 560px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+  <div class="row" style="justify-content: space-between"><h2>Avatar recomendado · Director regional</h2><span class="chip info">Propuesta, decide una persona</span></div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 13px">
+    <div style="padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Arquetipo de liderazgo</b><div style="margin-top: 4px">Estratega formador</div></div>
+    <div style="padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Por qué</b><div style="margin-top: 4px">Equipo mixto: necesita planificar territorios y desarrollar el seguimiento de los cazadores.</div></div>
+    <div style="padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Competencias clave</b><div style="margin-top: 4px">Coaching, análisis de embudo, negociación de precios, gestión de ausencias.</div></div>
+    <div style="padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Evitar</b><div style="margin-top: 4px">Perfil exclusivamente cazador: reforzaría el punto débil del equipo.</div></div>
+  </div>
+  <h2 style="font-size: 14px">Candidatos con informe Comercial DNA</h2>
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+    <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px"><span><b>Candidato A</b> · Estratega · encaje 84%</span><span class="chip ok">Pasa a entrevista</span></div>
+    <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px"><span><b>Candidato B</b> · Consultor · encaje 71%</span><span class="chip info">Entrevista humana pendiente</span></div>
+    <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px"><span><b>Candidato C</b> · Cazador · encaje 52%</span><span class="chip warn">Revisar en entrevista</span></div>
+  </div>
+  <div class="muted" style="font-size: 11px">Selección de personal: sistema de alto riesgo (AI Act). La IA ordena y explica; la decisión es siempre de una persona tras la entrevista.</div>
+</section></div></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+const TABS = ["alta", "avatar"];
+const LAB = ["Alta de usuario", "Avatar de nuevo mando"];
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: TABS[0] }; }
+  renderVals() {
+    const v = { tabs: TABS.map((t, i) => ({ t: LAB[i], pick: () => this.setState({ tab: t }),
+      est: this.state.tab === t ? 'padding: 9px 12px; border: none; border-bottom: 2px solid #0275CC; background: transparent; color: #0275CC; font-size: 14px; font-weight: 600' : 'padding: 9px 12px; border: none; border-bottom: 2px solid transparent; background: transparent; color: #5A6170; font-size: 14px' })) };
+    TABS.forEach((t) => { v['es_' + t] = this.state.tab === t; });
+    return typeof extra === 'function' ? Object.assign(v, extra(this)) : v;
+  }
+}
+</script>
+</body>
+</html>

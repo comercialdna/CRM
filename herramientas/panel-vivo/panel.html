@@ -1,0 +1,191 @@
+<title>Prueba de uso CRM</title>
+<meta name="claude:search" content="Panel en vivo de una prueba de uso simulada de seis meses de un CRM comercial con una directora regional y ocho comerciales. Muestra el reloj simulado sobre una escala de semanas con las ventas, el estado del Twin digital de cada comercial, las acciones de la directora, los hechos en tiempo real y las incidencias detectadas. Parecido a un tablero de control o a un monitor de simulación.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: monitor de una prueba en marcha
+   IDEA instrumento de precisión: una escala de 26 semanas con aguja que avanza
+   PICTURE la escala completa con las ventas de cada semana y la aguja naranja en la fecha simulada
+   COLOUR aluminio claro, tinta negra, naranja de aguja, azul acero para datos; noche grafito
+   TYPE Geist 600 para cifras y títulos + Geist
+   LAYOUT portátil: título y lectura arriba, escala a todo el ancho, KPIs, rejilla de 8 comerciales con la directora y el feed a la derecha; móvil: todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#111214,#eceef1);--mute:light-dark(#555a63,#a2a8b2);--line:light-dark(#cfd2d7,#30333a);--pin:#ff4f00;--data:light-dark(#2b4c7e,#8fb0e3);--ok:light-dark(#1d6b45,#6fd19f);--warn:light-dark(#a3400a,#ff9a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:20px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
+h2{font-size:17px;margin:0 0 10px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.sub{color:var(--mute);margin:6px 0 0}
+.read{display:flex;gap:24px;flex-wrap:wrap}
+.read div{display:flex;flex-direction:column}
+.read b{font-size:clamp(24px,3vw,34px);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.read span{font-size:13px;color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--pin)}
+.dot.on{animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.scale{position:relative;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 12px 8px}
+.bars{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px;align-items:end;height:150px}
+.bar{background:var(--data);border-radius:2px 2px 0 0;min-height:2px;position:relative}
+.bar.fut{background:transparent;border:1px dashed var(--line);height:100%!important;border-bottom:0}
+.ticks{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px;border-top:2px solid var(--ink);margin-top:2px;font-size:11px;color:var(--mute)}
+.ticks span{border-left:1px solid var(--ink);height:8px;position:relative}
+.ticks span.m{height:14px}
+.ticks span.m i{position:absolute;top:14px;left:3px;font-style:normal;white-space:nowrap}
+.needle{position:absolute;top:6px;bottom:6px;width:2px;background:var(--pin);transition:left .8s}
+.needle::after{content:"";position:absolute;top:-6px;left:-5px;border:6px solid transparent;border-top-color:var(--pin)}
+.max{position:absolute;right:14px;top:8px;font-size:12px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ag{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ag.off{opacity:.6}
+.agh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.agh b{font-size:16px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.ok{color:var(--ok);border-color:currentColor}.tag.warn{color:var(--warn);border-color:currentColor}.tag.mute{color:var(--mute)}
+.meta{font-size:13px;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px}
+.nums b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ind{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:6px;align-items:center;font-size:12px}
+.trk{height:8px;background:var(--line);border-radius:4px;position:relative}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--data)}
+.trk i.lo{background:var(--warn)}
+.trk u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.side{display:flex;flex-direction:column;gap:20px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.list time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.k{font-weight:600}
+.k.venta{color:var(--ok)}.k.twin,.k.incidencia{color:var(--warn)}.k.coaching,.k.valoracion,.k.traspaso{color:var(--data)}
+.empty{padding:40px 0;color:var(--mute)}
+.foot{font-size:12px;color:var(--mute)}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Prueba de uso · 6 meses</h1>
+      <p class="sub">Directora Regional y 8 comerciales simulados con su perfil DNA, 1/1–30/6/2027, 1 hora = 2 s</p>
+    </div>
+    <div class="read">
+      <div><b id="fecha">—</b><span>fecha simulada</span></div>
+      <div><b id="dia">—</b><span>día</span></div>
+      <div><b id="real">—</b><span>min reales</span></div>
+      <div><span class="live"><i class="dot" id="dot"></i><span id="estado">esperando datos</span></span></div>
+    </div>
+  </div>
+  <div class="scale" aria-label="Escala de 26 semanas con ventas semanales">
+    <span class="max" id="max"></span>
+    <div class="bars" id="bars"></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="needle" id="needle" style="left:12px"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="grid">
+    <section>
+      <h2>Comerciales y su Twin digital</h2>
+      <div class="agents" id="agents"><div class="empty">El panel se llena en cuanto la simulación cierra su primera semana.</div></div>
+    </section>
+    <aside class="side">
+      <div class="box"><h2>Directora Regional</h2><ul class="list" id="dir"></ul></div>
+      <div class="box"><h2>En directo</h2><ul class="list" id="feed"></ul></div>
+      <div class="box"><h2>Incidencias del CRM</h2><ul class="list" id="inc"></ul></div>
+    </aside>
+  </div>
+  <p class="foot">Datos simulados. El arnés compara cada hecho con lo esperado y anota aquí cualquier incidencia del CRM.</p>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const eur = (n) => (Number(n) || 0).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " €";
+const num = (n) => (Number(n) || 0).toLocaleString("es-ES");
+const IND = { contactos_semana: ["Contactos/sem", 1], visitas_mes: ["Visitas/mes", 1], seguimiento_5d_pct: ["Seguimiento", 100], proxima_accion_pct: ["Próx. acción", 100] };
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun"];
+
+function ticks() {
+  let h = "";
+  for (let w = 0; w < 26; w++) {
+    const d = new Date(2027, 0, 1 + w * 7);
+    const m = w === 0 || new Date(2027, 0, 1 + (w - 1) * 7).getMonth() !== d.getMonth();
+    h += `<span class="${m ? "m" : ""}">${m ? `<i>${MESES[d.getMonth()] || ""}</i>` : ""}</span>`;
+  }
+  $("ticks").innerHTML = h;
+}
+
+function render(e) {
+  if (!e || !e.fecha_sim) return;
+  const [y, m, d] = e.fecha_sim.split("-");
+  $("fecha").textContent = `${d}/${m}/${y}`;
+  $("dia").textContent = `${e.dia} / ${e.dias_total}`;
+  $("real").textContent = num(e.minutos_reales);
+  $("estado").textContent = e.terminado ? "terminada" : "en marcha";
+  $("dot").className = "dot" + (e.terminado ? "" : " on");
+  const series = e.series || [];
+  const max = Math.max(1, ...series.map((s) => s.ventas));
+  $("max").textContent = "máx. semanal " + eur(max);
+  let b = "";
+  for (let w = 0; w < 26; w++) {
+    const s = series[w];
+    b += s ? `<div class="bar" style="height:${Math.max(1.5, s.ventas / max * 100)}%" title="${esc(s.semana)}: ${esc(eur(s.ventas))}"></div>` : `<div class="bar fut"></div>`;
+  }
+  $("bars").innerHTML = b;
+  const sc = $("bars").getBoundingClientRect(), pr = (e.dia - 1) / Math.max(1, e.dias_total - 1);
+  $("needle").style.left = (12 + pr * sc.width) + "px";
+  const k = e.kpis || {};
+  const prec = k.alertas_twin ? Math.round(k.alertas_correctas / k.alertas_twin * 100) + "%" : "—";
+  const K = [["Ventas acumuladas", eur(k.ventas_total)], ["Ventas del mes", eur(k.ventas_mes)], ["Cierres", num(k.n_ventas)], ["Pipeline ponderado", eur(k.pipeline_ponderado)],
+    ["Clientes", num(k.clientes)], ["Leads web", num(k.leads_web)], ["WhatsApp al CRM", num(k.mensajes_whatsapp)], ["Citas", num(k.citas)],
+    ["Llamadas", num(k.llamadas)], ["Reservas web", num(k.reservas)], ["Valoraciones", num(k.valoraciones)], ["Precisión Twin", prec],
+    ["Avisos retenidos (desconexión)", num(k.avisos_retenidos_desconexion)], ["Felicitaciones", num(k.felicitaciones)]];
+  $("kpis").innerHTML = K.map(([l, v]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("agents").innerHTML = (e.agentes || []).map((a) => {
+    const st = !a.activo ? ["baja", "mute"] : a.ausente_hoy ? ["ausente", "mute"] : a.estado_twin === "desviación" ? ["desviación", "warn"] : a.estado_twin === "rampa" ? ["rampa", "mute"] : ["en línea", "ok"];
+    const inds = Object.entries(IND).map(([key, [lab, f]]) => {
+      const x = (a.indicadores || {})[key];
+      if (!x) return `<div class="ind"><span>${lab}</span><div class="trk"></div><span>—</span></div>`;
+      const top = Math.max(x.real, x.esperado) * 1.25 || 1;
+      return `<div class="ind"><span>${lab}</span><div class="trk"><i class="${x.real < x.esperado * 0.85 ? "lo" : ""}" style="width:${Math.min(100, x.real / top * 100)}%"></i><u style="left:${x.esperado / top * 100}%"></u></div><span>${esc(f === 100 ? Math.round(x.real * 100) + "%" : x.real.toFixed(1))}</span></div>`;
+    }).join("");
+    const al = (a.alertas || []).map((x) => `<div class="meta" style="color:var(--warn)">Alerta: ${esc(x.indicador)}${x.gestionada ? " · 1:1 agendado" : ""}</div>`).join("");
+    return `<article class="ag${a.activo ? "" : " off"}">
+      <div class="agh"><b>${esc(a.provincia)}</b><span class="tag ${st[1]}">${esc(st[0])}</span></div>
+      <div class="meta">${esc(a.arquetipo)} · motiva: ${esc((a.motivacion || []).slice(0, 2).join(", "))}</div>
+      <div class="nums"><div><b>${esc(eur(a.ventas))}</b>ventas</div><div><b>${esc(eur(a.pipeline))}</b>pipeline</div><div><b>${esc(num(a.acciones_7d))}</b>acciones 7 d</div></div>
+      ${inds}${al}</article>`;
+  }).join("") || `<div class="empty">Sin datos aún.</div>`;
+  const li = (arr, f) => arr.length ? arr.map(f).join("") : `<li><span></span><span class="meta">Nada todavía</span></li>`;
+  $("dir").innerHTML = li(e.directora || [], (x) => `<li><time>${esc(x.fecha)}</time><span>${esc(x.texto)}</span></li>`);
+  $("feed").innerHTML = li((e.feed || []).slice(0, 18), (x) => `<li><time>${esc(x.fecha)}</time><span><span class="k ${esc(x.tipo)}">${esc(x.quien)}</span> · ${esc(x.texto)}</span></li>`);
+  $("inc").innerHTML = (e.incidencias || []).length ? e.incidencias.map((x) => `<li><span class="k incidencia">${esc(x.severidad)}</span><span>${esc(x.titulo)} (${esc(num(x.ocurrencias))})</span></li>`).join("") : `<li><span class="k venta">0</span><span>Ninguna incidencia crítica, alta ni media</span></li>`;
+}
+
+let ultimo = null;
+ticks();
+const ro = new ResizeObserver(() => ultimo && render(ultimo));
+ro.observe($("bars"));
+(async () => {
+  const db = await window.claude?.use?.("db");
+  if (!db) { $("estado").textContent = "sin conexión a los datos"; return; }
+  db.doc("vivo/estado").onSnapshot((snap) => {
+    if (!snap.exists) { $("estado").textContent = "esperando el primer día simulado"; return; }
+    ultimo = snap.data();
+    render(ultimo);
+  }, () => { $("estado").textContent = "conexión perdida: recarga la página"; });
+})();
+}
+</script>

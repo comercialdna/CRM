@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ajustes e implantación</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+a{color:#0275CC}a:hover{color:#015CA3}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1120px; background: #F5F6F8; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <div style="margin: -24px -24px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 28px; font-weight: 600">Ajustes de la empresa</h1>
+    <p style="margin: 4px 0 0; font-size: 14px; color: #5A6170">Equipo Andalucía · plan Premium · configuración de implantación</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; align-items: start">
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Integraciones</h2>
+      <sc-for list="{{integraciones}}" as="i" hint-placeholder-count="5">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span>{{i.nombre}}</span><span style="{{i.chip}}">{{i.estado}}</span></div>
+      </sc-for>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Twin digital · sensibilidad de las alertas</h2>
+      <sc-for list="{{sensibilidad}}" as="s" hint-placeholder-count="2">
+        <button onClick="{{s.pick}}" style="{{s.estilo}}">
+          <span style="font-size: 14px; font-weight: 600">{{s.nombre}}</span>
+          <span style="font-size: 12px; color: #5A6170">{{s.detalle}}</span>
+        </button>
+      </sc-for>
+      <div style="font-size: 12px; color: #5A6170">Medido en 7 años simulados. La IA propone; el responsable decide.</div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Desconexión digital</h2>
+      <div style="font-size: 14px">Avisos no urgentes de 8:00 a 20:00, días laborables, fuera de festivos y ausencias</div>
+      <div style="font-size: 13px; color: #5A6170">Calendario laboral: Andalucía 2027 · 12 festivos cargados</div>
+      <div style="font-size: 13px; color: #5A6170">Las alarmas de tus propias citas siempre suenan.</div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Niveles de decisión</h2>
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 8px; font-size: 12px; color: #5A6170; font-weight: 600"><div>Rol</div><div>Dto. máx.</div><div>Importe máx.</div><div>Bajo margen mínimo</div></div>
+      <sc-for list="{{niveles}}" as="n" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 8px; font-size: 14px; padding-top: 8px; border-top: 1px solid #EEF0F3"><div>{{n.rol}}</div><div>{{n.dto}}</div><div>{{n.importe}}</div><div>{{n.margen}}</div></div>
+      </sc-for>
+      <div style="font-size: 12px; color: #5A6170">Si un presupuesto supera el nivel, se pide valoración al responsable directo. Si este tampoco tiene nivel, sube a dirección.</div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Catálogo, precios y márgenes</h2>
+      <sc-for list="{{catalogo}}" as="p" hint-placeholder-count="4">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px; font-size: 14px; padding-bottom: 6px; border-bottom: 1px solid #EEF0F3"><div>{{p.nombre}}</div><div style="font-variant-numeric: tabular-nums">{{p.precio}}</div><div style="color: #5A6170; font-variant-numeric: tabular-nums">{{p.coste}}</div><div style="font-variant-numeric: tabular-nums">{{p.margen}}</div></div>
+      </sc-for>
+      <div style="font-size: 13px">Margen mínimo de la empresa: <b>25%</b></div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Proceso de venta y protocolos</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{etapas}}" as="e" hint-placeholder-count="8">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #F5F6F8; border: 1px solid #E3E6EB; font-size: 12px">{{e}}</span>
+        </sc-for>
+      </div>
+      <div style="font-size: 13px"><b>Propuesta:</b> decisor identificado · presupuesto enviado</div>
+      <div style="font-size: 13px"><b>Negociación:</b> condiciones validadas</div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Datos</h2>
+        <span style="padding: 4px 10px; border-radius: 999px; background: #F1ECFB; color: #6B46C1; font-size: 12px; font-weight: 600">Importar: solo equipo de implantación Comercial DNA</span>
+      </div>
+      <button style="padding: 10px 14px; border: 1px dashed #6B46C1; border-radius: 8px; background: #FFFFFF; color: #6B46C1; font-size: 14px; text-align: left">Importar / migrar desde otro CRM (Pipedrive, HubSpot, Excel…)</button>
+      <button style="padding: 10px 14px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; font-size: 14px; text-align: left">Exportar todos los datos (CSV + manifiesto)</button>
+      <div style="font-size: 12px; color: #5A6170">La exportación es un derecho de la empresa (portabilidad, RGPD art. 20). Los datos suprimidos salen anonimizados y los perfiles DNA solo con permiso expreso.</div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sens: 'conservadora' }; }
+  renderVals() {
+    const ok = 'padding: 3px 10px; border-radius: 999px; background: #E1EEF9; color: #0275CC; font-size: 12px; font-weight: 600';
+    const pend = 'padding: 3px 10px; border-radius: 999px; background: #FDF0E6; color: #A8480A; font-size: 12px; font-weight: 600';
+    const integraciones = [['Google Workspace (Calendar, Gmail, Meet)', 'Conectado', ok], ['Microsoft 365 (Outlook, Teams)', 'Conectado', ok], ['WhatsApp Business (verificado por Meta)', 'Conectado', ok],
+      ['Telefonía (grabación con consentimiento)', 'Conectado', ok], ['Herramienta Comercial DNA', 'Sincronizado', ok], ['Zoom', 'Sin conectar', pend]]
+      .map(([nombre, estado, chip]) => ({ nombre, estado, chip }));
+    const base = 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 10px; cursor: pointer; text-align: left; ';
+    const sensibilidad = [['conservadora', 'Conservadora (recomendada)', 'Precisión 100% · detecta en 18 días de media (máx. 54)'], ['equilibrada', 'Equilibrada', 'Precisión 98% · detecta en 14 días de media (máx. 31)']]
+      .map(([k, nombre, detalle]) => ({ nombre, detalle, pick: () => this.setState({ sens: k }), estilo: base + (this.state.sens === k ? 'border: 2px solid #0275CC; background: #E1EEF9' : 'border: 1px solid #E3E6EB; background: #FFFFFF') }));
+    const niveles = [['Comercial', '10%', '15.000 €', 'Requiere valoración'], ['Responsable', '20%', '40.000 €', 'Requiere valoración'], ['Dirección', 'Sin límite', 'Sin límite', 'Puede decidir']]
+      .map(([rol, dto, importe, margen]) => ({ rol, dto, importe, margen }));
+    const catalogo = [['Licencia anual', 1250, 700], ['Implantación', 349.5, 180], ['Formación', 99.99, 35], ['Consumible', 18.35, 12]]
+      .map(([nombre, p, c]) => ({ nombre, precio: p.toFixed(2).replace('.', ',') + ' €', coste: c.toFixed(2).replace('.', ',') + ' €', margen: Math.round((p - c) / p * 100) + '%' }));
+    const etapas = ['Nuevo', 'Contactado', 'Cualificado', 'Reunión', 'Propuesta', 'Negociación', 'Ganada', 'Perdida'];
+    return { integraciones, sensibilidad, niveles, catalogo, etapas };
+  }
+}
+</script>
+</body>
+</html>

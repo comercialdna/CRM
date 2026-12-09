@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presupuestos (móvil)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+button{font-family:inherit;cursor:pointer}
+a{color:#0275CC}
+.card{background:#FFFFFF;border:1px solid #E3E6EB;border-radius:12px}
+.muted{color:#5A6170}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.ok{background:#E6F4EA;color:#1E7B3A}.warn{background:#FDF0E6;color:#A8480A}.err{background:#FCE8E6;color:#B42318}.info{background:#E1EEF9;color:#0275CC}
+.btn{padding:10px 14px;border:none;border-radius:8px;background:#0275CC;color:#FFFFFF;font-size:14px;font-weight:600}
+.btn2{padding:10px 14px;border:1px solid #E3E6EB;border-radius:8px;background:#FFFFFF;color:#15181E;font-size:14px}
+h1{margin:0;font-family:'Space Grotesk';font-weight:600}
+h2{margin:0;font-size:16px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center}
+.bar{height:6px;border-radius:3px;background:#EEF0F3}.bar>div{height:6px;border-radius:3px;background:#0275CC}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex-shrink: 0; height: 44px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; padding: 0 16px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 30px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 11px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></header>
+  <div style="flex: 1; min-height: 0; padding: 12px 16px 8px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+    <h1 style="font-size: 22px">Ventas</h1>
+    <div role="tablist" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E6EB; "><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button role="tab" onClick="{{t.pick}}" style="{{t.est}}">{{t.t}}</button></sc-for></div>
+    <sc-if value="{{es_pre}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px"><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>P-2027-00412</b><span class="chip info">Enviado</span></div><div style="font-size: 12px">Ópticas Alcazaba Sierra · 6.987 €</div><div class="muted" style="font-size: 12px">Llamada de seguimiento hoy</div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>P-2027-00415</b><span class="chip warn">Pendiente de valoración</span></div><div style="font-size: 12px">Hostal Mirador · 3.150 €</div><div class="muted" style="font-size: 12px">Descuento 15% > 10% · Directora Regional</div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>P-2027-00409</b><span class="chip ok">Aceptado</span></div><div style="font-size: 12px">Distribuciones Guadalete · 12.400 €</div><div class="muted" style="font-size: 12px">Aceptado online el 28/06</div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>P-2027-00398</b><span class="chip err">Caducado</span></div><div style="font-size: 12px">Talleres Campiña · 2.090 €</div><div class="muted" style="font-size: 12px">Renovar o cerrar</div></div><button class="btn">Nuevo presupuesto</button></div></sc-if>
+    <sc-if value="{{es_tab}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px"><div class="muted" style="font-size: 12px">Plantilla cazador → consultor → closer → granjero</div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>Prospección</b><span class="muted" style="font-size: 12px">Cazador</span></div><div style="padding: 6px 8px; border-radius: 8px; background: #F5F6F8; font-size: 12px">Clínica Bahía</div><div style="padding: 6px 8px; border-radius: 8px; background: #F5F6F8; font-size: 12px">Lead web Costa</div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>Consultoría</b><span class="muted" style="font-size: 12px">Consultor</span></div><div style="padding: 6px 8px; border-radius: 8px; background: #F5F6F8; font-size: 12px">Talleres Ruiz</div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>Cierre</b><span class="muted" style="font-size: 12px">Closer</span></div><div style="padding: 6px 8px; border-radius: 8px; background: #F5F6F8; font-size: 12px">Ópticas Alcazaba</div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div class="row" style="justify-content: space-between"><b>Cuenta</b><span class="muted" style="font-size: 12px">Granjero</span></div><div style="padding: 6px 8px; border-radius: 8px; background: #F5F6F8; font-size: 12px">Distribuciones Guadalete</div></div></div></sc-if>
+  </div>
+  <nav aria-label="Navegación" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E3E6EB; padding: 8px 8px 18px; font-size: 11px; text-align: center"><a href="#" style="padding: 6px; text-decoration: none; color: #5A6170; font-weight: 400">Inicio</a><a href="#" style="padding: 6px; text-decoration: none; color: #0275CC; font-weight: 600">Clientes</a><a href="#" style="padding: 6px; text-decoration: none; color: #5A6170; font-weight: 400">Agenda</a><a href="#" style="padding: 6px; text-decoration: none; color: #5A6170; font-weight: 400">Mensajes</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const TABS = ["pre", "tab"];
+const LAB = ["Presupuestos", "Tablero de equipo"];
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: TABS[0] }; }
+  renderVals() {
+    const v = { tabs: TABS.map((t, i) => ({ t: LAB[i], pick: () => this.setState({ tab: t }),
+      est: this.state.tab === t ? 'padding: 9px 12px; border: none; border-bottom: 2px solid #0275CC; background: transparent; color: #0275CC; font-size: 14px; font-weight: 600' : 'padding: 9px 12px; border: none; border-bottom: 2px solid transparent; background: transparent; color: #5A6170; font-size: 14px' })) };
+    TABS.forEach((t) => { v['es_' + t] = this.state.tab === t; });
+    return typeof extra === 'function' ? Object.assign(v, extra(this)) : v;
+  }
+}
+</script>
+</body>
+</html>

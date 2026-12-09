@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agenda del día (móvil)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E}
+a{color:#0275CC}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; display: flex; flex-direction: column; overflow: hidden">
+  <header style="padding: 18px 16px 12px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 22px; font-weight: 600">Jueves 16</h1>
+      <button aria-label="Nueva cita" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #0275CC; color: #FFFFFF; font-size: 22px">+</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center">
+      <sc-for list="{{semana}}" as="d" hint-placeholder-count="7">
+        <div style="{{d.estilo}}"><div style="font-size: 11px">{{d.l}}</div><div style="font-size: 15px; font-weight: 600">{{d.n}}</div></div>
+      </sc-for>
+    </div>
+  </header>
+  <div style="flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+    <div style="display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #F1ECFB; font-size: 13px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B46C1" stroke-width="2" aria-hidden="true"><path d="M4 21h16M5 21v-7h14v7M12 14V9M9 6a3 3 0 0 0 6 0c0-2-3-4-3-4s-3 2-3 4z"></path></svg>
+      <span>Cumpleaños de <b>Ana Romero</b> · felicitación enviada. ¿Le llamas?</span>
+    </div>
+    <sc-for list="{{citas}}" as="c" hint-placeholder-count="5">
+      <article style="{{c.caja}}">
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13px; color: #5A6170; font-variant-numeric: tabular-nums">{{c.hora}}</span><span style="font-size: 11px; font-weight: 600; color: {{c.color}}">{{c.tipo}}</span></div>
+        <div style="font-size: 15px; font-weight: 600">{{c.titulo}}</div>
+        <div style="font-size: 12px; color: #5A6170">{{c.detalle}}</div>
+        <sc-if value="{{c.video}}" hint-placeholder-val="{{ false }}">
+          <a href="#" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 10px; background: #0275CC; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Unirse · {{c.video}}</a>
+        </sc-if>
+        <sc-if value="{{c.aviso}}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 12px; color: #A8480A; font-weight: 600">{{c.aviso}}</div>
+        </sc-if>
+      </article>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const semana = [['L', 13], ['M', 14], ['X', 15], ['J', 16], ['V', 17], ['S', 18], ['D', 19]]
+      .map(([l, n]) => ({ l, n, estilo: `padding: 6px 0; border-radius: 10px; ${n === 16 ? 'background: #0275CC; color: #FFFFFF' : 'color: #15181E'}` }));
+    const col = { 'Reunión': '#0275CC', 'Visita': '#A8480A', 'Llamada': '#5A6170' };
+    const caja = (t) => `background: #FFFFFF; border: 1px solid #E3E6EB; border-left: 4px solid ${col[t]}; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px`;
+    const citas = [
+      ['09:30', 'Visita', 'Talleres Ruiz', 'Marbella · 45 min de desplazamiento', '', ''],
+      ['12:00', 'Llamada', 'José Pérez · seguimiento', 'Propuesta de 7.800 €', '', 'Sin margen tras la visita de Marbella'],
+      ['16:00', 'Reunión', 'Demo Distribuciones Sol', '3 invitados · 2 confirmados', 'Teams', ''],
+      ['18:00', 'Reunión', 'Reserva web · Cliente nuevo', 'Reservado desde tu página', 'Meet', '']
+    ].map(([hora, tipo, titulo, detalle, video, aviso]) => ({ hora, tipo, titulo, detalle, video, aviso, color: col[tipo], caja: caja(tipo) }));
+    return { semana, citas };
+  }
+}
+</script>
+</body>
+</html>

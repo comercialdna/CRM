@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha del comercial y Twin digital</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+a{color:#0275CC}a:hover{color:#015CA3}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1080px; background: #F5F6F8; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+  <div style="margin: -28px -28px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 28px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <a href="Main.dc.html" style="font-size: 14px; text-decoration: none">← Volver al panel</a>
+
+  <section aria-label="Comercial" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+    <div style="width: 64px; height: 64px; border-radius: 50%; background: #E1EEF9; color: #0275CC; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk'; font-weight: 700; font-size: 22px">CM</div>
+    <div style="flex: 1 1 260px; min-width: 0">
+      <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 26px; font-weight: 600">Comercial Málaga</h1>
+      <p style="margin: 4px 0 0; color: #5A6170; font-size: 14px">Comercial · Provincia de Málaga · Responsable: Dirección Comercial Regional</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <span style="padding: 6px 12px; border-radius: 999px; background: #F5F6F8; border: 1px solid #E3E6EB; font-size: 13px">Móvil vinculado · +34 6•• ••• •12</span>
+      <span style="padding: 6px 12px; border-radius: 999px; background: #E1EEF9; color: #0275CC; font-size: 13px; font-weight: 600">Informe DNA sincronizado</span>
+      <span style="padding: 6px 12px; border-radius: 999px; background: #FDF0E6; color: #A8480A; font-size: 13px; font-weight: 600">Twin: 1 desviación</span>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <section aria-label="Perfil DNA" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Perfil Comercial DNA</h2><a href="#" style="font-size: 13px">Abrir informe completo</a></div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 12px; color: #5A6170; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600">Arquetipo principal</div>
+          <div style="font-family: 'Space Grotesk'; font-size: 20px; font-weight: 600">Cazador <span style="font-size: 13px; color: #5A6170; font-family: Inter; font-weight: 400">(ejemplo)</span></div>
+        </div>
+        <div style="font-size: 12px; color: #5A6170; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600">Macrodominios</div>
+        <sc-for list="{{domains}}" as="d" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{d.label}}</span><span style="color: #5A6170; font-variant-numeric: tabular-nums">{{d.val}}</span></div>
+            <div style="height: 6px; border-radius: 3px; background: #EEF0F3"><div style="{{d.bar}}"></div></div>
+          </div>
+        </sc-for>
+        <div style="font-size: 12px; color: #5A6170; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600">Claves de motivación</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 6px 10px; border-radius: 8px; background: #F5F6F8; font-size: 13px">Retos a corto plazo</span>
+          <span style="padding: 6px 10px; border-radius: 8px; background: #F5F6F8; font-size: 13px">Reconocimiento visible</span>
+          <span style="padding: 6px 10px; border-radius: 8px; background: #F5F6F8; font-size: 13px">Autonomía</span>
+          <span style="padding: 6px 10px; border-radius: 8px; background: #F5F6F8; font-size: 13px">Competición sana</span>
+        </div>
+      </section>
+
+      <section aria-label="OKR individuales" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">OKR individuales · T1</h2><span style="font-size: 12px; color: #5A6170">Alineados con O1 y O2 del equipo</span></div>
+        <div style="font-size: 14px; font-weight: 600"><span style="color: #0275CC">O1</span> · Liderar la captación en la Costa del Sol</div>
+        <sc-for list="{{okrs}}" as="k" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px"><span>{{k.label}}</span><span style="color: #5A6170; font-variant-numeric: tabular-nums">{{k.val}}</span></div>
+            <div style="height: 6px; border-radius: 3px; background: #EEF0F3"><div style="{{k.bar}}"></div></div>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+
+    <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <section aria-label="Twin digital" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px">
+        <div style="padding: 16px 18px; border-bottom: 1px solid #E3E6EB; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Twin digital · Conducta esperada vs. real</h2>
+          <span style="font-size: 13px; color: #5A6170">Últimos 30 días</span>
+        </div>
+        <div style="overflow-x: auto">
+          <div style="min-width: 560px">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; padding: 10px 18px; font-size: 12px; color: #5A6170; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em"><div>Indicador</div><div>Esperado</div><div>Real</div><div>Estado</div></div>
+            <sc-for list="{{twin}}" as="t" hint-placeholder-count="6">
+              <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; padding: 12px 18px; border-top: 1px solid #EEF0F3; font-size: 14px; align-items: center">
+                <div>{{t.label}}</div><div style="color: #5A6170; font-variant-numeric: tabular-nums">{{t.exp}}</div><div style="font-weight: 600; font-variant-numeric: tabular-nums">{{t.real}}</div><div><span style="{{t.chip}}">{{t.state}}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Propuesta de coaching" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 10px; align-items: center"><span style="padding: 4px 10px; border-radius: 999px; background: #FDF0E6; color: #A8480A; font-size: 12px; font-weight: 600">Alerta</span><h2 style="margin: 0; font-size: 16px; font-weight: 600">4 propuestas sin seguimiento desde hace más de 7 días</h2></div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #15181E">Su perfil indica fortaleza en apertura y desarrollo pendiente en seguimiento. La desviación coincide con esa área y pone en riesgo el KR «Convertir el 30% de propuestas».</p>
+        <div style="background: #F5F6F8; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-size: 13px; font-weight: 600">Propuesta para el responsable</div>
+          <div style="font-size: 14px; line-height: 1.55">En el próximo 1:1, plantear un reto semanal: cerrar el seguimiento de las 4 propuestas antes del viernes, con reconocimiento en la reunión de equipo. Responde mejor a retos a corto plazo que a control.</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <button style="padding: 10px 16px; border: none; border-radius: 8px; background: #0275CC; color: #FFFFFF; font-size: 14px; font-weight: 600">Agendar 1:1</button>
+          <button style="padding: 10px 16px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; color: #15181E; font-size: 14px">Marcar como gestionada</button>
+          <button style="padding: 10px 16px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; color: #15181E; font-size: 14px">Descartar</button>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #5A6170">La IA propone; el responsable decide. El comercial ve su versión de coaching de este informe.</p>
+      </section>
+
+      <section aria-label="Configuración de informes" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600; flex: 1 1 200px">Informes del Twin para el responsable</h2>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked> Semanal (lunes 8:00)</label>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked> Mensual</label>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 14px"><input type="checkbox" checked> Alertas por WhatsApp</label>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const bar = (p, c) => 'width: ' + p + '%; height: 6px; border-radius: 3px; background: ' + (c || (p < 50 ? '#A8480A' : '#0275CC'));
+    const domains = [['Prospección y apertura', 88], ['Comunicación e influencia', 81], ['Orientación a resultados', 76], ['Organización y seguimiento', 42], ['Relación a largo plazo', 55]]
+      .map(([label, p]) => ({ label, val: p + '/100', bar: bar(p, '#15181E') }));
+    const okrs = [['KR1 · 25 clientes nuevos', '19 / 25', 76], ['KR2 · Convertir el 30% de propuestas', '18%', 40], ['KR3 · 12 visitas presenciales al mes', '11 / 12', 92]]
+      .map(([label, val, p]) => ({ label, val, bar: bar(p) }));
+    const ok = 'display: inline-block; padding: 4px 10px; border-radius: 999px; background: #E1EEF9; color: #0275CC; font-size: 12px; font-weight: 600';
+    const warn = 'display: inline-block; padding: 4px 10px; border-radius: 999px; background: #FDF0E6; color: #A8480A; font-size: 12px; font-weight: 600';
+    const twin = [
+      ['Llamadas y WhatsApp a prospectos / semana', '35', '41', true], ['Visitas presenciales / mes', '12', '11', true],
+      ['Seguimiento de propuestas en menos de 5 días', '90%', '52%', false], ['Oportunidades con próxima acción', '100%', '83%', false],
+      ['Tiempo de respuesta a leads', '< 2 h', '1 h 10 min', true], ['Registro de notas tras visita', '100%', '94%', true]
+    ].map(([label, exp, real, good]) => ({ label, exp, real, state: good ? 'En línea' : 'Desviación', chip: good ? ok : warn }));
+    return { domains, okrs, twin };
+  }
+}
+</script>
+</body>
+</html>

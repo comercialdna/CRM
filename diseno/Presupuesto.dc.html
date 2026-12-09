@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presupuesto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+button{font-family:inherit}
+input[type=range]{accent-color:#0275CC}
+</style>
+</helmet>
+<div style="min-height: 1180px; background: #F5F6F8; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <div style="margin: -24px -24px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+    <div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 28px; font-weight: 600">Presupuesto P-2027-00412</h1>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #5A6170">Ópticas Alcazaba Sierra · Comercial Cádiz · responsable directo: Directora Regional</p>
+    </div>
+    <span style="{{estadoChip}}">{{estado}}</span>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <section aria-label="Líneas" style="flex: 3 1 620px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px">
+      <div style="padding: 14px 18px; border-bottom: 1px solid #E3E6EB; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Líneas y rango de decisión</h2>
+        <span style="font-size: 13px; color: #5A6170">Tu nivel: hasta 10% · campaña consumibles marzo: hasta 10%</span>
+      </div>
+      <sc-for list="{{lineas}}" as="l" hint-placeholder-count="3">
+        <div style="padding: 14px 18px; border-bottom: 1px solid #EEF0F3; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 1fr); gap: 16px; align-items: center">
+          <div><div style="font-size: 14px; font-weight: 600">{{l.nombre}}</div><div style="font-size: 12px; color: #5A6170">{{l.cant}} × {{l.precio}} · {{l.familia}}</div></div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; font-size: 12px"><span>Descuento <b>{{l.dtoTxt}}</b></span><span style="{{l.rangoEstilo}}">Tu rango: 0–{{l.rango}}</span></div>
+            <input type="range" min="0" max="30" step="1" value="{{l.dto}}" onInput="{{l.set}}" aria-label="Descuento de la línea">
+            <label style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #5A6170"><input type="checkbox" checked="{{l.especial}}" onChange="{{l.toggle}}"> Descuento especial (lo autoriza tu superior directo)</label>
+          </div>
+          <div style="text-align: right; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{l.importe}}</div>
+        </div>
+      </sc-for>
+      <div style="padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-end; font-size: 14px; font-variant-numeric: tabular-nums">
+        <span>Base {{base}}</span><span>IVA 21% {{iva}}</span><b>Total {{total}}</b><span style="color: #5A6170">Margen {{margen}}</span>
+      </div>
+      <sc-if value="{{pendiente}}" hint-placeholder-val="{{ true }}">
+        <div style="margin: 0 18px 16px; padding: 12px; border-radius: 10px; background: #FDF0E6; color: #7A3A0C; font-size: 13px; line-height: 1.5">
+          <b>Requiere valoración de tu superior directo:</b> {{motivos}}. Se le enviará la petición y no podrás enviarlo al cliente hasta que lo apruebe.
+        </div>
+      </sc-if>
+      <div style="padding: 0 18px 18px; display: flex; gap: 10px; flex-wrap: wrap">
+        <sc-if value="{{pendiente}}" hint-placeholder-val="{{ true }}">
+          <button style="padding: 11px 16px; border: none; border-radius: 8px; background: #A8480A; color: #FFFFFF; font-size: 14px; font-weight: 600">Pedir valoración a Directora Regional</button>
+        </sc-if>
+        <sc-if value="{{listo}}" hint-placeholder-val="{{ false }}">
+          <button style="padding: 11px 16px; border: none; border-radius: 8px; background: #0275CC; color: #FFFFFF; font-size: 14px; font-weight: 600">Enviar a ana@opticasalcazaba.es</button>
+        </sc-if>
+        <button style="padding: 11px 16px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; font-size: 14px">Vista previa PDF</button>
+      </div>
+    </section>
+
+    <div style="flex: 2 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section aria-label="Documento" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden">
+        <div style="background: #010A1A; color: #FFFFFF; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 40px; width: auto; display: block">
+          <span style="font-size: 13px">P-2027-00412</span>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+          <div>Para: Ópticas Alcazaba Sierra · Ana Romero</div>
+          <div style="color: #5A6170">Válido hasta el 11/07/2027 · Precios sin IVA · Transferencia a 30 días</div>
+          <div style="margin-top: 6px; font-size: 16px; font-weight: 700; color: #0275CC">Total {{total}}</div>
+          <div style="margin-top: 6px; padding: 8px 10px; border: 1px dashed #0275CC; border-radius: 6px; color: #0275CC; font-weight: 600; text-align: center">Aceptar presupuesto</div>
+        </div>
+        <div style="border-top: 4px solid #0292FF; padding: 8px 18px; font-size: 11px; color: #5A6170">Plantilla generada desde el logo · aprobada por la empresa</div>
+      </section>
+
+      <section aria-label="Seguimiento" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Seguimiento · modo consultivo</h2><span style="font-size: 12px; color: #5A6170">empieza al enviar</span></div>
+        <sc-for list="{{seguimiento}}" as="s" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 13px">
+            <span style="color: #5A6170; font-variant-numeric: tabular-nums">{{s.cuando}}</span>
+            <span><b>{{s.que}}</b><span style="display: block; color: #5A6170; font-size: 12px">{{s.detalle}}</span></span>
+          </div>
+        </sc-for>
+        <div style="font-size: 12px; color: #5A6170">Si el cliente responde en el hilo, la cadencia se pausa y te avisamos. Al aceptar o rechazar se cancelan los recordatorios.</div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lineas: [
+      { nombre: 'Licencia anual', familia: 'licencias', cant: 6, precio: 1250, coste: 700, dto: 12, rango: 10, especial: false },
+      { nombre: 'Implantación', familia: 'servicios', cant: 2, precio: 349.5, coste: 180, dto: 10, rango: 10, especial: false },
+      { nombre: 'Formación', familia: 'servicios', cant: 4, precio: 99.99, coste: 35, dto: 5, rango: 10, especial: false }
+    ] };
+  }
+  renderVals() {
+    const eur = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    const ls = this.state.lineas;
+    const upd = (i, patch) => this.setState({ lineas: ls.map((l, k) => k === i ? { ...l, ...patch } : l) });
+    let base = 0, coste = 0;
+    const motivos = [];
+    const lineas = ls.map((l, i) => {
+      const imp = Math.round(l.cant * l.precio * (1 - l.dto / 100) * 100) / 100;
+      base += imp; coste += l.cant * l.coste;
+      if (l.dto > l.rango) motivos.push(`${l.nombre}: ${l.dto}% > ${l.rango}%`);
+      if (l.especial) motivos.push(`${l.nombre}: descuento especial`);
+      return { nombre: l.nombre, familia: l.familia, cant: l.cant, precio: eur(l.precio), dto: l.dto, dtoTxt: l.dto + '%', rango: l.rango + '%', especial: l.especial,
+        rangoEstilo: l.dto > l.rango ? 'color: #A8480A; font-weight: 600' : 'color: #5A6170', importe: eur(imp),
+        set: (e) => upd(i, { dto: Number(e.target.value) }), toggle: () => upd(i, { especial: !l.especial }) };
+    });
+    base = Math.round(base * 100) / 100;
+    const iva = Math.round(base * 0.21 * 100) / 100;
+    const margen = (base - coste) / base;
+    if (margen < 0.25) motivos.push(`margen ${Math.round(margen * 100)}% < 25%`);
+    const pendiente = motivos.length > 0;
+    const seguimiento = [['Envío', 'Email al contacto de la ficha', 'Con el documento y el botón «Aceptar presupuesto»'], ['Día 2', 'Llamada', 'Recordatorio en tu agenda'],
+      ['Día 5', 'Email en el mismo hilo', 'Borrador preparado para que lo revises'], ['Día 10', 'Llamada', 'Recordatorio en tu agenda'], ['Día 30', 'Caducidad', 'Aviso para renovar o cerrar']]
+      .map(([cuando, que, detalle]) => ({ cuando, que, detalle }));
+    return { lineas, base: eur(base), iva: eur(iva), total: eur(base + iva), margen: Math.round(margen * 100) + '%', pendiente, listo: !pendiente, motivos: motivos.join(' · '),
+      estado: pendiente ? 'Requiere valoración' : 'Listo para enviar',
+      estadoChip: `padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ${pendiente ? 'background: #FDF0E6; color: #A8480A' : 'background: #E1EEF9; color: #0275CC'}`, seguimiento };
+  }
+}
+</script>
+</body>
+</html>

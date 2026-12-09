@@ -1,0 +1,379 @@
+{
+ "nota": "Inventario de pantallas del prototipo (lienzo de diseño) y recorridos que debe cubrir el producto en PC y móvil.",
+ "pantallas": [
+  {
+   "id": "Main",
+   "journey": "panel_direccion",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Main",
+   "journey": "okr",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Comercial",
+   "journey": "ficha_comercial_twin",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Comercial",
+   "journey": "informes_twin",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Movil-Inicio",
+   "journey": "coaching_comercial",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-WhatsApp",
+   "journey": "whatsapp_asistente",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Ficha",
+   "journey": "ficha_cliente",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Agenda",
+   "journey": "agenda",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Agenda",
+   "journey": "agenda_premium",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Movil-Agenda",
+   "journey": "agenda",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Agenda",
+   "journey": "agenda_premium",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Tablero",
+   "journey": "tablero_equipo",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Cliente",
+   "journey": "ficha_cliente",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Cliente",
+   "journey": "lista_clientes",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Cliente",
+   "journey": "presupuestos",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Seleccion",
+   "journey": "perfil_incorporacion",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Ajustes",
+   "journey": "ajustes_empresa",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Movil-Heredados",
+   "journey": "informe_cliente",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Cliente",
+   "journey": "informe_cliente",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Movil-Llamada",
+   "journey": "llamadas",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Aprobacion",
+   "journey": "aprobaciones",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Personas",
+   "journey": "alta_usuario_dna",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Personas",
+   "journey": "avatar_mando",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Valoraciones",
+   "journey": "aprobaciones",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Valoraciones",
+   "journey": "coaching_comercial",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Embudo",
+   "journey": "embudo",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Embudo",
+   "journey": "asistente_ia",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Comunicacion",
+   "journey": "bandeja_whatsapp",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Comunicacion",
+   "journey": "secuencias",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Comunicacion",
+   "journey": "felicitaciones",
+   "plataforma": "pc"
+  },
+  {
+   "id": "Movil-Embudo",
+   "journey": "embudo",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Embudo",
+   "journey": "lista_clientes",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Direccion",
+   "journey": "panel_direccion",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Direccion",
+   "journey": "okr",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Mensajes",
+   "journey": "bandeja_whatsapp",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Mensajes",
+   "journey": "asistente_ia",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Presupuestos",
+   "journey": "presupuestos",
+   "plataforma": "movil"
+  },
+  {
+   "id": "Movil-Presupuestos",
+   "journey": "tablero_equipo",
+   "plataforma": "movil"
+  }
+ ],
+ "journeys": [
+  {
+   "id": "panel_direccion",
+   "nombre": "Panel de dirección",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "ficha_comercial_twin",
+   "nombre": "Ficha del comercial + Twin",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  {
+   "id": "coaching_comercial",
+   "nombre": "Coaching y retos del comercial",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "lista_clientes",
+   "nombre": "Lista y búsqueda de clientes",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "ficha_cliente",
+   "nombre": "Ficha de cliente",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "embudo",
+   "nombre": "Embudo de oportunidades",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "agenda",
+   "nombre": "Agenda / calendario con alarmas",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "whatsapp_asistente",
+   "nombre": "Asistente de WhatsApp",
+   "plataformas": [
+    "movil"
+   ]
+  },
+  {
+   "id": "bandeja_whatsapp",
+   "nombre": "Bandeja de WhatsApp con clientes",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "okr",
+   "nombre": "OKR",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "informes_twin",
+   "nombre": "Informes del Twin",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  {
+   "id": "alta_usuario_dna",
+   "nombre": "Alta de usuario + vínculo DNA",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  {
+   "id": "ajustes_empresa",
+   "nombre": "Ajustes de empresa, plan e integraciones",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  {
+   "id": "tablero_equipo",
+   "nombre": "Tablero de equipo (tipo Trello)",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "presupuestos",
+   "nombre": "Presupuestos",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "perfil_incorporacion",
+   "nombre": "Perfil para nueva incorporación",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  {
+   "id": "avatar_mando",
+   "nombre": "Avatar para nuevo mando",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  {
+   "id": "agenda_premium",
+   "nombre": "Agenda premium (videollamadas, reservas, equipo)",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "llamadas",
+   "nombre": "Llamada con grabación y resumen",
+   "plataformas": [
+    "movil"
+   ]
+  },
+  {
+   "id": "secuencias",
+   "nombre": "Secuencias de email",
+   "plataformas": [
+    "pc"
+   ]
+  },
+  {
+   "id": "asistente_ia",
+   "nombre": "Asistente de IA",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "informe_cliente",
+   "nombre": "Informe cliente / heredados",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "aprobaciones",
+   "nombre": "Petición de valoración",
+   "plataformas": [
+    "pc",
+    "movil"
+   ]
+  },
+  {
+   "id": "felicitaciones",
+   "nombre": "Felicitaciones",
+   "plataformas": [
+    "pc"
+   ]
+  }
+ ]
+}

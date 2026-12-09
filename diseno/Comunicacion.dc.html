@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Comunicación</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+button{font-family:inherit;cursor:pointer}
+a{color:#0275CC}
+.card{background:#FFFFFF;border:1px solid #E3E6EB;border-radius:12px}
+.muted{color:#5A6170}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.ok{background:#E6F4EA;color:#1E7B3A}.warn{background:#FDF0E6;color:#A8480A}.err{background:#FCE8E6;color:#B42318}.info{background:#E1EEF9;color:#0275CC}
+.btn{padding:10px 14px;border:none;border-radius:8px;background:#0275CC;color:#FFFFFF;font-size:14px;font-weight:600}
+.btn2{padding:10px 14px;border:1px solid #E3E6EB;border-radius:8px;background:#FFFFFF;color:#15181E;font-size:14px}
+h1{margin:0;font-family:'Space Grotesk';font-weight:600}
+h2{margin:0;font-size:16px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center}
+.bar{height:6px;border-radius:3px;background:#EEF0F3}.bar>div{height:6px;border-radius:3px;background:#0275CC}
+</style>
+</helmet>
+<div style="min-height: 820px; background: #F5F6F8; display: flex; flex-direction: column">
+  <div style="height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+    <div><h1 style="font-size: 28px">Comunicación con clientes</h1><p class="muted" style="margin: 4px 0 0; font-size: 14px">Bandeja de WhatsApp · secuencias de email · felicitaciones</p></div>
+    <div role="tablist" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E6EB; "><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" onClick="{{t.pick}}" style="{{t.est}}">{{t.t}}</button></sc-for></div>
+    <sc-if value="{{es_wa}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<section class="card" aria-label="Conversaciones" style="flex: 1 1 300px; min-width: 0; overflow: hidden">
+  <div style="padding: 12px 16px; background: #E1EEF9; font-size: 13px"><div class="row" style="justify-content: space-between"><b>Ana Romero · Ópticas Alcazaba</b><span class="chip ok">Ventana abierta 18 h</span></div><div class="muted">¿Me mandas el presupuesto actualizado?</div></div>
+  <div style="padding: 12px 16px; border-top: 1px solid #EEF0F3; font-size: 13px"><div class="row" style="justify-content: space-between"><b>José Pérez · Talleres Ruiz</b><span class="chip warn">Ventana cerrada</span></div><div class="muted">Último mensaje hace 3 días</div></div>
+  <div style="padding: 12px 16px; border-top: 1px solid #EEF0F3; font-size: 13px"><div class="row" style="justify-content: space-between"><b>Número desconocido</b><span class="chip info">Sin asignar</span></div><div class="muted">Hola, quería información…</div></div>
+</section>
+<section class="card" aria-label="Chat" style="flex: 2 1 560px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+  <h2>Ana Romero · Ópticas Alcazaba Sierra</h2>
+  <div style="max-width: 70%; padding: 10px 12px; border-radius: 12px; background: #F5F6F8; font-size: 14px">¿Me mandas el presupuesto actualizado?</div>
+  <div style="align-self: flex-end; max-width: 70%; padding: 10px 12px; border-radius: 12px; background: #E1EEF9; font-size: 14px">Claro, te lo envío ahora por email.</div>
+  <div class="muted" style="font-size: 12px">Ventana de 24 h de Meta abierta hasta mañana 09:12: puedes escribir texto libre. Fuera de la ventana solo se envían plantillas aprobadas.</div>
+  <div class="row"><input placeholder="Escribe un mensaje…" style="flex: 1; min-width: 0; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit"><button class="btn">Enviar</button><button class="btn2">Plantillas</button></div>
+  <div class="muted" style="font-size: 12px">Todo queda en la ficha del cliente. Consentimiento de WhatsApp registrado el 12/01/2027.</div>
+</section></div></sc-if>
+    <sc-if value="{{es_seq}}" hint-placeholder-val="{{ true }}"><section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+  <div class="row" style="justify-content: space-between; flex-wrap: wrap"><h2>Secuencia «Lead web · primer contacto»</h2><span class="chip ok">Activa · 42 inscritos</span></div>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px">
+    <div style="flex: 1 1 200px; padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Día 0 · Email</b><div class="muted">Presentación y caso de éxito</div></div>
+    <div style="flex: 1 1 200px; padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Día 2 · Llamada</b><div class="muted">Tarea en la agenda del comercial</div></div>
+    <div style="flex: 1 1 200px; padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Día 5 · Email</b><div class="muted">Recordatorio con propuesta de cita</div></div>
+    <div style="flex: 1 1 200px; padding: 12px; border-radius: 10px; background: #F5F6F8"><b>Día 10 · Email</b><div class="muted">Último contacto</div></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font-size: 13px"><div>Abiertos <b>58%</b></div><div>Respondidos <b>17%</b></div><div>Pausados al responder <b>7</b></div><div>Bajas <b>2</b></div></div>
+  <div class="muted" style="font-size: 12px">Cada email comercial lleva enlace de baja (LSSI-CE). Si el cliente responde, la secuencia se pausa y avisa al comercial. Los recordatorios de citas son transaccionales y siguen llegando tras una baja comercial.</div>
+</section></sc-if>
+    <sc-if value="{{es_fel}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="card" style="flex: 2 1 560px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+  <h2>Próximas felicitaciones</h2>
+  <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px; font-size: 13px"><span><b>12 jul</b> · Ana Romero (Ópticas Alcazaba) · cumpleaños</span><span class="chip info">Email automático</span></div>
+  <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px; font-size: 13px"><span><b>15 jul</b> · José Pérez (Talleres Ruiz) · cumpleaños</span><span class="chip info">Aviso al comercial para llamar</span></div>
+  <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px; font-size: 13px"><span><b>1 ene</b> · Año Nuevo · 216 contactos</span><span class="chip ok">Programada</span></div>
+  <div class="row" style="justify-content: space-between; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px; font-size: 13px"><span>Hostal Mirador · se dio de baja de felicitaciones</span><span class="chip warn">No se envía</span></div>
+</section>
+<section class="card" style="flex: 1 1 320px; min-width: 0; padding: 20px; font-size: 13px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px"><h2>Ajustes</h2><div>Solo se guarda día y mes del cumpleaños, nunca el año.</div><div>Envío a las 9:00 hora del cliente, con la imagen corporativa de la empresa.</div><div>Cada felicitación incluye enlace para no recibir más.</div></section></div></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+const TABS = ["wa", "seq", "fel"];
+const LAB = ["Bandeja de WhatsApp", "Secuencias de email", "Felicitaciones"];
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: TABS[0] }; }
+  renderVals() {
+    const v = { tabs: TABS.map((t, i) => ({ t: LAB[i], pick: () => this.setState({ tab: t }),
+      est: this.state.tab === t ? 'padding: 9px 12px; border: none; border-bottom: 2px solid #0275CC; background: transparent; color: #0275CC; font-size: 14px; font-weight: 600' : 'padding: 9px 12px; border: none; border-bottom: 2px solid transparent; background: transparent; color: #5A6170; font-size: 14px' })) };
+    TABS.forEach((t) => { v['es_' + t] = this.state.tab === t; });
+    return typeof extra === 'function' ? Object.assign(v, extra(this)) : v;
+  }
+}
+</script>
+</body>
+</html>

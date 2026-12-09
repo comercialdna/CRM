@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agenda premium</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+a{color:#0275CC}a:hover{color:#015CA3}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1040px; background: #F5F6F8; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <div style="margin: -24px -24px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 28px; font-weight: 600; flex: 1 1 260px">Agenda</h1>
+    <div role="group" aria-label="Vista" style="display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px">
+      <sc-for list="{{vistas}}" as="v" hint-placeholder-count="4">
+        <button onClick="{{v.pick}}" style="{{v.style}}">{{v.label}}</button>
+      </sc-for>
+    </div>
+    <button style="padding: 10px 14px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; font-size: 14px">Copiar enlace de reservas</button>
+    <button style="padding: 10px 16px; border: none; border-radius: 8px; background: #0275CC; color: #FFFFFF; font-size: 14px; font-weight: 600">+ Nueva cita</button>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <section aria-label="Semana" style="flex: 3 1 680px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; overflow-x: auto">
+      <div style="min-width: 760px">
+        <div style="display: grid; grid-template-columns: 56px repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #E3E6EB">
+          <div></div>
+          <sc-for list="{{dias}}" as="d" hint-placeholder-count="5">
+            <div style="padding: 12px 10px; font-size: 13px; font-weight: 600; {{d.estilo}}">{{d.label}}<div style="font-size: 11px; font-weight: 500; color: #A8480A">{{d.nota}}</div></div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: 56px repeat(5, minmax(0, 1fr))">
+          <div style="display: flex; flex-direction: column">
+            <sc-for list="{{horas}}" as="h" hint-placeholder-count="10">
+              <div style="height: 72px; font-size: 11px; color: #5A6170; padding: 4px 8px 0 0; text-align: right; box-sizing: border-box">{{h}}</div>
+            </sc-for>
+          </div>
+          <sc-for list="{{columnas}}" as="col" hint-placeholder-count="5">
+            <div style="position: relative; height: 720px; border-left: 1px solid #EEF0F3">
+              <sc-for list="{{col.eventos}}" as="e" hint-placeholder-count="2">
+                <div style="{{e.caja}}">
+                  <div style="font-size: 12px; font-weight: 600; line-height: 1.3">{{e.titulo}}</div>
+                  <div style="font-size: 11px; color: #3B4150">{{e.hora}}</div>
+                  <sc-if value="{{e.video}}" hint-placeholder-val="{{ true }}">
+                    <a href="#" style="margin-top: 4px; align-self: flex-start; padding: 3px 8px; border-radius: 6px; background: #0275CC; color: #FFFFFF; font-size: 11px; font-weight: 600; text-decoration: none">Unirse · {{e.proveedor}}</a>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section aria-label="Próxima" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 12px; color: #5A6170; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em">Próxima · en 12 min</div>
+        <div style="font-size: 16px; font-weight: 600">Demo con Distribuciones Sol</div>
+        <div style="font-size: 13px; color: #5A6170">16:00–16:30 · 3 invitados · 2 confirmados</div>
+        <a href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 10px; background: #0275CC; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3"></path></svg>Unirse a Teams</a>
+      </section>
+      <section aria-label="Reservas" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Página de reservas</h2>
+        <div style="font-size: 13px; color: #5A6170; line-height: 1.5">Los clientes reservan en tus huecos libres: laborables 9–19 h, 2 h de antelación y 15 min de margen. Se crea la cita con videollamada.</div>
+        <div style="font-size: 13px">3 reservas nuevas esta semana</div>
+      </section>
+      <section aria-label="Equipo" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Disponibilidad del equipo</h2>
+        <sc-for list="{{equipo}}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+            <span style="width: 110px">{{m.nombre}}</span>
+            <div style="flex: 1; height: 10px; border-radius: 5px; background: #EEF0F3; position: relative"><div style="{{m.barra}}"></div></div>
+            <span style="width: 64px; text-align: right; color: #5A6170">{{m.estado}}</span>
+          </div>
+        </sc-for>
+        <div style="font-size: 11px; color: #5A6170">Los compañeros solo ven ocupado / libre.</div>
+      </section>
+      <section aria-label="Hoy" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Avisos de hoy</h2>
+        <div style="display: flex; gap: 8px; align-items: center; font-size: 13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B46C1" stroke-width="2" aria-hidden="true"><path d="M4 21h16M5 21v-7h14v7M12 14V9M9 6a3 3 0 0 0 6 0c0-2-3-4-3-4s-3 2-3 4z"></path></svg><span>Cumpleaños de <b>Ana Romero</b> (Talleres Ruiz) · felicitación enviada</span></div>
+        <div style="font-size: 13px; color: #A8480A">Conflicto: visita a Marbella y llamada a las 12:00 sin margen de desplazamiento</div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vista: 'Semana' }; }
+  renderVals() {
+    const on = 'padding: 8px 12px; border: none; border-radius: 7px; background: #0275CC; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer';
+    const off = 'padding: 8px 12px; border: none; border-radius: 7px; background: transparent; color: #15181E; font-size: 13px; cursor: pointer';
+    const vistas = ['Día', 'Semana', 'Mes', 'Lista'].map((l) => ({ label: l, style: this.state.vista === l ? on : off, pick: () => this.setState({ vista: l }) }));
+    const dias = [['Lun 13', '1:1 equipo'], ['Mar 14', ''], ['Mié 15', ''], ['Jue 16', ''], ['Vie 17', 'Málaga de vacaciones']].map(([label, nota], i) => ({ label, nota, estilo: i === 3 ? 'color: #0275CC' : '' }));
+    const horas = ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+    const tipos = { reunion: ['#E1EEF9', '#0275CC'], visita: ['#FDF0E6', '#A8480A'], llamada: ['#EEF0F3', '#5A6170'], bloque: ['#F1ECFB', '#6B46C1'] };
+    const ev = (dia, h, dur, titulo, tipo, video, proveedor) => ({ dia, titulo, hora: `${Math.floor(h)}:${h % 1 ? '30' : '00'} · ${dur * 60} min`, video, proveedor,
+      caja: `position: absolute; left: 4px; right: 4px; top: ${(h - 9) * 72 + 2}px; height: ${dur * 72 - 4}px; background: ${tipos[tipo][0]}; border-left: 3px solid ${tipos[tipo][1]}; border-radius: 6px; padding: 6px 8px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden` });
+    const eventos = [
+      ev(0, 10, 0.5, '1:1 Comercial Málaga', 'reunion', true, 'Zoom'), ev(0, 12, 1.5, 'Visita Talleres Ruiz · Marbella', 'visita', false),
+      ev(1, 9.5, 1, 'Bloque: preparar propuestas', 'bloque', false), ev(1, 13, 0.5, 'Llamada José Pérez', 'llamada', false), ev(1, 16, 1, 'Reunión Hostal Mirador', 'reunion', true, 'Meet'),
+      ev(2, 11, 1, 'Visita Clínica Costa', 'visita', false), ev(2, 15, 0.5, 'Reserva web · Cliente nuevo', 'reunion', true, 'Meet'),
+      ev(3, 12, 0.5, 'Llamada seguimiento', 'llamada', false), ev(3, 16, 0.5, 'Demo Distribuciones Sol', 'reunion', true, 'Teams'),
+      ev(4, 10, 1, 'Revisión pipeline', 'reunion', true, 'Zoom')
+    ];
+    const columnas = [0, 1, 2, 3, 4].map((d) => ({ eventos: eventos.filter((e) => e.dia === d) }));
+    const barra = (a, b, color) => `position: absolute; left: ${a}%; width: ${b}%; top: 0; bottom: 0; border-radius: 5px; background: ${color}`;
+    const equipo = [['Málaga', 'Vacaciones', barra(0, 100, '#F3C9A8')], ['Sevilla', 'Libre 16 h', barra(10, 40, '#A9D3F2')], ['Cádiz', 'Ocupado', barra(0, 85, '#A9D3F2')], ['Granada', 'Libre', barra(60, 15, '#A9D3F2')]]
+      .map(([nombre, estado, b]) => ({ nombre, estado, barra: b }));
+    return { vistas, dias, horas, columnas, equipo };
+  }
+}
+</script>
+</body>
+</html>

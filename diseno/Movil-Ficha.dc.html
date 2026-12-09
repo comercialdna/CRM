@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha de cliente (móvil)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E}
+a{color:#0275CC}a:hover{color:#015CA3}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; display: flex; flex-direction: column; overflow: hidden">
+  <header style="padding: 14px 16px 16px; background: #FFFFFF; border-bottom: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Movil-Inicio.dc.html" aria-label="Volver" style="color: #15181E; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div style="flex: 1; min-width: 0">
+        <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 600">Talleres Ruiz</h1>
+        <div style="font-size: 13px; color: #5A6170">José Pérez · Gerente · Marbella</div>
+      </div>
+      <span style="padding: 4px 10px; border-radius: 999px; background: #E1EEF9; color: #0275CC; font-size: 12px; font-weight: 600">Cliente</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <button style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1px solid #E3E6EB; border-radius: 10px; background: #FFFFFF; font-size: 12px; color: #15181E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0275CC" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>Llamar</button>
+      <button style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1px solid #E3E6EB; border-radius: 10px; background: #FFFFFF; font-size: 12px; color: #15181E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0275CC" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.8A8 8 0 1 1 21 12z"></path></svg>WhatsApp</button>
+      <button style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1px solid #E3E6EB; border-radius: 10px; background: #FFFFFF; font-size: 12px; color: #15181E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0275CC" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Email</button>
+      <button style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1px solid #E3E6EB; border-radius: 10px; background: #FFFFFF; font-size: 12px; color: #15181E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0275CC" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Agendar</button>
+    </div>
+  </header>
+
+  <div style="flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <section aria-label="Oportunidad" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Equipamiento taller 2027</h2><span style="font-family: 'Space Grotesk'; font-size: 17px; font-weight: 600">4.500 €</span></div>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px">
+        <div style="height: 6px; border-radius: 3px; background: #0275CC"></div><div style="height: 6px; border-radius: 3px; background: #0275CC"></div><div style="height: 6px; border-radius: 3px; background: #0275CC"></div><div style="height: 6px; border-radius: 3px; background: #0275CC"></div><div style="height: 6px; border-radius: 3px; background: #0275CC"></div><div style="height: 6px; border-radius: 3px; background: #0275CC"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A6170"><span>Etapa: <b style="color: #0275CC">Ganada</b></span><span>Cerrada hoy por audio</span></div>
+    </section>
+
+    <section aria-label="Próxima acción" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div style="width: 40px; height: 40px; border-radius: 10px; background: #E1EEF9; color: #0275CC; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+      <div><div style="font-size: 12px; color: #5A6170">Próxima acción</div><div style="font-size: 14px; font-weight: 600">Llamada · jueves 11/12, 10:00</div></div>
+    </section>
+
+    <section aria-label="Historial" style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Historial</h2>
+      <sc-for list="{{events}}" as="e" hint-placeholder-count="5">
+        <div style="display: flex; gap: 10px">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #0275CC; margin-top: 6px; flex-shrink: 0"></span>
+          <div style="flex: 1; min-width: 0">
+            <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13px; font-weight: 600">{{e.type}}</span><span style="font-size: 12px; color: #5A6170">{{e.when}}</span></div>
+            <div style="font-size: 13px; color: #5A6170; line-height: 1.4">{{e.text}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const events = [
+      { type: 'Venta cerrada', when: 'Hoy 09:13', text: '4.500 € · registrada por audio de WhatsApp' },
+      { type: 'Visita presencial', when: 'Hoy 09:30', text: 'Nota: quiere ampliar a segunda nave en primavera' },
+      { type: 'WhatsApp', when: 'Ayer', text: 'Envío de propuesta revisada (PDF)' },
+      { type: 'Llamada · 6 min', when: '5 dic', text: 'Resumen IA: pide mejor plazo de entrega' },
+      { type: 'Reunión Teams', when: '2 dic', text: 'Demo de producto con el gerente' }
+    ];
+    return { events };
+  }
+}
+</script>
+</body>
+</html>

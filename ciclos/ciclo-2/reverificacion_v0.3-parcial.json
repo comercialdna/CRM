@@ -1,0 +1,200 @@
+{
+  "ciclo": 2,
+  "version_modelo": "0.2",
+  "incidencias": [
+    {
+      "id": "TWIN-FP-RUIDO",
+      "severidad": "alta",
+      "area": "twin",
+      "canal": "pc",
+      "titulo": "Alertas del Twin por ruido estadístico (indicadores con pocos datos en la ventana)",
+      "detalle": "Un comercial que cumple recibe alertas por variaciones normales: falta muestra mínima y confirmación sostenida.",
+      "ejemplo": "Comercial Huelva · visitas_mes · 2027-10-04 · real 6.00 vs esperado 10.64",
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ajustes_empresa-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ajustes de empresa, plan e integraciones (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-alta_usuario_dna-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Alta de usuario + vínculo DNA (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-coaching_comercial-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Coaching y retos del comercial (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ficha_cliente-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ficha de cliente (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-okr-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: OKR (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-panel_direccion-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Panel de dirección (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    }
+  ],
+  "resumen": {
+    "alta": 1,
+    "baja": 14
+  },
+  "metricas": {
+    "leads_web": 261,
+    "acciones_móvil": 23788,
+    "acciones_pc": 15898,
+    "seg_denegado_ok": 251,
+    "seg_director_ok": 251,
+    "seg_multiempresa_ok": 251,
+    "seg_rol_ok": 251,
+    "wa_mensajes": 1863,
+    "wa_eventos": 1642,
+    "wa_confirmacion_boton": 1068,
+    "wa_audio_rechazado_amable": 221,
+    "wa_abandonadas": 118,
+    "twin_alertas": 16,
+    "twin_alertas_correctas": 15,
+    "wa_aclaraciones": 43,
+    "okr_individual_bloqueado_plan": 1,
+    "twin_falsas_alarmas": 1,
+    "segundos_simulacion": 5.7,
+    "alarmas_total": 1444,
+    "eventos": 1444,
+    "oportunidades": 1994,
+    "actividades": 35111,
+    "clientes": 1840
+  },
+  "latencia_p95_ms": {
+    "run_alarms": 0.0,
+    "run_reports": 0.0,
+    "web_lead": 0.05,
+    "twin_daily": 5.85,
+    "recompute_krs": 12.66,
+    "create_account": 0.22,
+    "create_contact": 0.01,
+    "create_deal": 0.01,
+    "create_task": 0.0,
+    "log_activity": 0.0,
+    "move_deal": 0.01,
+    "complete_task": 0.0,
+    "wa_inbound": 1.13
+  }
+}

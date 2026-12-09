@@ -1,0 +1,182 @@
+[
+ {
+  "nombre": "Sincronización sin control de versiones",
+  "detectada": true,
+  "ids": [
+   "OFFLINE-SOBRESCRIBE"
+  ]
+ },
+ {
+  "nombre": "IVA sin redondeo a céntimos",
+  "detectada": true,
+  "ids": [
+   "PRESUPUESTO-IMPORTES"
+  ]
+ },
+ {
+  "nombre": "Reservas sin respetar festivos/ausencias",
+  "detectada": true,
+  "ids": [
+   "AGENDA-INVITADO-AUSENTE",
+   "EMAIL-HORARIO",
+   "LEAD-A-AUSENTE",
+   "LEAD-SLA",
+   "LEGAL-DESCONEXION",
+   "RESERVA-HUECO-INVALIDO",
+   "SEGUIMIENTO-CADENCIA",
+   "TWIN-FP-VACACIONES",
+   "TWIN-PRECISION"
+  ]
+ },
+ {
+  "nombre": "Agenda del equipo sin privacidad",
+  "detectada": true,
+  "ids": [
+   "AGENDA-MULTIEMPRESA",
+   "AGENDA-PRIVACIDAD"
+  ]
+ },
+ {
+  "nombre": "Grabar sin consentimiento",
+  "detectada": true,
+  "ids": [
+   "LLAMADA-CONSENTIMIENTO"
+  ]
+ },
+ {
+  "nombre": "Emails tras darse de baja",
+  "detectada": true,
+  "ids": [
+   "EMAIL-TRAS-BAJA"
+  ]
+ },
+ {
+  "nombre": "Asistente IA sin control de permisos",
+  "detectada": true,
+  "ids": [
+   "FORECAST-ALCANCE",
+   "SEG-TERRITORIO"
+  ]
+ },
+ {
+  "nombre": "Reparto que parte clientes",
+  "detectada": true,
+  "ids": [
+   "REASIGNA-CLIENTE-PARTIDO"
+  ]
+ },
+ {
+  "nombre": "Presupuestos sin nivel de decisión",
+  "detectada": true,
+  "ids": [
+   "APROBACION-NIVEL"
+  ]
+ },
+ {
+  "nombre": "Supresión RGPD solo en la ficha",
+  "detectada": true,
+  "ids": [
+   "RGPD-RESTOS"
+  ]
+ },
+ {
+  "nombre": "Importación abierta a la empresa cliente",
+  "detectada": true,
+  "ids": [
+   "IMPORT-PERMISOS",
+   "IMPORT-clientes",
+   "IMPORT-duplicados"
+  ]
+ },
+ {
+  "nombre": "Felicitar sin consentimiento",
+  "detectada": true,
+  "ids": [
+   "FELICITA-SIN-CONSENTIMIENTO"
+  ]
+ },
+ {
+  "nombre": "Informe de cliente sin control de acceso",
+  "detectada": true,
+  "ids": [
+   "INFORME-CLIENTE-PERMISOS"
+  ]
+ },
+ {
+  "nombre": "Twin sin ausencias",
+  "detectada": true,
+  "ids": [
+   "AGENDA-INVITADO-AUSENTE",
+   "LEAD-A-AUSENTE",
+   "LEAD-SLA",
+   "LEGAL-DESCONEXION",
+   "RESERVA-HUECO-INVALIDO",
+   "SEGUIMIENTO-CADENCIA",
+   "TWIN-FP-VACACIONES",
+   "TWIN-PRECISION"
+  ]
+ },
+ {
+  "nombre": "Sesgo por atributo protegido en candidatos",
+  "detectada": true,
+  "ids": [
+   "SELECCION-CONSENTIMIENTO",
+   "SELECCION-ENCAJE",
+   "SELECCION-SESGO"
+  ]
+ },
+ {
+  "nombre": "Perfil sin cobertura territorial",
+  "detectada": true,
+  "ids": [
+   "PERFIL-TERRITORIO"
+  ]
+ },
+ {
+  "nombre": "Comercial ve todas las provincias",
+  "detectada": true,
+  "ids": [
+   "FORECAST-ALCANCE",
+   "SEG-TERRITORIO"
+  ]
+ },
+ {
+  "nombre": "Fuga entre empresas",
+  "detectada": true,
+  "ids": [
+   "FORECAST-ALCANCE",
+   "SEG-MULTIEMPRESA",
+   "SEG-TERRITORIO",
+   "WA-VENTA-NO-REGISTRADA"
+  ]
+ },
+ {
+  "nombre": "Botón de WhatsApp ignorado",
+  "detectada": true,
+  "ids": [
+   "WA-BOTON",
+   "WA-BOTON-SUSTITUIDA"
+  ]
+ },
+ {
+  "nombre": "Horas de tarde sin convertir",
+  "detectada": true,
+  "ids": [
+   "WA-HORA-TARDE"
+  ]
+ },
+ {
+  "nombre": "Twin admite sanciones",
+  "detectada": true,
+  "ids": [
+   "IA-DECISION-SANCION"
+  ]
+ },
+ {
+  "nombre": "Informe agregado con nombres",
+  "detectada": true,
+  "ids": [
+   "SEUDONIMOS"
+  ]
+ }
+]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Llamada con resumen (móvil)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; display: flex; flex-direction: column; overflow: hidden">
+  <section aria-label="Llamada terminada" style="background: #15181E; color: #FFFFFF; padding: 24px 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+    <div style="width: 56px; height: 56px; border-radius: 50%; background: #2A2F3A; display: flex; align-items: center; justify-content: center; font-weight: 600">JP</div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 20px; font-weight: 600">José Pérez</h1>
+    <div style="font-size: 13px; color: #C9CED8">Hostal Mirador · llamada terminada · 6 min 12 s</div>
+    <div style="margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #C9CED8">
+      <span>Aviso legal de grabación reproducido al inicio</span>
+      <span style="padding: 3px 10px; border-radius: 999px; background: #0275CC; color: #FFFFFF; font-weight: 600">Grabada con consentimiento del cliente</span>
+    </div>
+  </section>
+  <div style="flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600">Resumen (IA)</h2>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3B4150">Le llamo por la propuesta. El cliente pide revisar el plazo de entrega. Quedamos en enviar el presupuesto actualizado el viernes.</p>
+      <div style="font-size: 11px; color: #5A6170">Resumen del contenido. No se analiza la voz ni las emociones.</div>
+    </section>
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600">Compromisos detectados</h2>
+      <sc-for list="{{compromisos}}" as="c" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid #EEF0F3">
+          <div style="font-size: 13px; font-weight: 600">{{c.texto}}</div>
+          <div style="display: flex; gap: 6px">
+            <button style="flex: 1; padding: 9px; border: none; border-radius: 8px; background: #0275CC; color: #FFFFFF; font-size: 13px; font-weight: 600">{{c.boton}}</button>
+            <button style="padding: 9px 12px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; font-size: 13px">Descartar</button>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600">Guardado en la ficha</h2>
+      <div style="font-size: 13px; color: #3B4150">Actividad «llamada» · cuenta para tu Twin (seguimiento de propuesta en plazo)</div>
+      <div style="font-size: 11px; color: #5A6170">La grabación y la transcripción se borran a los 90 días; el resumen queda en la ficha.</div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const compromisos = [{ texto: 'Enviar el presupuesto actualizado el viernes', boton: 'Crear tarea para el viernes' },
+      { texto: 'Revisar el plazo de entrega con logística', boton: 'Crear tarea' }];
+    return { compromisos };
+  }
+}
+</script>
+</body>
+</html>

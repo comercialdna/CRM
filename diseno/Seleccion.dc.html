@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Perfil del puesto y selección</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+a{color:#0275CC}a:hover{color:#015CA3}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1060px; background: #F5F6F8; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <div style="margin: -24px -24px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 28px; font-weight: 600">Nueva incorporación · Comercial Huelva</h1>
+    <p style="margin: 4px 0 0; font-size: 14px; color: #5A6170">Activo de venta → avatar del puesto → candidatos con informe Comercial DNA → entrevista humana → decisión de una persona</p>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <section aria-label="Avatar" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 12px; color: #5A6170; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em">Avatar recomendado</div>
+      <div style="font-family: 'Space Grotesk'; font-size: 24px; font-weight: 600">Consultor</div>
+      <sc-for list="{{objetivo}}" as="o" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{o.label}}</span><span style="color: #5A6170">≥ {{o.v}}</span></div>
+          <div style="height: 6px; border-radius: 3px; background: #EEF0F3"><div style="{{o.bar}}"></div></div>
+        </div>
+      </sc-for>
+      <div style="font-size: 13px; font-weight: 600">Por qué este perfil</div>
+      <ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: #3B4150">
+        <li>Provincia sin comercial asignado: Huelva</li>
+        <li>Macrodominio más débil del equipo: seguimiento (61/100)</li>
+        <li>2 alertas del Twin en seguimiento (90 días)</li>
+        <li>Activo de venta B2B, ticket 7.000 €, ciclo 45 días</li>
+      </ul>
+      <div style="font-size: 12px; color: #5A6170; background: #F5F6F8; border-radius: 8px; padding: 10px; line-height: 1.5">No se usan edad, sexo, nacionalidad ni otros atributos protegidos. El avatar describe el puesto, no evalúa personas.</div>
+    </section>
+
+    <section aria-label="Candidatos" style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px">
+      <div style="padding: 16px 18px; border-bottom: 1px solid #E3E6EB; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Candidatos con informe DNA</h2>
+        <span style="font-size: 13px; color: #5A6170">8 con consentimiento · 1 excluido sin consentimiento</span>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="min-width: 640px">
+          <div style="display: grid; grid-template-columns: 1.1fr 1fr 2fr 1fr 1fr; gap: 12px; padding: 10px 18px; font-size: 12px; color: #5A6170; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em">
+            <div>Candidato</div><div>Encaje DNA</div><div>Brechas</div><div>Entrevista</div><div>Combinada</div>
+          </div>
+          <sc-for list="{{candidatos}}" as="c" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: 1.1fr 1fr 2fr 1fr 1fr; gap: 12px; padding: 12px 18px; border-top: 1px solid #EEF0F3; align-items: center; font-size: 14px">
+              <div style="font-weight: 600">{{c.ref}}</div>
+              <div style="font-variant-numeric: tabular-nums">{{c.encaje}}</div>
+              <div style="font-size: 12px; color: #5A6170">{{c.brechas}}</div>
+              <div><span style="{{c.chip}}">{{c.entrevista}}</span></div>
+              <div style="font-weight: 600; font-variant-numeric: tabular-nums">{{c.combinada}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="padding: 16px 18px; border-top: 1px solid #E3E6EB; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; color: #5A6170">El ranking final solo incluye candidatos entrevistados por una persona. La decisión es humana y queda registrada con su justificación.</div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Justificación de la decisión
+          <textarea aria-label="Justificación" style="min-height: 70px; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit; font-weight: 400">Mejor conocimiento del mercado onubense y referencias contrastadas.</textarea>
+        </label>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button style="padding: 10px 16px; border: none; border-radius: 8px; background: #0275CC; color: #FFFFFF; font-size: 14px; font-weight: 600">Elegir a C3</button>
+          <button style="padding: 10px 16px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; font-size: 14px">Avatar para nuevo mando…</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const objetivo = [['Prospección', 60], ['Relación', 60], ['Seguimiento', 85], ['Resultados', 60]]
+      .map(([label, v]) => ({ label, v, bar: `width: ${v}%; height: 6px; border-radius: 3px; background: ${v >= 80 ? '#0275CC' : '#9AA3B2'}` }));
+    const chip = (ok) => `padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; ${ok ? 'background: #E1EEF9; color: #0275CC' : 'background: #EEF0F3; color: #5A6170'}`;
+    const candidatos = [['C3', '96,2', 'seguimiento −4', '9/10', '93,7'], ['C5', '93,5', 'relación −8, resultados −3', '7/10', '84,1'], ['C1', '91,0', 'seguimiento −12', '6/10', '78,6'],
+      ['C6', '90,3', 'prospección −9, seguimiento −8', '5/10', '74,2'], ['C0', '88,8', 'seguimiento −21', 'Pendiente', '—'], ['C2', '84,1', 'seguimiento −30, relación −4', 'Pendiente', '—']]
+      .map(([ref, encaje, brechas, ent, comb]) => ({ ref, encaje, brechas, entrevista: ent, combinada: comb, chip: chip(ent !== 'Pendiente') }));
+    return { objetivo, candidatos };
+  }
+}
+</script>
+</body>
+</html>

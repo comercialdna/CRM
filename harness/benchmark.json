@@ -1,0 +1,230 @@
+{
+  "nota": "Funciones de referencia de los CRM analizados en este hilo (investigación de diciembre de 2026 + conocimiento general del mercado). Antes de usarlo comercialmente, verificar cada punto en la web del fabricante.",
+  "crm": [
+    "Pipedrive",
+    "HubSpot",
+    "Zoho CRM",
+    "Salesforce",
+    "Clientify",
+    "Kommo",
+    "Close"
+  ],
+  "funciones": [
+    {
+      "id": "embudo",
+      "nombre": "Embudo visual de oportunidades",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Kommo",
+        "Close"
+      ]
+    },
+    {
+      "id": "actividades",
+      "nombre": "Registro de actividades y timeline",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Kommo",
+        "Close"
+      ]
+    },
+    {
+      "id": "calendario_alarmas",
+      "nombre": "Calendario con recordatorios",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Kommo",
+        "Close"
+      ]
+    },
+    {
+      "id": "sync_google_microsoft",
+      "nombre": "Sincronización Google / Microsoft",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Close"
+      ]
+    },
+    {
+      "id": "roles_territorios",
+      "nombre": "Roles, equipos y visibilidad",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce"
+      ]
+    },
+    {
+      "id": "bandeja_whatsapp_clientes",
+      "nombre": "Bandeja de WhatsApp con clientes",
+      "tienen": [
+        "Kommo",
+        "Clientify",
+        "Pipedrive",
+        "HubSpot"
+      ]
+    },
+    {
+      "id": "deteccion_duplicados",
+      "nombre": "Detección y fusión de duplicados",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce"
+      ]
+    },
+    {
+      "id": "captura_leads_web",
+      "nombre": "Formularios web / captura de leads con asignación",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Kommo"
+      ]
+    },
+    {
+      "id": "rgpd_supresion",
+      "nombre": "Supresión de datos (RGPD)",
+      "tienen": [
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify"
+      ]
+    },
+    {
+      "id": "prevision_ventas",
+      "nombre": "Previsión de ventas (forecast)",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce"
+      ]
+    },
+    {
+      "id": "automatizaciones",
+      "nombre": "Automatizaciones de flujo",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Kommo",
+        "Close"
+      ]
+    },
+    {
+      "id": "secuencias_email",
+      "nombre": "Secuencias / plantillas de email",
+      "tienen": [
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Close"
+      ]
+    },
+    {
+      "id": "llamadas_grabacion_resumen",
+      "nombre": "Llamadas con grabación y resumen IA",
+      "tienen": [
+        "Close",
+        "HubSpot",
+        "Salesforce"
+      ]
+    },
+    {
+      "id": "app_movil_offline",
+      "nombre": "App móvil con modo sin conexión",
+      "tienen": [
+        "Pipedrive",
+        "Salesforce",
+        "Zoho CRM"
+      ]
+    },
+    {
+      "id": "presupuestos",
+      "nombre": "Presupuestos / cotizaciones",
+      "tienen": [
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify"
+      ]
+    },
+    {
+      "id": "importacion",
+      "nombre": "Importación de datos desde Excel/otros CRM",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce",
+        "Clientify",
+        "Kommo",
+        "Close"
+      ]
+    },
+    {
+      "id": "asistente_ia",
+      "nombre": "Asistente de IA sobre los datos del CRM",
+      "tienen": [
+        "Salesforce",
+        "HubSpot",
+        "Zoho CRM",
+        "Pipedrive"
+      ]
+    },
+    {
+      "id": "objetivos_metas",
+      "nombre": "Metas/objetivos de ventas",
+      "tienen": [
+        "Pipedrive",
+        "HubSpot",
+        "Zoho CRM",
+        "Salesforce"
+      ]
+    }
+  ],
+  "diferenciales_propios": [
+    "perfil_dna",
+    "twin_alertas",
+    "twin_informes",
+    "okr",
+    "kr_automaticos",
+    "whatsapp_audio_ia",
+    "confirmacion_ia",
+    "tablero_equipo",
+    "perfil_incorporacion",
+    "desconexion_digital",
+    "avatar_mando"
+  ],
+  "equivalencias": {
+    "objetivos_metas": "okr",
+    "embudo": "embudo",
+    "actividades": "actividades"
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha de cliente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+a{color:#0275CC}a:hover{color:#015CA3}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1160px; background: #F5F6F8; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+  <div style="flex: 0 0 100%; margin: -24px -24px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <aside aria-label="Clientes" style="flex: 1 1 280px; max-width: 340px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; overflow: hidden">
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #E3E6EB">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <sc-for list="{{lista}}" as="c" hint-placeholder-count="6">
+      <div style="{{c.estilo}}">
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 14px; font-weight: 600">{{c.nombre}}</span><span style="font-size: 12px; color: #5A6170">{{c.prov}}</span></div>
+        <div style="font-size: 12px; color: #5A6170">{{c.detalle}}</div>
+      </div>
+    </sc-for>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+    <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+      <div style="flex: 1 1 300px">
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+          <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 26px; font-weight: 600">Ópticas Alcazaba Sierra</h1>
+          <span style="padding: 4px 10px; border-radius: 999px; background: #F1ECFB; color: #6B46C1; font-size: 12px; font-weight: 600">Heredado de Comercial Huelva · 30/06</span>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #5A6170">Huelva · CIF B12345678 · Responsable: Comercial Cádiz</p>
+      </div>
+      <button onClick="{{toggleInforme}}" style="display: flex; align-items: center; gap: 8px; padding: 12px 18px; border: none; border-radius: 10px; background: #0275CC; color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg>Informe cliente</button>
+    </section>
+
+    <sc-if value="{{informe}}" hint-placeholder-val="{{ true }}">
+      <section aria-label="Informe cliente" style="background: #FFFFFF; border: 2px solid #0275CC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Informe cliente · hoja de ruta</h2><span style="font-size: 12px; color: #5A6170">Generado hoy 09:02 · privado para ti y dirección</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+          <div style="background: #F5F6F8; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #5A6170">Oportunidad abierta</div><div style="font-size: 16px; font-weight: 600">Negociación · 12.000 €</div></div>
+          <div style="background: #F5F6F8; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #5A6170">Último contacto</div><div style="font-size: 16px; font-weight: 600">hace 27 días</div></div>
+          <div style="background: #F5F6F8; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #5A6170">Compras anteriores</div><div style="font-size: 16px; font-weight: 600">1 ganada · 4.500 €</div></div>
+          <div style="background: #FDF0E6; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #A8480A">Riesgo (Twin anterior)</div><div style="font-size: 14px; font-weight: 600; color: #A8480A">Cartera poco trabajada</div></div>
+        </div>
+        <div style="font-size: 13px; line-height: 1.5; color: #3B4150"><b>Última llamada (03/05):</b> «Hablamos del pedido de primavera. Quiere una demo para su equipo.»</div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{roadmap}}" as="r" hint-placeholder-count="5">
+            <li style="display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid #EEF0F3; border-radius: 10px">
+              <span style="{{r.chip}}">P{{r.p}}</span>
+              <div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600">{{r.accion}}</div><div style="font-size: 12px; color: #5A6170">{{r.motivo}}</div></div>
+              <span style="font-size: 13px; color: #5A6170; white-space: nowrap">{{r.fecha}}</span>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+    </sc-if>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Contacto</h2>
+        <div style="font-size: 14px; font-weight: 600">Ana Romero · Gerente</div>
+        <div style="font-size: 13px; color: #5A6170">ana@opticasalcazaba.es · +34 6•• ••• •41</div>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5A6170">Cumpleaños (día y mes)<input value="14 / 03" aria-label="Cumpleaños" style="padding: 8px 10px; border: 1px solid #E3E6EB; border-radius: 8px; font: inherit; color: #15181E; max-width: 120px"></label>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 13px"><input type="checkbox" checked> Acepta felicitaciones (cumpleaños y Año Nuevo)</label>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 13px"><input type="checkbox" checked> WhatsApp con la empresa</label>
+      </section>
+      <section style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Presupuestos</h2>
+        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>P-2027-00412 · 12.000 € + IVA</span><span style="padding: 2px 8px; border-radius: 999px; background: #FDF0E6; color: #A8480A; font-size: 12px; font-weight: 600">Pendiente de valoración</span></div>
+        <div style="font-size: 12px; color: #5A6170">Descuento 15% > tu nivel (10%) · margen 22% &lt; mínimo 25% · enviado a tu responsable directo</div>
+        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>P-2027-00118 · 4.500 € + IVA</span><span style="padding: 2px 8px; border-radius: 999px; background: #E1EEF9; color: #0275CC; font-size: 12px; font-weight: 600">Aceptado</span></div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'Heredados', informe: true }; }
+  renderVals() {
+    const on = 'padding: 12px; border: none; border-bottom: 2px solid #0275CC; background: #FFFFFF; font-size: 14px; font-weight: 600; color: #0275CC; cursor: pointer';
+    const off = 'padding: 12px; border: none; border-bottom: 2px solid transparent; background: #FFFFFF; font-size: 14px; color: #5A6170; cursor: pointer';
+    const tabs = ['Todos', 'Heredados'].map((l) => ({ label: l === 'Heredados' ? 'Heredados (6)' : 'Todos (148)', style: this.state.tab === l ? on : off, pick: () => this.setState({ tab: l }) }));
+    const item = (nombre, prov, detalle, sel) => ({ nombre, prov, detalle, estilo: `padding: 12px 16px; border-bottom: 1px solid #EEF0F3; display: flex; flex-direction: column; gap: 2px; ${sel ? 'background: #E1EEF9; border-left: 3px solid #0275CC' : ''}` });
+    const heredados = [item('Ópticas Alcazaba Sierra', 'Huelva', 'De Comercial Huelva · 30/06 · 5 pasos', true), item('Bodegas Tartessos', 'Huelva', 'De Comercial Huelva · 30/06 · 3 pasos'), item('Agro Marina', 'Huelva', 'De Comercial Huelva · 30/06 · 2 pasos'),
+      item('Clínica Atlántico', 'Huelva', 'De Comercial Huelva · 30/06 · 4 pasos'), item('Frutas Olivar', 'Huelva', 'De Comercial Huelva · 30/06 · 2 pasos'), item('Reformas Costa', 'Huelva', 'De Comercial Huelva · 30/06 · 3 pasos')];
+    const todos = [item('Talleres Ruiz', 'Cádiz', 'Ganada · próxima visita 18/07'), item('Hostal Mirador', 'Cádiz', 'Propuesta · 7.800 €'), item('Electro Sol', 'Cádiz', 'Cualificado'), item('Ópticas Alcazaba Sierra', 'Huelva', 'Heredado · negociación', true), item('Distribuciones Bética', 'Cádiz', 'Nuevo · lead web'), item('Asesoría Marina', 'Cádiz', 'Reunión 16/07')];
+    const chip = (p) => `flex-shrink: 0; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; ${p === 1 ? 'background: #0275CC; color: #FFFFFF' : p === 2 ? 'background: #E1EEF9; color: #0275CC' : 'background: #EEF0F3; color: #5A6170'}`;
+    const roadmap = [[1, 'Presentarte como nuevo responsable', 'Continuidad de la relación tras el traspaso', '01/07'],
+      [1, 'Llamar para el seguimiento de la negociación (12.000 €)', 'Propuesta sin seguimiento reciente', '01/07'],
+      [2, 'Revisar compromiso de la llamada del 03/05: «Quiere una demo para su equipo»', 'Compromiso detectado en el resumen de la llamada', '05/07'],
+      [2, 'Llamada de reactivación', 'El comercial anterior tenía baja actividad de contacto', '05/07'],
+      [3, 'Proponer una visita presencial', 'Relación presencial floja', '15/07']].map(([p, accion, motivo, fecha]) => ({ p, accion, motivo, fecha, chip: chip(p) }));
+    return { tabs, lista: this.state.tab === 'Heredados' ? heredados : todos, informe: this.state.informe, roadmap,
+      toggleInforme: () => this.setState({ informe: !this.state.informe }) };
+  }
+}
+</script>
+</body>
+</html>

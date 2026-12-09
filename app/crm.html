@@ -1,0 +1,488 @@
+<title>CRM Comercial DNA</title>
+<meta name="claude:search" content="CRM comercial con clientes, embudo de oportunidades, agenda, presupuestos con rango de descuento y aprobación del superior, y un Twin que compara la actividad de cada comercial con lo esperado por su perfil. Se usa en PC y móvil con los mismos datos compartidos. Parecido a un CRM de ventas tipo Pipedrive o HubSpot, con marca blanca.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#010A1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta diaria de un equipo comercial
+   IDEA el cuaderno de ruta del comercial: hoy, clientes, embudo, agenda, presupuestos
+   PICTURE el embudo y la agenda del día, vivos, con los datos del equipo
+   COLOUR ground blanco/gris claro, ink casi negro, cabecera azul noche de la marca, acción azul eléctrico, estados verde/ámbar/rojo
+   TYPE Space Grotesk títulos + Inter texto
+   LAYOUT PC: barra lateral + contenido; móvil: cabecera fina, contenido y barra inferior */
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F8,#0E1117);--sf:light-dark(#FFFFFF,#171B23);--ink:light-dark(#15181E,#ECEEF2);--mut:light-dark(#5A6170,#A3A9B6);--line:light-dark(#E3E6EB,#2A303B);--cab:#010A1A;--cabink:#FFFFFF;--acc:light-dark(#0275CC,#4DA3E8);--accink:light-dark(#FFFFFF,#04121F);--sel:light-dark(#E1EEF9,#132A3F);--ok:light-dark(#1E7B3A,#5BC27A);--okb:light-dark(#E6F4EA,#12301C);--warn:light-dark(#A8480A,#F0A05E);--warnb:light-dark(#FDF0E6,#3A2412);--err:light-dark(#B42318,#F2877D);--errb:light-dark(#FCE8E6,#3D1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(24px,3vw,32px);font-weight:600}
+h2{font-size:18px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100%}
+.side{background:var(--cab);color:var(--cabink);padding:18px 12px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.logo img{height:34px;width:auto;display:block}
+.logo b{font-family:'Space Grotesk';font-size:17px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;border:0;background:none;color:inherit;text-align:left;font-size:14px;opacity:.85;min-height:40px}
+.nav:hover{background:rgba(255,255,255,.08);opacity:1}
+.nav[aria-current=page]{background:rgba(255,255,255,.16);opacity:1;font-weight:600}
+.nav svg{width:18px;height:18px;flex:none}
+.badge{margin-left:auto;background:#F0A05E;color:#1A0E05;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}
+.firma{margin-top:auto;font-size:10px;opacity:.6;padding:0 8px}
+.yo{font-size:12px;padding:8px;opacity:.85}
+.top{display:none}
+.main{padding:24px max(3vw,16px,env(safe-area-inset-right,0px)) 40px max(3vw,16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;font-size:12px;color:var(--mut)}
+.kpi b{display:block;font-size:24px;font-family:'Space Grotesk';font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--sf);font-size:14px;font-weight:500}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+.btn.w{background:var(--warn);border-color:var(--warn);color:#fff;font-weight:600}
+.btn.s{min-height:32px;padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.list{display:flex;flex-direction:column}
+.it{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.it:last-child{border-bottom:0}
+button.it:hover{background:var(--sel)}
+.it .t{flex:1;min-width:0}
+.it .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .t span{display:block;font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--sel);color:var(--acc);white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.warn{background:var(--warnb);color:var(--warn)}.chip.err{background:var(--errb);color:var(--err)}.chip.mut{background:var(--bg);color:var(--mut)}
+.empty{color:var(--mut);font-size:14px;padding:12px 4px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+label.f input,label.f select,label.f textarea,.in{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sf);color:var(--ink);width:100%}
+textarea{resize:vertical}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.funnel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.col{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.col h3{display:flex;justify-content:space-between;gap:8px}
+.col .sum{font-size:12px;color:var(--mut)}
+.opp{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);display:flex;flex-direction:column;gap:6px;text-align:left}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.meter.bad i{background:var(--warn)}
+.line{display:grid;grid-template-columns:minmax(0,2fr) 70px 100px 90px 40px;gap:8px;align-items:end}
+.line .del{min-height:40px}
+.alert{padding:12px;border-radius:10px;background:var(--warnb);color:var(--warn);font-size:14px}
+.note{padding:12px;border-radius:10px;background:var(--sel);font-size:14px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
+.dlg>div{background:var(--sf);border-radius:14px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;margin-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:700px){.dlg{align-items:center}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:90vw}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:7px 12px;border-radius:7px;font-size:14px;white-space:nowrap;min-height:36px}
+.tabs button[aria-pressed=true]{background:var(--sel);color:var(--acc);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mut);font-weight:600}
+.small{font-size:12px;color:var(--mut)}
+.bnav{display:none}
+@media(max-width:800px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{display:none}
+.top{display:flex;position:sticky;top:0;z-index:10;background:var(--cab);color:var(--cabink);align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.top img{height:28px;width:auto;display:block}
+.top b{font-family:'Space Grotesk'}
+.top span{font-size:11px;color:#6DB5DD}
+.main{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--sf);border-top:1px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:6px 2px;min-height:48px}
+.bnav button[aria-current=page]{color:var(--acc);font-weight:600}
+.bnav svg{width:22px;height:22px}
+.line{grid-template-columns:minmax(0,1fr) 60px 84px;}
+.line .dto{grid-column:1/3}
+.funnel{grid-auto-flow:row;grid-auto-columns:auto;overflow-x:visible}
+.col .empty{padding:2px 4px}
+}
+</style>
+
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div>
+    <header class="top" id="top"></header>
+    <main class="main" id="main"><div class="card"><h2>Cargando el CRM…</h2><p class="sub">Conectando con los datos compartidos del equipo.</p></div></main>
+  </div>
+</div>
+<nav class="bnav" id="bnav" aria-label="Navegación"></nav>
+<div id="dlg"></div>
+
+<script>
+{
+const ICO = {
+  inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  clientes:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11h5M19.5 8.5v5"/>',
+  embudo:'<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
+  agenda:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  presupuestos:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
+  dictar:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  equipo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M14 20c.3-2.6 2-4 4-4s3.5 1.4 4 4"/>',
+  ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const ETAPAS = [['nuevo','Nuevo',.1],['contactado','Contactado',.2],['reunion','Reunión',.5],['propuesta','Propuesta',.65],['negociacion','Negociación',.8]];
+const PROB = Object.fromEntries(ETAPAS.map(e=>[e[0],e[2]]));
+const ENOMBRE = Object.fromEntries(ETAPAS.map(e=>[e[0],e[1]]));
+const MODOS = {consultivo:[[2,'Llamada'],[5,'Email en el mismo hilo'],[10,'Llamada']],transaccional:[[1,'Email'],[3,'Llamada']],proyecto:[[3,'Llamada'],[7,'Reunión'],[15,'Email'],[25,'Llamada']]};
+const LOGO_DEF = '';
+const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => (Number(n)||0).toLocaleString('es-ES',{minimumFractionDigits:0,maximumFractionDigits:0}) + ' €';
+const eur2 = n => (Number(n)||0).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €';
+const pad = n => String(n).padStart(2,'0');
+const hoyISO = () => { const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const isoLocal = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fFecha = s => { if(!s) return ''; const d=new Date(s); return d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}) + (String(s).length>10 ? ' · ' + d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}) : ''); };
+const addLab = (d, n) => { const x=new Date(d); let k=0; while(k<n){ x.setDate(x.getDate()+1); if(x.getDay()%6) k++; } return x; };
+
+const S = { db:null, user:null, uid:null, owner:false, view:'inicio', sel:null, cfg:null, eq:[], cli:[], opp:[], act:[], ag:[], pre:[], dec:[], ready:{}, draft:null, dict:null, sample:null };
+const C = ['equipo','clientes','oportunidades','actividades','agenda','presupuestos','twin_decisiones'];
+const KEY = {twin_decisiones:'dec',equipo:'eq',clientes:'cli',oportunidades:'opp',actividades:'act',agenda:'ag',presupuestos:'pre'};
+
+const yo = () => S.eq.find(m => m.uid && m.uid === S.uid) || null;
+const rol = () => S.owner ? (yo()?.rol || 'admin') : (yo()?.rol || null);
+const esMando = () => ['director','admin','mando'].includes(rol());
+const nombre = id => S.eq.find(m=>m.id===id)?.nombre || 'Sin asignar';
+const visible = (ownerId) => esMando() || !yo() || ownerId === yo().id;
+const cfg = () => S.cfg || {};
+const codigo = id => { let x=2166136261; for (const ch of String(id)) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; } return 'C-' + x.toString(16).toUpperCase().slice(-5).padStart(5,'0'); };
+const nivel = m => { const n = cfg().niveles || {}; return (m && n[m.id]) || n[m?.rol] || (m?.rol==='comercial' ? {dto:10, importe:15000} : {dto:100, importe:1e12}); };
+
+function toast(t){ const el=document.createElement('div'); el.className='toast'; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),2800); }
+async function put(col, id, data){ try{ if(id) await S.db.collection(col).doc(id).set(data); else await S.db.collection(col).add(data); }catch(e){ toast(e.code==='quota_exceeded' ? 'Se ha llenado el espacio de datos: archiva registros antiguos.' : 'No se pudo guardar: ' + (e.message||e.code)); throw e; } }
+async function upd(col, id, data){ try{ await S.db.collection(col).doc(id).update(data); }catch(e){ toast('No se pudo guardar: ' + (e.message||e.code)); throw e; } }
+async function del(col, id){ try{ await S.db.collection(col).doc(id).delete(); }catch(e){ toast('No se pudo borrar'); } }
+const act = (tipo, clienteId, resumen, extra={}) => put('actividades', null, {tipo, clienteId, resumen, ownerId: yo()?.id || null, ts: new Date().toISOString(), ...extra});
+
+/* ---------- marca ---------- */
+function marca(){
+  const m = cfg().marca || {};
+  const r = document.documentElement.style;
+  if (m.cabecera) r.setProperty('--cab', m.cabecera);
+  if (m.boton && document.documentElement.dataset.theme !== 'dark' && !matchMedia('(prefers-color-scheme: dark)').matches) r.setProperty('--acc', m.boton);
+  const logo = m.logo ? `<img src="${h(m.logo)}" alt="${h(cfg().empresa||'Logo')}">` : `<b>${h(cfg().empresa || 'Comercial DNA')}</b>`;
+  return logo;
+}
+const VIEWS = [['inicio','Hoy'],['clientes','Clientes'],['embudo','Embudo'],['agenda','Agenda'],['presupuestos','Presupuestos'],['dictar','Dictar'],['equipo','Equipo y Twin'],['ajustes','Ajustes']];
+function shell(){
+  const logo = marca();
+  const pend = S.pre.filter(p => p.estado==='pendiente_aprobacion' && p.aprobadorId === yo()?.id).length;
+  const vs = VIEWS.filter(([k]) => k!=='equipo' || esMando()).filter(([k]) => k!=='ajustes' || esMando() || S.owner);
+  document.getElementById('side').innerHTML = `<div class="logo">${logo}</div>` + vs.map(([k,t]) => `<button class="nav" data-go="${k}" ${S.view===k?'aria-current="page"':''}>${ico(k)}${t}${k==='presupuestos'&&pend?`<span class="badge">${pend}</span>`:''}</button>`).join('') + `<div class="yo">${yo()? h(yo().nombre) + ' · ' + h(yo().rol) : 'Sin perfil vinculado'}</div><div class="firma">con tecnología Comercial DNA</div>`;
+  document.getElementById('top').innerHTML = `${logo}<span>${h(yo()?.nombre || '')}</span>`;
+  const mv = [['inicio','Hoy'],['clientes','Clientes'],['dictar','Dictar'],['agenda','Agenda'],['mas','Más']];
+  document.getElementById('bnav').innerHTML = mv.map(([k,t]) => `<button data-go="${k}" ${S.view===k||(k==='mas'&&['embudo','presupuestos','equipo','ajustes'].includes(S.view))?'aria-current="page"':''}>${ico(k==='mas'?'embudo':k)}${t}</button>`).join('');
+}
+function go(v, sel=null){ if(v==='mas'){ return dialogMas(); } S.view=v; S.sel=sel; if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); render(); scrollTo(0,0); }
+function dialogMas(){
+  const vs = VIEWS.filter(([k]) => ['embudo','presupuestos','equipo','ajustes'].includes(k)).filter(([k]) => (k!=='equipo' || esMando()) && (k!=='ajustes' || esMando() || S.owner));
+  openDlg(`<h2>Más</h2><div class="list">${vs.map(([k,t]) => `<button class="it" data-go="${k}" data-close="1">${ico(k)}<span class="t"><b>${t}</b></span></button>`).join('')}</div><div class="small">con tecnología Comercial DNA</div><button class="btn" data-close="1">Cerrar</button>`);
+}
+function openDlg(html){ document.getElementById('dlg').innerHTML = `<div class="dlg" data-bg="1"><div role="dialog" aria-modal="true">${html}</div></div>`; }
+function closeDlg(){ document.getElementById('dlg').innerHTML=''; }
+
+/* ---------- vistas ---------- */
+function vInicio(){
+  const me = yo(); const hoy = hoyISO();
+  const mias = S.ag.filter(e => visible(e.ownerId) && (e.inicio||'').slice(0,10)===hoy && !e.hecho).sort((a,b)=>a.inicio<b.inicio?-1:1);
+  const vencidas = S.ag.filter(e => visible(e.ownerId) && (e.inicio||'').slice(0,10)<hoy && !e.hecho && e.tipo==='tarea');
+  const abiertas = S.opp.filter(o => visible(o.ownerId) && !['ganada','perdida'].includes(o.etapa));
+  const ganadasMes = S.opp.filter(o => visible(o.ownerId) && o.etapa==='ganada' && (o.cierre||'').slice(0,7)===hoy.slice(0,7));
+  const pond = abiertas.reduce((s,o)=>s+(+o.importe||0)*(PROB[o.etapa]||0),0);
+  const tw = me && me.rol==='comercial' ? twin(me) : null;
+  const pendAprob = S.pre.filter(p => p.estado==='pendiente_aprobacion' && p.aprobadorId === me?.id);
+  return `<div class="bar"><div><h1>${saludo()}${me? ', ' + h(me.nombre.split(' ')[0]) : ''}</h1><div class="sub">${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</div></div><div class="row"><button class="btn p" data-go="dictar">${ico('dictar')} Dictar al CRM</button><button class="btn" data-act="nuevaCita">Nueva cita</button></div></div>
+  ${!me && S.eq.length ? `<div class="alert">Tu usuario aún no está vinculado a ningún miembro del equipo. ${S.owner ? 'Vincúlate en Ajustes › Equipo.' : 'Pide a tu responsable que te dé de alta, y luego elige tu nombre:'} ${!S.owner ? `<div class="row" style="margin-top:8px">${S.eq.filter(m=>!m.uid).map(m=>`<button class="btn s" data-act="soy" data-id="${h(m.id)}">Soy ${h(m.nombre)}</button>`).join('')}</div>`:''}</div>`:''}
+  ${pendAprob.length ? `<div class="alert"><b>${pendAprob.length} presupuesto${pendAprob.length>1?'s':''} esperando tu valoración.</b> <button class="btn s w" data-go="presupuestos">Revisar</button></div>`:''}
+  <div class="kpis">
+    <div class="kpi"><span>Citas hoy</span><b>${mias.length}</b></div>
+    <div class="kpi"><span>Cartera ponderada</span><b>${eur(pond)}</b></div>
+    <div class="kpi"><span>Ganado este mes</span><b>${eur(ganadasMes.reduce((s,o)=>s+(+o.importe||0),0))}</b></div>
+    <div class="kpi"><span>Oportunidades abiertas</span><b>${abiertas.length}</b></div>
+  </div>
+  <div class="grid">
+    <section class="card"><div class="bar"><h2>Hoy</h2><button class="btn s" data-go="agenda">Agenda</button></div>
+      <div class="list">${mias.length ? mias.map(itemCita).join('') : '<div class="empty">Nada en la agenda para hoy.</div>'}</div>
+      ${vencidas.length ? `<h3>Tareas atrasadas</h3><div class="list">${vencidas.map(itemCita).join('')}</div>`:''}
+    </section>
+    ${tw ? cardTwin(me, tw, true) : `<section class="card"><h2>Siguientes pasos</h2><div class="list">${abiertas.slice().sort((a,b)=>(b.importe||0)*PROB[b.etapa]-(a.importe||0)*PROB[a.etapa]).slice(0,6).map(itemOpp).join('') || '<div class="empty">Sin oportunidades abiertas.</div>'}</div></section>`}
+  </div>`;
+}
+const saludo = () => { const x=new Date().getHours(); return x<13?'Buenos días':x<20?'Buenas tardes':'Buenas noches'; };
+function itemCita(e){
+  const cli = S.cli.find(c=>c.id===e.clienteId);
+  const vid = e.enlace && /^https:\/\//.test(e.enlace) ? `<a class="btn s p" href="${h(e.enlace)}" target="_blank" rel="noopener">Entrar</a>` : '';
+  return `<div class="it"><span class="num small" style="width:54px">${e.inicio && e.inicio.length>10 ? h(e.inicio.slice(11,16)) : 'tarea'}</span><span class="t"><b>${h(e.titulo)}</b><span>${h(cli?.nombre || '')}${esMando()&&e.ownerId?' · '+h(nombre(e.ownerId)):''}</span></span>${vid}<button class="btn s" data-act="hecho" data-id="${h(e.id)}">Hecho</button></div>`;
+}
+function itemOpp(o){ const cli=S.cli.find(c=>c.id===o.clienteId); return `<button class="it" data-act="verCli" data-id="${h(o.clienteId)}"><span class="t"><b>${h(cli?.nombre||'Cliente')}</b><span>${h(o.titulo||'')} · ${ENOMBRE[o.etapa]||h(o.etapa)}</span></span><span class="num">${eur(o.importe)}</span></button>`; }
+
+function vClientes(){
+  if (S.sel) return vFicha(S.sel);
+  const q = (S.q||'').toLowerCase();
+  const cs = S.cli.filter(c => visible(c.ownerId)).filter(c => !q || (c.nombre+' '+(c.provincia||'')).toLowerCase().includes(q)).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  return `<div class="bar"><div><h1>Clientes</h1><div class="sub">${cs.length} ${esMando()?'en el equipo':'en tu cartera'}</div></div><button class="btn p" data-act="nuevoCli">Nuevo cliente</button></div>
+  <input class="in" id="q" type="search" placeholder="Buscar por nombre o provincia" value="${h(S.q||'')}" aria-label="Buscar clientes">
+  <section class="card"><div class="list">${cs.map(c=>{ const ab=S.opp.filter(o=>o.clienteId===c.id&&!['ganada','perdida'].includes(o.etapa)); return `<button class="it" data-act="verCli" data-id="${h(c.id)}"><span class="t"><b>${h(c.nombre)}</b><span>${h(c.provincia||'')}${esMando()?' · '+h(nombre(c.ownerId)):''}${c.heredadoDe?' · heredado':''}</span></span>${ab.length?`<span class="chip">${ab.length} abierta${ab.length>1?'s':''}</span>`:''}</button>`; }).join('') || '<div class="empty">Aún no hay clientes. Crea el primero o díctalo.</div>'}</div></section>`;
+}
+function vFicha(id){
+  const c = S.cli.find(x=>x.id===id); if(!c) return '<div class="empty">Cliente no encontrado.</div>';
+  const ops = S.opp.filter(o=>o.clienteId===id);
+  const acts = S.act.filter(a=>a.clienteId===id).sort((a,b)=>a.ts<b.ts?1:-1).slice(0,25);
+  const pres = S.pre.filter(p=>p.clienteId===id);
+  const con = c.contactos || [];
+  return `<div class="bar"><div><button class="btn s" data-go="clientes">← Clientes</button><h1 style="margin-top:8px">${h(c.nombre)}</h1><div class="sub">${h(c.provincia||'')} · ${h(nombre(c.ownerId))}${c.cif?' · CIF '+h(c.cif):''}</div></div>
+  <div class="row"><button class="btn" data-act="registrar" data-id="${h(id)}" data-t="llamada">Llamada</button><button class="btn" data-act="registrar" data-id="${h(id)}" data-t="visita">Visita</button><button class="btn" data-act="registrar" data-id="${h(id)}" data-t="email">Email</button><button class="btn" data-act="nuevaOpp" data-id="${h(id)}">Oportunidad</button><button class="btn p" data-act="informe" data-id="${h(id)}">Informe cliente</button></div></div>
+  <div class="grid">
+   <section class="card"><div class="bar"><h2>Contactos</h2><button class="btn s" data-act="nuevoCon" data-id="${h(id)}">Añadir</button></div>
+    <div class="list">${con.map((k,i)=>`<div class="it"><span class="t"><b>${h(k.nombre)}</b><span>${h(k.cargo||'')} ${k.email?'· '+h(k.email):''} ${k.tel?'· '+h(k.tel):''} ${k.cumple?'· cumple '+h(k.cumple):''}</span></span>${k.tel?`<a class="btn s" href="tel:${h(k.tel)}">Llamar</a>`:''}</div>`).join('') || '<div class="empty">Sin contactos.</div>'}</div></section>
+   <section class="card"><h2>Oportunidades</h2><div class="list">${ops.map(o=>`<div class="it"><span class="t"><b>${h(o.titulo||'Oportunidad')}</b><span>${ENOMBRE[o.etapa]||(o.etapa==='ganada'?'Ganada':o.etapa==='perdida'?'Perdida':h(o.etapa))}</span></span><span class="num">${eur(o.importe)}</span>${!['ganada','perdida'].includes(o.etapa)?`<button class="btn s" data-act="mover" data-id="${h(o.id)}">Mover</button><button class="btn s p" data-act="nuevoPre" data-id="${h(o.id)}">Presupuesto</button>`:''}</div>`).join('') || '<div class="empty">Sin oportunidades.</div>'}</div></section>
+  </div>
+  ${S.informe && S.informe.id===id ? `<section class="card"><h2>Informe cliente</h2><div style="white-space:pre-wrap">${h(S.informe.texto)}</div><div class="small">Generado por IA a partir del historial; revísalo antes de usarlo.</div></section>`:''}
+  ${pres.length?`<section class="card"><h2>Presupuestos</h2><div class="list">${pres.map(itemPre).join('')}</div></section>`:''}
+  <section class="card"><div class="bar"><h2>Historial</h2><button class="btn s" data-act="registrar" data-id="${h(id)}" data-t="nota">Nota</button></div><div class="list">${acts.map(a=>`<div class="it"><span class="chip mut">${h(a.tipo)}</span><span class="t"><b>${h(a.resumen||'')}</b><span>${fFecha(a.ts)} · ${h(nombre(a.ownerId))}</span></span></div>`).join('') || '<div class="empty">Sin actividad registrada.</div>'}</div></section>`;
+}
+
+function vEmbudo(){
+  const os = S.opp.filter(o=>visible(o.ownerId));
+  const fc = prevision(os);
+  return `<div class="bar"><div><h1>Embudo</h1><div class="sub">Previsión próximos 90 días: <b class="num">${eur(fc.total)}</b> · ${fc.aprendida?'probabilidades aprendidas de vuestro histórico':'probabilidades estándar hasta tener histórico'}</div></div><button class="btn p" data-act="nuevaOpp">Nueva oportunidad</button></div>
+  <div class="funnel">${ETAPAS.map(([k,t])=>{ const xs=os.filter(o=>o.etapa===k); return `<section class="col" aria-label="${t}"><h3><span>${t}</span><span class="sum num">${eur(xs.reduce((s,o)=>s+(+o.importe||0),0))} · ${Math.round(fc.prob[k]*100)}%</span></h3>${xs.map(o=>{ const c=S.cli.find(x=>x.id===o.clienteId); return `<button class="opp" data-act="mover" data-id="${h(o.id)}"><b>${h(c?.nombre||'Cliente')}</b><span class="small">${h(o.titulo||'')}${esMando()?' · '+h(nombre(o.ownerId)):''}</span><span class="num">${eur(o.importe)}</span></button>`; }).join('') || '<div class="empty">Vacía</div>'}</section>`; }).join('')}</div>`;
+}
+function prevision(os){
+  const cerr = os.filter(o=>['ganada','perdida'].includes(o.etapa));
+  const prob = {}; let aprendida = cerr.length >= 10;
+  for (const [k,,p0] of ETAPAS){ const pas = cerr.filter(o=>(o.historial||[]).some(x=>x[0]===k)); const gan = pas.filter(o=>o.etapa==='ganada'); prob[k] = (gan.length + 10*p0)/(pas.length + 10); }
+  const total = os.filter(o=>!['ganada','perdida'].includes(o.etapa)).reduce((s,o)=>s+(+o.importe||0)*prob[o.etapa],0);
+  return {prob, total, aprendida};
+}
+
+function vAgenda(){
+  const desde = new Date(); desde.setHours(0,0,0,0);
+  const es = S.ag.filter(e=>visible(e.ownerId) && !e.hecho && new Date(e.inicio) >= new Date(desde.getTime()-7*864e5)).sort((a,b)=>a.inicio<b.inicio?-1:1);
+  const dias = {}; es.forEach(e => (dias[(e.inicio||'').slice(0,10)] ||= []).push(e));
+  return `<div class="bar"><div><h1>Agenda</h1><div class="sub">Citas, llamadas, videollamadas y tareas pendientes</div></div><button class="btn p" data-act="nuevaCita">Nueva cita</button></div>
+  ${Object.keys(dias).length ? Object.entries(dias).map(([d,xs])=>`<section class="card"><h2>${d===hoyISO()?'Hoy':h(new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))}</h2><div class="list">${xs.map(itemCita).join('')}</div></section>`).join('') : '<section class="card"><div class="empty">No hay nada pendiente en la agenda.</div></section>'}`;
+}
+
+function itemPre(p){ const c=S.cli.find(x=>x.id===p.clienteId); const est={borrador:['mut','Borrador'],pendiente_aprobacion:['warn','Pendiente de valoración'],listo:['','Listo para enviar'],enviado:['','Enviado'],aceptado:['ok','Aceptado'],rechazado:['err','Rechazado'],caducado:['mut','Caducado']}[p.estado]||['mut',p.estado]; return `<button class="it" data-act="verPre" data-id="${h(p.id)}"><span class="t"><b>${h(p.numero)} · ${h(c?.nombre||'')}</b><span>${h(nombre(p.ownerId))} · ${fFecha(p.creado)}</span></span><span class="chip ${est[0]}">${est[1]}</span><span class="num">${eur(totales(p).total)}</span></button>`; }
+function vPresupuestos(){
+  if (S.sel) return vPre(S.sel);
+  const me=yo();
+  const mios = S.pre.filter(p=>visible(p.ownerId) || p.aprobadorId===me?.id).sort((a,b)=>a.creado<b.creado?1:-1);
+  const val = mios.filter(p=>p.estado==='pendiente_aprobacion' && p.aprobadorId===me?.id);
+  return `<div class="bar"><div><h1>Presupuestos</h1><div class="sub">Rango de decisión, valoración del superior directo y seguimiento</div></div><button class="btn p" data-act="nuevoPre">Nuevo presupuesto</button></div>
+  ${val.length?`<section class="card"><h2>Esperan tu valoración</h2><div class="list">${val.map(itemPre).join('')}</div></section>`:''}
+  <section class="card"><div class="list">${mios.map(itemPre).join('') || '<div class="empty">Aún no hay presupuestos.</div>'}</div></section>`;
+}
+function totales(p){ const cat = cfg().catalogo||[]; let base=0, coste=0; (p.lineas||[]).forEach(l=>{ base += (+l.cant||0)*(+l.precio||0)*(1-(+l.dto||0)/100); coste += (+l.cant||0)*(+l.coste||0); }); base=Math.round(base*100)/100; const iva=Math.round(base*21)/100; return {base, iva, total: base+iva, margen: base? (base-coste)/base : 0}; }
+function politica(p){
+  const autor = S.eq.find(m=>m.id===p.ownerId); const lv = nivel(autor); const t = totales(p); const mot=[];
+  (p.lineas||[]).forEach(l=>{ if((+l.dto||0) > lv.dto) mot.push(`${l.concepto||'línea'}: ${l.dto}% > ${lv.dto}%`); if(l.especial) mot.push(`${l.concepto||'línea'}: descuento especial`); });
+  if (t.base > lv.importe) mot.push(`importe ${eur(t.base)} > ${eur(lv.importe)}`);
+  const mm = cfg().margenMinimo ?? 25; if (t.margen*100 < mm && (p.lineas||[]).some(l=>+l.coste)) mot.push(`margen ${Math.round(t.margen*100)}% < ${mm}%`);
+  // aprobador: sube por la cadena de mando hasta quien cubre el descuento y el importe
+  const dmax = Math.max(0,...(p.lineas||[]).map(l=>+l.dto||0));
+  let ap = S.eq.find(m=>m.id===autor?.managerId);
+  while (ap && !(nivel(ap).dto >= dmax && nivel(ap).importe >= t.base)) ap = S.eq.find(m=>m.id===ap.managerId);
+  if (!ap) ap = S.eq.find(m=>['director','admin'].includes(m.rol) && !m.managerId && m.id!==autor?.id);
+  return {mot, ap, lv, t};
+}
+function vPre(id){
+  const p = id==='nuevo' ? S.draft : (S.draft && S.draft.id===id ? S.draft : (S.draft = JSON.parse(JSON.stringify(S.pre.find(x=>x.id===id)||null))));
+  if(!p) return '<div class="empty">Presupuesto no encontrado.</div>';
+  const pol = politica(p); const c = S.cli.find(x=>x.id===p.clienteId); const ed = ['borrador','rechazado'].includes(p.estado) && (p.ownerId===yo()?.id || S.owner);
+  const con = (c?.contactos||[]).find(k=>k.email);
+  const soyAprob = p.estado==='pendiente_aprobacion' && (p.aprobadorId===yo()?.id);
+  const cad = (cfg().modoVenta && MODOS[cfg().modoVenta]) || MODOS.consultivo;
+  return `<div class="bar"><div><button class="btn s" data-go="presupuestos">← Presupuestos</button><h1 style="margin-top:8px">${h(p.numero)}</h1><div class="sub">${h(c?.nombre||'Elige cliente')} · ${h(nombre(p.ownerId))} · tu rango: hasta ${pol.lv.dto}% y ${eur(pol.lv.importe)}</div></div><span class="chip ${p.estado==='pendiente_aprobacion'?'warn':p.estado==='aceptado'?'ok':p.estado==='rechazado'?'err':''}">${h({borrador:'Borrador',pendiente_aprobacion:'Pendiente de valoración',listo:'Listo para enviar',enviado:'Enviado',aceptado:'Aceptado',rechazado:'Rechazado'}[p.estado]||p.estado)}</span></div>
+  ${p.comentario?`<div class="note"><b>Comentario de ${h(nombre(p.decididoPor))}:</b> ${h(p.comentario)}</div>`:''}
+  <section class="card">
+    <div class="form"><label class="f">Cliente<select id="pCli" ${ed?'':'disabled'}><option value="">Elige…</option>${S.cli.filter(x=>visible(x.ownerId)).map(x=>`<option value="${h(x.id)}" ${x.id===p.clienteId?'selected':''}>${h(x.nombre)}</option>`).join('')}</select></label></div>
+    <h2>Líneas</h2>
+    ${(p.lineas||[]).map((l,i)=>`<div class="line">
+      <label class="f">Concepto<input data-l="${i}" data-k="concepto" value="${h(l.concepto)}" ${ed?'':'disabled'} list="catalogo"></label>
+      <label class="f">Cant.<input data-l="${i}" data-k="cant" type="number" min="0" step="1" value="${h(l.cant)}" ${ed?'':'disabled'}></label>
+      <label class="f">Precio €<input data-l="${i}" data-k="precio" type="number" min="0" step="0.01" value="${h(l.precio)}" ${ed?'':'disabled'}></label>
+      <label class="f dto">Dto. %<input data-l="${i}" data-k="dto" type="number" min="0" max="100" step="1" value="${h(l.dto)}" ${ed?'':'disabled'} style="${(+l.dto||0)>pol.lv.dto?'border-color:var(--warn)':''}"></label>
+      ${ed?`<button class="btn s del" data-act="quitaLinea" data-i="${i}" aria-label="Quitar línea">×</button>`:'<span></span>'}
+      <label class="small row" style="grid-column:1/-1;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" data-l="${i}" data-k="especial" ${l.especial?'checked':''} ${ed?'':'disabled'}> Descuento especial o temporal (lo autoriza tu superior directo)</label>
+    </div>`).join('')}
+    <datalist id="catalogo">${(cfg().catalogo||[]).map(x=>`<option value="${h(x.nombre)}">`).join('')}</datalist>
+    ${ed?'<div class="row"><button class="btn s" data-act="addLinea">Añadir línea</button></div>':''}
+    <div class="row" style="justify-content:flex-end;gap:16px"><span class="num">Base ${eur2(pol.t.base)}</span><span class="num">IVA 21% ${eur2(pol.t.iva)}</span><b class="num">Total ${eur2(pol.t.total)}</b>${(p.lineas||[]).some(l=>+l.coste)?`<span class="num small">Margen ${Math.round(pol.t.margen*100)}%</span>`:''}</div>
+    ${pol.mot.length && ed ? `<div class="alert"><b>Requiere valoración${pol.ap?' de '+h(pol.ap.nombre):''}:</b> ${h(pol.mot.join(' · '))}. No podrás enviarlo hasta que lo apruebe.</div>`:''}
+    <div class="row">
+      ${ed ? (pol.mot.length ? `<button class="btn w" data-act="pedirVal" ${p.clienteId?'':'disabled'}>Pedir valoración</button>` : `<button class="btn p" data-act="guardarListo" ${p.clienteId?'':'disabled'}>Guardar listo para enviar</button>`) + `<button class="btn" data-act="guardarPre" ${p.clienteId?'':'disabled'}>Guardar borrador</button>` : ''}
+      ${soyAprob ? `<button class="btn p" data-act="aprobar">Aprobar</button><button class="btn" data-act="rechazar">Rechazar con comentario</button>`:''}
+      ${p.estado==='listo' && p.ownerId===yo()?.id ? `<button class="btn p" data-act="enviar" ${con?'':'disabled'}>Enviar al cliente${con?' ('+h(con.email)+')':''}</button>${con?'':'<span class="small">Añade un email al contacto del cliente</span>'}`:''}
+      ${p.estado==='enviado' ? `<button class="btn p" data-act="aceptado">Marcar aceptado</button><button class="btn" data-act="perdido">Marcar rechazado por el cliente</button>`:''}
+    </div>
+  </section>
+  ${p.estado==='enviado' ? `<section class="card"><h2>Seguimiento · ${h(cfg().modoVenta||'consultivo')}</h2><div class="small">Enviado ${fFecha(p.enviado)}. Los recordatorios están en tu agenda; al aceptar o rechazar se cancelan.</div><div class="list">${cad.map(([d,t])=>`<div class="it"><span class="num small" style="width:60px">Día ${d}</span><span class="t"><b>${t}</b></span></div>`).join('')}</div></section>`:''}`;
+}
+
+function twin(m){
+  const exp = m.expectativas || {contactos_semana:30, visitas_mes:10, seguimiento_pct:90};
+  const desde = Date.now() - 30*864e5; const as = S.act.filter(a=>a.ownerId===m.id && new Date(a.ts).getTime()>=desde);
+  const lab = 21;
+  const contactos = as.filter(a=>['llamada','email','whatsapp'].includes(a.tipo)).length / lab * 5;
+  const visitas = as.filter(a=>a.tipo==='visita').length / lab * 21;
+  const props = S.opp.filter(o=>o.ownerId===m.id).map(o=>({o, t:(o.historial||[]).find(x=>x[0]==='propuesta')?.[1]})).filter(x=>x.t && new Date(x.t).getTime()>=Date.now()-60*864e5 && addLab(x.t,5) < new Date());
+  const seg = props.length ? props.filter(x=>S.act.some(a=>a.clienteId===x.o.clienteId && a.ts>x.t && new Date(a.ts) <= addLab(x.t,5) && ['llamada','email','whatsapp','visita'].includes(a.tipo))).length/props.length*100 : null;
+  const dias = new Set(S.act.filter(a=>a.ownerId===m.id).map(a=>a.ts.slice(0,10))).size;
+  const ind = [['Contactos por semana', contactos, exp.contactos_semana, .25, dias>=10], ['Visitas al mes', visitas, exp.visitas_mes, .35, dias>=10], ['Seguimiento a 5 días (%)', seg, exp.seguimiento_pct, null, props.length>=5]];
+  return ind.map(([t,v,e,u,ok])=>{ const bajo = ok && v!=null && (u!=null ? v < e*(1-u) : ((100-v) >= (100-e)*1.6 && e-v>=7)); return {t,v,e,ok,bajo}; });
+}
+function cardTwin(m, tw, propio){
+  return `<section class="card"><div class="bar"><h2>${propio?'Tu Twin':'Twin · '+h(m.nombre)}</h2><span class="small">${h(m.arquetipo||'perfil DNA')} · últimos 30 días</span></div>
+  ${tw.map(x=>`<div><div class="row" style="justify-content:space-between"><span>${x.t}</span><span class="num small">${x.ok&&x.v!=null?Math.round(x.v):'—'} / ${Math.round(x.e)}</span></div><div class="meter ${x.bajo?'bad':''}"><i style="width:${x.ok&&x.v!=null?Math.min(100,Math.round(x.v/x.e*100)):0}%"></i></div>${!x.ok?'<div class="small">Aún sin datos suficientes</div>':''}</div>`).join('')}
+  ${tw.some(x=>x.bajo) ? `<div class="alert">${propio?'Reto de la semana':'Propuesta de coaching'}: recuperar «${h(tw.find(x=>x.bajo).t.toLowerCase())}». ${m.motivacion?'Motivadores: '+h(m.motivacion)+'.':''}</div>` : '<div class="small">En línea con lo esperado por el perfil.</div>'}
+  ${!propio && esMando() ? `<div class="row"><span class="small">Registrar decisión:</span>${[['coaching_1a1','Coaching 1:1'],['formacion','Formación'],['reto','Reto'],['sin_accion','Sin acción']].map(([k,t])=>`<button class="btn s" data-act="decTwin" data-id="${h(m.id)}" data-k="${k}">${t}</button>`).join('')}</div>${(S.dec||[]).filter(d=>d.comercialId===m.id).slice(-3).map(d=>`<div class="small">${fFecha(d.ts)} · ${h(nombre(d.por))}: ${h(d.accion)}${d.nota?' · '+h(d.nota):''}</div>`).join('')}` : ''}
+  <button class="btn s" data-act="explicaTwin" style="align-self:flex-start">Cómo funciona</button></section>`;
+}
+function vEquipo(){
+  const cs = S.eq.filter(m=>m.rol==='comercial');
+  return `<div class="bar"><div><h1>Equipo y Twin</h1><div class="sub">Comparativa con códigos: el nombre solo aparece en la ficha individual y en el 1:1</div></div><button class="btn" data-act="explicaTwin">Cómo funciona el Twin</button></div>
+  <div class="scroll card"><table><thead><tr><th>Código</th><th>Provincia</th><th class="num">Ganado</th><th class="num">Cartera pond.</th><th>Twin</th></tr></thead><tbody>${cs.map(m=>{ const os=S.opp.filter(o=>o.ownerId===m.id); const tw=twin(m); return `<tr><td class="num">${codigo(m.id)}</td><td>${h(m.provincia||'')}</td><td class="num">${eur(os.filter(o=>o.etapa==='ganada').reduce((s,o)=>s+(+o.importe||0),0))}</td><td class="num">${eur(os.filter(o=>!['ganada','perdida'].includes(o.etapa)).reduce((s,o)=>s+(+o.importe||0)*PROB[o.etapa],0))}</td><td>${tw.some(x=>x.bajo)?'<span class="chip warn">Desviación</span>':'<span class="chip ok">En línea</span>'}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">Sin comerciales dados de alta.</td></tr>'}</tbody></table></div>
+  <div class="grid">${cs.map(m=>cardTwin(m, twin(m), false)).join('')}</div>`;
+}
+
+function vDictar(){
+  const d = S.dict;
+  return `<div class="bar"><div><h1>Dictar al CRM</h1><div class="sub">Escribe o usa el micrófono del teclado del móvil. Nada se guarda hasta que confirmes.</div></div></div>
+  <section class="card"><label class="f">Qué ha pasado<textarea id="dTxt" rows="4" placeholder="He visitado a Talleres Ruiz, quieren propuesta. Llamada con José Pérez el jueves a las 10. He cerrado con Hostal Mirador por 4.500 euros.">${h(d?.texto||'')}</textarea></label>
+  <div class="row"><button class="btn p" data-act="interpretar" ${S.sample===false?'disabled':''}>Interpretar</button>${S.sample===false?'<span class="small">El asistente de IA no está disponible en esta vista.</span>':''}</div></section>
+  ${d?.cargando?'<section class="card"><div class="empty">Interpretando…</div></section>':''}
+  ${d?.acciones?`<section class="card"><h2>¿Confirmo?</h2><div class="list">${d.acciones.map((a,i)=>`<label class="it"><input type="checkbox" data-ai="${i}" ${a.tipo==='pregunta'?'disabled':'checked'}><span class="t"><b>${h(descr(a))}</b><span>${h(a.tipo)}</span></span></label>`).join('') || '<div class="empty">No he entendido ninguna acción. Reformúlalo.</div>'}</div>
+  <div class="row"><button class="btn p" data-act="confirmarDict">Sí, confirmar</button><button class="btn" data-act="cancelarDict">Cancelar</button></div></section>`:''}`;
+}
+const descr = a => ({actividad:`${a.subtipo||'actividad'} con ${a.cliente}: ${a.resumen||''}`, cita:`${a.subtipo||'cita'} con ${a.cliente} el ${fFecha(a.inicio)}`, venta:`${a.cliente} → ganada por ${eur2(a.importe)}`, oportunidad:`Nueva oportunidad en ${a.cliente} por ${eur(a.importe)} (${ENOMBRE[a.etapa]||a.etapa})`, tarea:`Tarea: ${a.titulo} (${a.cliente||'sin cliente'})`, pregunta:a.texto}[a.tipo] || JSON.stringify(a));
+
+function vAjustes(){
+  const c = cfg(); const m = c.marca||{};
+  return `<div class="bar"><div><h1>Ajustes</h1><div class="sub">Empresa, marca, niveles de decisión, catálogo y equipo</div></div></div>
+  <section class="card"><h2>Empresa y marca</h2><div class="form">
+    <label class="f">Nombre<input id="aEmp" value="${h(c.empresa||'')}"></label>
+    <label class="f">Color de cabecera<input id="aCab" type="color" value="${h(m.cabecera||'#010A1A')}"></label>
+    <label class="f">Color de botones<input id="aBot" type="color" value="${h(m.boton||'#0275CC')}"></label>
+    <label class="f">Modo de venta<select id="aModo">${Object.keys(MODOS).map(k=>`<option ${c.modoVenta===k?'selected':''}>${k}</option>`).join('')}</select></label>
+    <label class="f">Margen mínimo %<input id="aMar" type="number" value="${h(c.margenMinimo??25)}"></label>
+    <label class="f">Logo (imagen)<input id="aLogo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+  </div><div class="small">Si el color de botones no se lee bien con texto blanco, el CRM lo oscurece automáticamente.</div><div class="row"><button class="btn p" data-act="guardarAj">Guardar</button></div></section>
+  <section class="card"><h2>Niveles de decisión</h2><div class="small">Descuento máximo y importe máximo por rol. Por encima, el presupuesto sube a quien tenga nivel en la cadena de mando.</div>
+   <div class="form">${['comercial','mando','director'].map(r=>{ const n=(c.niveles||{})[r]||{}; return `<label class="f">${r}: dto. máx %<input id="n_${r}_d" type="number" value="${h(n.dto??(r==='comercial'?10:r==='mando'?25:100))}"></label><label class="f">${r}: importe máx €<input id="n_${r}_i" type="number" value="${h(n.importe??(r==='comercial'?15000:r==='mando'?60000:1000000))}"></label>`; }).join('')}</div><div class="row"><button class="btn p" data-act="guardarNiv">Guardar niveles</button></div></section>
+  <section class="card"><div class="bar"><h2>Equipo</h2><button class="btn s" data-act="nuevoMiembro">Añadir persona</button></div><div class="scroll"><table><thead><tr><th>Nombre</th><th>Rol</th><th>Provincia</th><th>Responsable</th><th>Perfil DNA</th><th>Usuario</th><th></th></tr></thead><tbody>${S.eq.map(x=>`<tr><td>${h(x.nombre)}</td><td>${h(x.rol)}</td><td>${h(x.provincia||'')}</td><td>${h(x.managerId?nombre(x.managerId):'—')}</td><td>${h(x.arquetipo||'—')}</td><td>${x.uid?(x.uid===S.uid?'<span class="chip ok">Tú</span>':'<span class="chip">Vinculado</span>'):`<button class="btn s" data-act="soy" data-id="${h(x.id)}">Soy yo</button>`}</td><td><button class="btn s" data-act="editMiembro" data-id="${h(x.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></section>
+  <section class="card"><h2>Instalar en el PC y en el móvil</h2><div class="small"><b>Móvil (iPhone):</b> abre este enlace en Safari › Compartir › Añadir a pantalla de inicio. <b>Android:</b> Chrome › menú › Añadir a pantalla de inicio. <b>PC:</b> en Chrome o Edge, menú › Guardar y compartir › Crear acceso directo (marca «Abrir como ventana»). También puedes fijarlo en tu barra lateral de Claude.</div></section>`;
+}
+
+const VR = {inicio:vInicio, clientes:vClientes, embudo:vEmbudo, agenda:vAgenda, presupuestos:vPresupuestos, dictar:vDictar, equipo:vEquipo, ajustes:vAjustes};
+function render(){ shell(); const f = VR[S.view] || vInicio; try{ document.getElementById('main').innerHTML = f(); }catch(e){ document.getElementById('main').innerHTML = `<div class="card"><h2>Algo ha fallado al mostrar esta pantalla</h2><p class="sub">${h(e.message)}</p></div>`; } }
+
+/* ---------- formularios ---------- */
+function form(titulo, campos, onOk){
+  openDlg(`<h2>${h(titulo)}</h2><form id="frm" class="form">${campos.map(c=>`<label class="f" style="${c.full?'grid-column:1/-1':''}">${h(c.l)}${c.t==='select'?`<select name="${c.n}">${c.o.map(o=>`<option value="${h(o[0])}" ${o[0]===c.v?'selected':''}>${h(o[1])}</option>`).join('')}</select>`:c.t==='area'?`<textarea name="${c.n}" rows="3">${h(c.v||'')}</textarea>`:`<input name="${c.n}" type="${c.t||'text'}" value="${h(c.v??'')}" ${c.req?'required':''} ${c.step?`step="${c.step}"`:''}>`}</label>`).join('')}<div class="row" style="grid-column:1/-1"><button class="btn p" type="submit">Guardar</button><button class="btn" type="button" data-close="1">Cancelar</button></div></form>`);
+  document.getElementById('frm').addEventListener('submit', async ev => { ev.preventDefault(); const fd = Object.fromEntries(new FormData(ev.target)); try{ await onOk(fd); closeDlg(); }catch(e){} });
+}
+const optCli = () => S.cli.filter(c=>visible(c.ownerId)).sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(c=>[c.id,c.nombre]);
+const optEq = (filtro=()=>true) => S.eq.filter(filtro).map(m=>[m.id,m.nombre]);
+
+const A = {
+  async soy(el){ const m=S.eq.find(x=>x.id===el.dataset.id); if(!m||!S.uid) return toast('No se pudo identificar tu usuario'); if(m.uid && m.uid!==S.uid) return toast('Ese perfil ya está vinculado'); for (const x of S.eq.filter(x=>x.uid===S.uid)) await upd('equipo', x.id, {uid:null}); await upd('equipo', m.id, {uid:S.uid}); toast('Vinculado como ' + m.nombre); },
+  nuevoCli(){ form('Nuevo cliente', [{n:'nombre',l:'Nombre',req:1},{n:'cif',l:'CIF'},{n:'provincia',l:'Provincia',v:yo()?.provincia||''},{n:'ownerId',l:'Comercial',t:'select',o:optEq(m=>m.rol==='comercial'||m.id===yo()?.id),v:yo()?.id},{n:'contacto',l:'Contacto'},{n:'email',l:'Email',t:'email'},{n:'tel',l:'Teléfono',t:'tel'},{n:'cumple',l:'Cumpleaños (día/mes)',v:''}], async f=>{ const dup = S.cli.find(c=>(f.cif&&c.cif===f.cif) || c.nombre.toLowerCase()===f.nombre.toLowerCase()); if(dup) toast('Aviso: ya existe un cliente parecido ('+dup.nombre+')'); await put('clientes', null, {nombre:f.nombre.trim(), cif:f.cif, provincia:f.provincia, ownerId:f.ownerId||yo()?.id||null, contactos: f.contacto?[{nombre:f.contacto,email:f.email,tel:f.tel,cumple:f.cumple}]:[], creado:new Date().toISOString()}); toast('Cliente creado'); }); },
+  nuevoCon(el){ const c=S.cli.find(x=>x.id===el.dataset.id); form('Nuevo contacto', [{n:'nombre',l:'Nombre',req:1},{n:'cargo',l:'Cargo'},{n:'email',l:'Email',t:'email'},{n:'tel',l:'Teléfono',t:'tel'},{n:'cumple',l:'Cumpleaños (día/mes, sin año)'}], async f=>{ await upd('clientes', c.id, {contactos:[...(c.contactos||[]), f]}); }); },
+  verCli(el){ S.view='clientes'; S.sel=el.dataset.id; S.informe=null; render(); scrollTo(0,0); },
+  registrar(el){ const t=el.dataset.t; form({llamada:'Registrar llamada',visita:'Registrar visita',email:'Registrar email',nota:'Nota'}[t], [{n:'resumen',l:'Resumen',t:'area',full:1,req:1},{n:'prox',l:'Próxima acción (opcional)'},{n:'fecha',l:'Fecha próxima acción',t:'date'}], async f=>{ await act(t, el.dataset.id, f.resumen); if(f.prox) await put('agenda', null, {titulo:f.prox, tipo:'tarea', inicio:(f.fecha||hoyISO()), clienteId:el.dataset.id, ownerId:yo()?.id||null}); toast('Registrado'); }); },
+  nuevaOpp(el){ form('Nueva oportunidad', [{n:'clienteId',l:'Cliente',t:'select',o:optCli(),v:el?.dataset?.id},{n:'titulo',l:'Qué se vende'},{n:'importe',l:'Importe estimado €',t:'number',req:1},{n:'etapa',l:'Etapa',t:'select',o:ETAPAS.map(e=>[e[0],e[1]]),v:'nuevo'}], async f=>{ const c=S.cli.find(x=>x.id===f.clienteId); if(!c) return toast('Elige un cliente'); await put('oportunidades', null, {clienteId:c.id, titulo:f.titulo, importe:+f.importe, etapa:f.etapa, ownerId:c.ownerId||yo()?.id, historial:[[f.etapa,new Date().toISOString()]], creado:new Date().toISOString()}); toast('Oportunidad creada'); }); },
+  mover(el){ const o=S.opp.find(x=>x.id===el.dataset.id); const c=S.cli.find(x=>x.id===o.clienteId); openDlg(`<h2>${h(c?.nombre||'')} · ${eur(o.importe)}</h2><div class="small">Etapa actual: ${ENOMBRE[o.etapa]||h(o.etapa)}</div><div class="row">${ETAPAS.map(([k,t])=>`<button class="btn ${k===o.etapa?'p':''}" data-act="aEtapa" data-id="${h(o.id)}" data-e="${k}">${t}</button>`).join('')}</div><div class="row"><button class="btn p" data-act="ganar" data-id="${h(o.id)}">Ganada</button><button class="btn" data-act="perder" data-id="${h(o.id)}">Perdida</button><button class="btn" data-act="verCli" data-id="${h(o.clienteId)}" data-close="1">Ver cliente</button><button class="btn" data-close="1">Cerrar</button></div>`); },
+  async aEtapa(el){ const o=S.opp.find(x=>x.id===el.dataset.id); await upd('oportunidades', o.id, {etapa:el.dataset.e, historial:[...(o.historial||[]), [el.dataset.e, new Date().toISOString()]]}); await act('cambio_etapa', o.clienteId, ENOMBRE[el.dataset.e], {oppId:o.id}); closeDlg(); },
+  ganar(el){ const o=S.opp.find(x=>x.id===el.dataset.id); form('Marcar como ganada', [{n:'importe',l:'Importe de la venta €',t:'number',v:o.importe||'',req:1,step:'0.01'}], async f=>{ if(!(+f.importe>0)){ toast('Indica el importe de la venta'); throw 0; } await upd('oportunidades', o.id, {etapa:'ganada', importe:+f.importe, cierre:new Date().toISOString(), historial:[...(o.historial||[]),['ganada',new Date().toISOString()]]}); await act('venta', o.clienteId, 'Ganada por '+eur(+f.importe), {oppId:o.id}); toast('Venta registrada'); }); },
+  perder(el){ const o=S.opp.find(x=>x.id===el.dataset.id); form('Marcar como perdida', [{n:'motivo',l:'Motivo',req:1,t:'select',o:[['precio','Precio'],['competencia','Competencia'],['sin_decision','Sin decisión'],['otro','Otro']]}], async f=>{ await upd('oportunidades', o.id, {etapa:'perdida', motivo:f.motivo, cierre:new Date().toISOString(), historial:[...(o.historial||[]),['perdida',new Date().toISOString()]]}); }); },
+  nuevaCita(){ const d=new Date(); d.setHours(d.getHours()+1,0,0,0); form('Nueva cita', [{n:'tipo',l:'Tipo',t:'select',o:[['visita','Visita'],['llamada','Llamada'],['reunion','Reunión'],['video','Videollamada'],['tarea','Tarea']]},{n:'clienteId',l:'Cliente',t:'select',o:[['','—'],...optCli()]},{n:'titulo',l:'Título',req:1},{n:'inicio',l:'Fecha y hora',t:'datetime-local',v:isoLocal(d),req:1},{n:'enlace',l:'Enlace de videollamada (https://…)'}].concat(esMando()?[{n:'ownerId',l:'Para',t:'select',o:optEq(),v:yo()?.id}]:[]), async f=>{ const conflicto = S.ag.find(e=>!e.hecho && e.ownerId===(f.ownerId||yo()?.id) && e.inicio===f.inicio); if(conflicto) toast('Aviso: ya tienes algo a esa hora'); await put('agenda', null, {tipo:f.tipo, clienteId:f.clienteId||null, titulo:f.titulo, inicio:f.tipo==='tarea'?f.inicio.slice(0,10):f.inicio, enlace:f.enlace||'', ownerId:f.ownerId||yo()?.id||null}); toast('Añadido a la agenda'); }); },
+  async hecho(el){ const e=S.ag.find(x=>x.id===el.dataset.id); await upd('agenda', e.id, {hecho:true}); if(e.clienteId && ['visita','llamada','reunion','video'].includes(e.tipo)) await act(e.tipo==='video'||e.tipo==='reunion'?'visita':e.tipo, e.clienteId, e.titulo); },
+  async informe(el){ const c=S.cli.find(x=>x.id===el.dataset.id); if(!S.sample){ return toast('El asistente de IA no está disponible en esta vista'); } S.informe={id:c.id, texto:'Preparando el informe…'}; render(); const hist = S.act.filter(a=>a.clienteId===c.id).sort((a,b)=>a.ts<b.ts?-1:1).slice(-60).map(a=>`${a.ts.slice(0,10)} ${a.tipo}: ${a.resumen||''}`).join('\n'); const ops = S.opp.filter(o=>o.clienteId===c.id).map(o=>`${o.titulo||'oportunidad'} ${o.etapa} ${o.importe} €`).join('\n'); try{ const r = await S.sample(`Eres el asistente de un CRM comercial en España. Redacta en español un informe breve del cliente "${c.nombre}" para su comercial: 1) resumen del historial en 3-5 líneas, 2) estado de oportunidades, 3) hoja de ruta con las 3 siguientes acciones concretas y fechas orientativas. Usa solo estos datos; si faltan, dilo. Sin markdown.\n\nHISTORIAL:\n${hist||'(vacío)'}\n\nOPORTUNIDADES:\n${ops||'(ninguna)'}`, {modelTier:'quick', onText:({text})=>{ S.informe={id:c.id,texto:text}; render(); }}); S.informe={id:c.id, texto:r.text}; }catch(e){ S.informe={id:c.id, texto:'No se pudo generar el informe ('+(e.code||'error')+').'}; } render(); },
+  nuevoPre(el){ const o = el?.dataset?.id ? S.opp.find(x=>x.id===el.dataset.id) : null; const n = S.pre.length + 1; S.draft = {numero:`P-${new Date().getFullYear()}-${String(n).padStart(4,'0')}`, clienteId:o?.clienteId||'', oppId:o?.id||null, ownerId:yo()?.id||null, lineas:[{concepto:'',cant:1,precio:0,coste:0,dto:0}], estado:'borrador', creado:new Date().toISOString()}; S.view='presupuestos'; S.sel='nuevo'; render(); },
+  verPre(el){ S.draft=null; S.view='presupuestos'; S.sel=el.dataset.id; render(); scrollTo(0,0); },
+  addLinea(){ S.draft.lineas.push({concepto:'',cant:1,precio:0,coste:0,dto:0}); render(); },
+  quitaLinea(el){ S.draft.lineas.splice(+el.dataset.i,1); render(); },
+  async guardarPre(){ await savePre('borrador'); },
+  async guardarListo(){ await savePre('listo'); },
+  async pedirVal(){ const pol=politica(S.draft); if(!pol.ap) return toast('No hay nadie con nivel para aprobarlo: revisa los niveles en Ajustes'); await savePre('pendiente_aprobacion', {aprobadorId:pol.ap.id, motivos:pol.mot}); toast('Petición enviada a ' + pol.ap.nombre); },
+  async aprobar(){ const p=S.draft; const dmax=Math.max(0,...p.lineas.map(l=>+l.dto||0)); const lv=nivel(yo()); const t=totales(p); if(dmax>lv.dto || t.base>lv.importe){ let sig=S.eq.find(m=>m.id===yo().managerId); while(sig && !(nivel(sig).dto>=dmax && nivel(sig).importe>=t.base)) sig=S.eq.find(m=>m.id===sig.managerId); if(!sig) return toast('Supera tu nivel y nadie por encima puede aprobarlo: revisa niveles'); await upd('presupuestos', p.id, {aprobadorId:sig.id, escalado:[...(p.escalado||[]),{de:yo().id,a:sig.id,ts:new Date().toISOString()}]}); S.draft=null; return toast('Supera tu nivel de decisión: escalado a ' + sig.nombre); } await upd('presupuestos', p.id, {estado:'listo', decididoPor:yo().id, comentario:''}); S.draft=null; toast('Aprobado'); },
+  rechazar(){ form('Rechazar presupuesto', [{n:'comentario',l:'Motivo para el comercial',t:'area',req:1,full:1}], async f=>{ await upd('presupuestos', S.draft.id, {estado:'rechazado', decididoPor:yo()?.id, comentario:f.comentario}); S.draft=null; }); },
+  async enviar(){ const p=S.draft; const c=S.cli.find(x=>x.id===p.clienteId); const con=(c.contactos||[]).find(k=>k.email); const t=totales(p); const cad=(cfg().modoVenta&&MODOS[cfg().modoVenta])||MODOS.consultivo; await upd('presupuestos', p.id, {estado:'enviado', enviado:new Date().toISOString(), enviadoA:con.email}); for (const [d,txt] of cad) await put('agenda', null, {tipo:'tarea', titulo:`${txt}: seguimiento ${p.numero}`, inicio: hoyISO2(addLab(new Date(), d)), clienteId:c.id, ownerId:p.ownerId, presupuestoId:p.id}); await act('email', c.id, `Presupuesto ${p.numero} enviado (${eur2(t.total)})`); S.draft=null; const cuerpo = `Hola ${con.nombre||''},\n\nTe envío el presupuesto ${p.numero} por un total de ${eur2(t.total)} (IVA incluido).\n\n` + p.lineas.map(l=>`- ${l.concepto}: ${l.cant} × ${eur2(l.precio)}${+l.dto?` (−${l.dto}%)`:''}`).join('\n') + `\n\nQuedo a tu disposición.\n${yo()?.nombre||''}`; openDlg(`<h2>Presupuesto listo para enviar</h2><div class="small">Para: ${h(con.email)}. Se han creado los recordatorios de seguimiento en tu agenda.</div><textarea class="in" rows="10" readonly>${h(cuerpo)}</textarea><div class="row"><a class="btn p" href="mailto:${encodeURIComponent(con.email)}?subject=${encodeURIComponent('Presupuesto '+p.numero)}&body=${encodeURIComponent(cuerpo)}">Abrir en el correo</a><button class="btn" data-act="copiar">Copiar texto</button><button class="btn" data-close="1">Cerrar</button></div><div class="small">Si el botón de correo no abre nada en tu dispositivo, copia el texto.</div>`); },
+  async copiar(){ try{ await navigator.clipboard.writeText(document.querySelector('.dlg textarea').value); toast('Copiado'); }catch(e){ toast('No se pudo copiar: selecciónalo a mano'); } },
+  async aceptado(){ const p=S.draft; await upd('presupuestos', p.id, {estado:'aceptado', aceptado:new Date().toISOString()}); for (const e of S.ag.filter(e=>e.presupuestoId===p.id && !e.hecho)) await upd('agenda', e.id, {hecho:true, cancelado:true}); if(p.oppId){ const o=S.opp.find(x=>x.id===p.oppId); if(o) await upd('oportunidades', o.id, {etapa:'ganada', importe:totales(p).base, cierre:new Date().toISOString(), historial:[...(o.historial||[]),['ganada',new Date().toISOString()]]}); } await act('venta', p.clienteId, `Presupuesto ${p.numero} aceptado`); S.draft=null; toast('Aceptado: venta registrada'); },
+  async perdido(){ const p=S.draft; await upd('presupuestos', p.id, {estado:'rechazado', comentario:'Rechazado por el cliente'}); for (const e of S.ag.filter(e=>e.presupuestoId===p.id && !e.hecho)) await upd('agenda', e.id, {hecho:true, cancelado:true}); S.draft=null; },
+  async interpretar(){ const txt=document.getElementById('dTxt').value.trim(); if(!txt) return; if(!S.sample) return toast('El asistente de IA no está disponible'); S.dict={texto:txt, cargando:true}; render(); const clientes = S.cli.filter(c=>visible(c.ownerId)).map(c=>c.nombre).slice(0,300); const ahora = new Date(); try{ const r = await S.sample.json(`Convierte el mensaje de un comercial en acciones para un CRM. Hoy es ${ahora.toLocaleDateString('es-ES',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}, ${pad(ahora.getHours())}:${pad(ahora.getMinutes())} (hora de España). Clientes existentes: ${JSON.stringify(clientes)}.\nDevuelve SOLO JSON: {"acciones":[...]} donde cada acción es una de:\n{"tipo":"actividad","subtipo":"llamada|visita|email|whatsapp|nota","cliente":"nombre","resumen":"..."}\n{"tipo":"cita","subtipo":"visita|llamada|reunion|video","cliente":"nombre","inicio":"AAAA-MM-DDTHH:MM"}\n{"tipo":"venta","cliente":"nombre","importe":numero}\n{"tipo":"oportunidad","cliente":"nombre","importe":numero,"etapa":"nuevo|contactado|reunion|propuesta|negociacion"}\n{"tipo":"tarea","cliente":"nombre o vacío","titulo":"..."}\n{"tipo":"pregunta","texto":"..."} para pedir un dato que falta.\nReglas: usa el nombre exacto de un cliente existente si coincide; una venta SIN importe nunca es venta: devuelve una pregunta pidiendo el importe; una cita sin hora clara es una pregunta; no inventes datos.\n\nMENSAJE: ${txt}`, {modelTier:'quick'}); S.dict={texto:txt, acciones:(r&&r.acciones)||[]}; }catch(e){ S.dict={texto:txt, acciones:[{tipo:'pregunta', texto:'No he podido interpretarlo ('+(e.code||'error')+'). Inténtalo de nuevo.'}]}; } render(); },
+  cancelarDict(){ S.dict=null; render(); },
+  async confirmarDict(){ const sel=[...document.querySelectorAll('[data-ai]')].filter(x=>x.checked).map(x=>S.dict.acciones[+x.dataset.ai]); let n=0; for (const a of sel){ let c = S.cli.find(x=>x.nombre.toLowerCase()===(a.cliente||'').toLowerCase()); if(!c && a.cliente && a.tipo!=='tarea'){ const ref = await S.db.collection('clientes').add({nombre:a.cliente, ownerId:yo()?.id||null, contactos:[], creado:new Date().toISOString(), origen:'dictado'}); c={id:ref.id, nombre:a.cliente}; }
+      if(a.tipo==='actividad'){ await act(a.subtipo||'nota', c?.id||null, a.resumen||'', {origen:'dictado'}); n++; }
+      else if(a.tipo==='cita'){ await put('agenda', null, {tipo:a.subtipo||'visita', titulo:`${a.subtipo||'Cita'} con ${a.cliente}`, inicio:a.inicio, clienteId:c?.id||null, ownerId:yo()?.id||null}); n++; }
+      else if(a.tipo==='venta'){ if(!(+a.importe>0)) continue; const o = S.opp.find(o=>o.clienteId===c?.id && !['ganada','perdida'].includes(o.etapa)); if(o) await upd('oportunidades', o.id, {etapa:'ganada', importe:+a.importe, cierre:new Date().toISOString(), historial:[...(o.historial||[]),['ganada',new Date().toISOString()]]}); else await put('oportunidades', null, {clienteId:c.id, titulo:'Venta', importe:+a.importe, etapa:'ganada', ownerId:yo()?.id||null, historial:[['ganada',new Date().toISOString()]], cierre:new Date().toISOString(), creado:new Date().toISOString()}); await act('venta', c?.id, 'Ganada por '+eur(+a.importe), {origen:'dictado'}); n++; }
+      else if(a.tipo==='oportunidad'){ await put('oportunidades', null, {clienteId:c.id, titulo:'', importe:+a.importe||0, etapa:a.etapa||'nuevo', ownerId:yo()?.id||null, historial:[[a.etapa||'nuevo',new Date().toISOString()]], creado:new Date().toISOString()}); n++; }
+      else if(a.tipo==='tarea'){ await put('agenda', null, {tipo:'tarea', titulo:a.titulo, inicio:hoyISO2(addLab(new Date(),1)), clienteId:c?.id||null, ownerId:yo()?.id||null}); n++; } }
+    S.dict=null; toast(n ? `${n} acción${n>1?'es':''} registrada${n>1?'s':''}` : 'Nada que registrar'); },
+  async guardarAj(){ const f=document.getElementById('aLogo').files[0]; let logo = cfg().marca?.logo || ''; if(f){ const as = await claude.use('assets'); if(!as){ toast('No se pueden subir imágenes desde esta vista'); } else { try{ const r = await as.upload(f); logo = r.url; }catch(e){ toast('No se pudo subir el logo'); } } } const bot = legible(document.getElementById('aBot').value); await put('config','empresa',{...cfg(), empresa:document.getElementById('aEmp').value, modoVenta:document.getElementById('aModo').value, margenMinimo:+document.getElementById('aMar').value, marca:{...(cfg().marca||{}), cabecera:document.getElementById('aCab').value, boton:bot, logo}}); toast('Guardado'); },
+  async guardarNiv(){ const n={}; ['comercial','mando','director'].forEach(r=>n[r]={dto:+document.getElementById(`n_${r}_d`).value, importe:+document.getElementById(`n_${r}_i`).value}); await put('config','empresa',{...cfg(), niveles:{...(cfg().niveles||{}), ...n}}); toast('Niveles guardados'); },
+  nuevoMiembro(){ editarMiembro({}); },
+  decTwin(el){ const k=el.dataset.k; form('Registrar decisión: ' + {coaching_1a1:'coaching 1:1',formacion:'formación',reto:'reto',sin_accion:'sin acción'}[k], [{n:'nota',l:'Nota (opcional)',t:'area',full:1}], async f=>{ await put('twin_decisiones', null, {comercialId:el.dataset.id, accion:k, nota:f.nota||'', por:yo()?.id||null, ts:new Date().toISOString()}); toast('Decisión registrada'); }); },
+  explicaTwin(){ const sens='conservadora'; openDlg(`<h2>Cómo funciona el Twin</h2>
+   <p>Es una herramienta de <b>autoformación</b>: compara la actividad comercial registrada en el CRM con lo esperado para tu perfil comercial (informe Comercial DNA). Sugiere formación o un reto; <b>nunca decide</b>.</p>
+   <h3>Qué datos usa</h3><p>Llamadas, emails y WhatsApp con clientes registrados en el CRM, visitas registradas y el seguimiento de propuestas en 5 días laborables. Últimos 30 días.</p>
+   <h3>Qué no usa nunca</h3><p>Ubicación continua, contenido personal, voz, tono, emociones o sentimiento, atributos protegidos ni actividad fuera del horario laboral.</p>
+   <h3>Cuándo avisa</h3><p>Solo si un indicador baja claramente de lo esperado (contactos −25 %, visitas −35 %; seguimiento: fallar 1,6 veces más de lo esperado y al menos 7 puntos), con datos suficientes y de forma sostenida. Se descuentan vacaciones, bajas y festivos, y no hay avisos el primer mes tras el alta.</p>
+   <h3>Quién lo ve</h3><p>Primero tú. Tu responsable directo ve alertas y tendencias; en comparativas apareces con un código, no con tu nombre.</p>
+   <h3>Qué se puede decidir</h3><p>Solo coaching, formación, un reto o ninguna acción, y lo decide y registra una persona. El Twin no se usa para sanciones, despidos, retribución ni comisiones.</p>
+   <h3>Tus derechos</h3><p>Acceso a tus datos y a esta explicación, rectificación de datos erróneos y revisión humana de cualquier alerta.</p>
+   <div class="small">Versión del Twin: twin-1.1</div><button class="btn" data-close="1">Cerrar</button>`); },
+  editMiembro(el){ editarMiembro(S.eq.find(x=>x.id===el.dataset.id)); },
+};
+const hoyISO2 = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function legible(hex){ const lum=c=>{const v=parseInt(c,16)/255; return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;}; const L=x=>.2126*lum(x.slice(1,3))+.7152*lum(x.slice(3,5))+.0722*lum(x.slice(5,7)); let c=hex; for(let k=0;k<20 && 1.05/(L(c)+.05)<4.5;k++){ c='#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.92).toString(16).padStart(2,'0')).join(''); } return c; }
+function editarMiembro(m){ form(m.id?'Editar persona':'Añadir persona', [{n:'nombre',l:'Nombre',v:m.nombre,req:1},{n:'rol',l:'Rol',t:'select',o:[['comercial','Comercial'],['mando','Mando intermedio'],['director','Director'],['admin','Administración']],v:m.rol||'comercial'},{n:'provincia',l:'Provincia',v:m.provincia},{n:'movil',l:'Móvil (para WhatsApp)',t:'tel',v:m.movil},{n:'managerId',l:'Responsable directo',t:'select',o:[['','—'],...optEq(x=>x.id!==m.id)],v:m.managerId||''},{n:'arquetipo',l:'Arquetipo DNA',v:m.arquetipo},{n:'motivacion',l:'Motivadores',v:m.motivacion},{n:'cs',l:'Contactos/semana esperados',t:'number',v:m.expectativas?.contactos_semana??30},{n:'vm',l:'Visitas/mes esperadas',t:'number',v:m.expectativas?.visitas_mes??10},{n:'sp',l:'Seguimiento a 5 días esperado %',t:'number',v:m.expectativas?.seguimiento_pct??90}], async f=>{ const d={nombre:f.nombre, rol:f.rol, provincia:f.provincia, movil:f.movil, managerId:f.managerId||null, arquetipo:f.arquetipo, motivacion:f.motivacion, expectativas:{contactos_semana:+f.cs, visitas_mes:+f.vm, seguimiento_pct:+f.sp}, uid:m.uid||null}; if(m.id) await put('equipo', m.id, d); else await put('equipo', null, d); }); }
+async function savePre(estado, extra={}){ const p=S.draft; if(!p.clienteId) return toast('Elige un cliente'); const d={...p, estado, ...extra}; delete d.id; if(p.id) await put('presupuestos', p.id, d); else { const ref = await S.db.collection('presupuestos').add(d); S.sel=ref.id; } S.draft=null; if(estado==='listo') toast('Listo para enviar'); if(estado==='borrador') toast('Borrador guardado'); }
+
+/* ---------- eventos ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-act],[data-close],[data-bg]'); if(!t) return;
+  if (t.dataset.bg && e.target !== t) return;
+  if (t.dataset.close || t.dataset.bg) closeDlg();
+  if (t.dataset.go) return go(t.dataset.go);
+  if (t.dataset.act && A[t.dataset.act]) { if(!S.db) return toast('Sin conexión con los datos'); Promise.resolve(A[t.dataset.act](t)).catch(()=>{}); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id==='q'){ S.q=e.target.value; const pos=e.target.selectionStart; render(); const q=document.getElementById('q'); q.focus(); q.setSelectionRange(pos,pos); }
+});
+document.addEventListener('change', e => {
+  const el=e.target;
+  if (el.dataset.l!=null && S.draft){ const l=S.draft.lineas[+el.dataset.l]; const k=el.dataset.k; l[k] = k==='especial'?el.checked : k==='concepto'?el.value : +el.value; if(k==='concepto'){ const p=(cfg().catalogo||[]).find(x=>x.nombre===el.value); if(p){ l.precio=p.precio; l.coste=p.coste||0; } } render(); }
+  if (el.id==='pCli' && S.draft){ S.draft.clienteId=el.value; render(); }
+});
+addEventListener('hashchange', ()=>{ const v=location.hash.slice(1); if(VR[v] && v!==S.view){ S.view=v; S.sel=null; render(); } });
+
+/* ---------- arranque ---------- */
+(async () => {
+  const v0 = location.hash.slice(1); if (VR[v0]) S.view = v0;
+  const db = await claude.use('db');
+  if (!db){ document.getElementById('main').innerHTML = '<div class="card"><h2>No se puede conectar con los datos</h2><p class="sub">Abre el CRM desde su enlace de Claude con tu cuenta de la organización.</p></div>'; return; }
+  S.db = db;
+  const user = await claude.use('user');
+  S.uid = user ? await user.id() : null; S.owner = user ? await user.isOwner() : false;
+  claude.use('sample').then(s => { S.sample = s || false; if(S.view==='dictar') render(); });
+  let t=null; const later = () => { clearTimeout(t); t=setTimeout(render, 60); };
+  db.doc('config/empresa').onSnapshot(s => { S.cfg = s.exists ? s.data() : {}; later(); }, e => toast('Datos: ' + e.code));
+  for (const c of C) db.collection(c).onSnapshot(s => { S[KEY[c]] = s.docs.map(d => ({id:d.id, ...d.data()})); if (c==='presupuestos' && S.draft && S.draft.id){ /* refresca la vista abierta */ const f=S.pre.find(x=>x.id===S.draft.id); if(f && f.estado!==S.draft.estado) S.draft=null; } later(); }, e => toast('Datos: ' + e.code));
+})();
+}
+</script>

@@ -1,0 +1,379 @@
+{
+  "ciclo": 1,
+  "version_modelo": "0.1",
+  "incidencias": [
+    {
+      "id": "AGENDA-CITAS-EN-PASADO",
+      "severidad": "alta",
+      "area": "agenda",
+      "canal": "móvil",
+      "titulo": "Se crean citas en el pasado sin avisar (p. ej. al confirmar tarde)",
+      "detalle": "156 citas",
+      "ejemplo": "Reunion con Diego Serrano",
+      "ocurrencias": 1
+    },
+    {
+      "id": "GAP-BAJA-HUERFANOS",
+      "severidad": "alta",
+      "area": "equipo",
+      "canal": "pc",
+      "titulo": "Al dar de baja a un comercial, sus oportunidades, tareas y citas quedan huérfanas",
+      "detalle": "30 oportunidades, 42 tareas y 0 citas siguen a nombre del comercial dado de baja tres semanas después.",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "GAP-RGPD-SUPRESION",
+      "severidad": "alta",
+      "area": "legal",
+      "canal": "pc",
+      "titulo": "No existe el derecho de supresión (RGPD) para contactos",
+      "detalle": "Un cliente pide que se borren sus datos y no hay forma de hacerlo dejando el histórico anonimizado.",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "GAP-WA-CLIENTES",
+      "severidad": "alta",
+      "area": "whatsapp",
+      "canal": "móvil",
+      "titulo": "Los mensajes de clientes al WhatsApp de la empresa se pierden y reciben «Número no registrado»",
+      "detalle": "Se decidió usar WhatsApp también con clientes, pero el flujo solo contempla a comerciales.",
+      "ejemplo": null,
+      "ocurrencias": 122
+    },
+    {
+      "id": "TWIN-FP-INCORPORACION",
+      "severidad": "alta",
+      "area": "twin",
+      "canal": "pc",
+      "titulo": "El Twin alerta a comerciales recién incorporados por no tener aún actividad",
+      "detalle": "Falta un periodo de rampa de incorporación.",
+      "ejemplo": "Comercial Almería · contactos_semana · 2027-01-01",
+      "ocurrencias": 20
+    },
+    {
+      "id": "TWIN-FP-RUIDO",
+      "severidad": "alta",
+      "area": "twin",
+      "canal": "pc",
+      "titulo": "Alertas del Twin por ruido estadístico (indicadores con pocos datos en la ventana)",
+      "detalle": "Un comercial que cumple recibe alertas por variaciones normales: falta muestra mínima y confirmación sostenida.",
+      "ejemplo": "Comercial Cádiz · visitas_mes · 2027-03-14 · real 8.00 vs esperado 13.28",
+      "ocurrencias": 27
+    },
+    {
+      "id": "TWIN-FP-VACACIONES",
+      "severidad": "alta",
+      "area": "twin",
+      "canal": "pc",
+      "titulo": "El Twin genera alertas falsas por vacaciones (baja actividad justificada)",
+      "detalle": "Sin calendario de ausencias, el responsable recibe alertas injustas: riesgo legal y de confianza.",
+      "ejemplo": "Comercial Almería · seguimiento_5d_pct · 2027-08-05",
+      "ocurrencias": 19
+    },
+    {
+      "id": "WA-CONFIRMA-OTRA",
+      "severidad": "alta",
+      "area": "whatsapp",
+      "canal": "móvil",
+      "titulo": "El «Sí» confirmó una orden distinta de la última",
+      "detalle": "",
+      "ejemplo": "Tengo una reunión con Marta Martín el 9 a las 9 y media. Me piden el catálogo",
+      "ocurrencias": 17
+    },
+    {
+      "id": "WA-CONFIRMACION-CADUCADA",
+      "severidad": "alta",
+      "area": "whatsapp",
+      "canal": "móvil",
+      "titulo": "Se ejecutan órdenes confirmadas días después, con fechas y datos que pueden estar obsoletos",
+      "detalle": "Debería caducar a las 24 h y pedir repetir o revalidar.",
+      "ejemplo": "Tengo una reunión con Marta Martín el 9 a las 9 y media. Me piden el catálogo",
+      "ocurrencias": 76
+    },
+    {
+      "id": "WA-DOBLE-SI-CONFIRMA-OTRA",
+      "severidad": "alta",
+      "area": "whatsapp",
+      "canal": "móvil",
+      "titulo": "Un segundo «Sí» confirma otra orden antigua que el comercial había abandonado",
+      "detalle": "La confirmación no está ligada a un mensaje concreto: confirma la última pendiente.",
+      "ejemplo": "Tengo una llamada con Javier Romero el 18 a las 4 de la tarde, y he cerrado con Ópticas Guadalquivir por 18.500 euros",
+      "ocurrencias": 43
+    },
+    {
+      "id": "WA-FECHA",
+      "severidad": "alta",
+      "area": "ia",
+      "canal": "móvil",
+      "titulo": "Fecha mal interpretada (día de la semana, cambio de mes o de año)",
+      "detalle": "esperado 21/01/2027 16:00, obtenido 14/01/2027 04:00",
+      "ejemplo": "Tengo una llamada con Inés Gil el jueves a las 4 de la tarde",
+      "ocurrencias": 77
+    },
+    {
+      "id": "WA-HORA-TARDE",
+      "severidad": "alta",
+      "area": "ia",
+      "canal": "móvil",
+      "titulo": "Hora mal interpretada (p. ej. «a las 5» o «de la tarde» → 05:00)",
+      "detalle": "esperado 05/01/2027 17:00, obtenido 05/01/2027 05:00",
+      "ejemplo": "Tengo una llamada con Lucía Vázquez mañana a las 5 de la tarde",
+      "ocurrencias": 511
+    },
+    {
+      "id": "WA-PLAN-SIN-RESPUESTA",
+      "severidad": "alta",
+      "area": "whatsapp",
+      "canal": "móvil",
+      "titulo": "Un audio en un plan sin audios rompe el flujo: el comercial no recibe respuesta",
+      "detalle": "El webhook lanza FeatureNotInPlan en lugar de contestar «tu plan no incluye audios, escríbelo».",
+      "ejemplo": "Empresa Reformas Levante (plan basico)",
+      "ocurrencias": 192
+    },
+    {
+      "id": "WA-VENTA-NO-DETECTADA",
+      "severidad": "alta",
+      "area": "ia",
+      "canal": "móvil",
+      "titulo": "No se detecta el cierre dictado (importes como «3 mil» o con decimales)",
+      "detalle": "",
+      "ejemplo": "Tengo una reunión con Alberto Delgado el 5 a las 16:30, y he cerrado con Muebles Ruiz por 12 mil euros. Me piden el catálogo",
+      "ocurrencias": 19
+    },
+    {
+      "id": "WA-VENTA-NO-REGISTRADA",
+      "severidad": "alta",
+      "area": "whatsapp",
+      "canal": "móvil",
+      "titulo": "Venta confirmada por WhatsApp que no queda registrada como ganada",
+      "detalle": "",
+      "ejemplo": "Tengo una reunión con Alberto Delgado el 5 a las 16:30, y he cerrado con Muebles Ruiz por 12 mil euros. Me piden el catálogo",
+      "ocurrencias": 20
+    },
+    {
+      "id": "GAP-DUPLICADOS",
+      "severidad": "media",
+      "area": "datos",
+      "canal": "ambos",
+      "titulo": "Se crean clientes duplicados (mismo CIF) sin aviso",
+      "detalle": "Dos comerciales trabajan el mismo cliente sin saberlo.",
+      "ejemplo": "Agro Alcazaba",
+      "ocurrencias": 1
+    },
+    {
+      "id": "GAP-PREF-ALARMAS",
+      "severidad": "media",
+      "area": "agenda",
+      "canal": "móvil",
+      "titulo": "No se puede elegir el canal de las alarmas por usuario (push/WhatsApp/email)",
+      "detalle": "La especificación dice que las alarmas llegan por el canal preferido, pero no hay preferencias de usuario.",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "OKR-clientes_nuevos",
+      "severidad": "media",
+      "area": "okr",
+      "canal": "ambos",
+      "titulo": "KR automático «Clientes nuevos» mal calculado",
+      "detalle": "Cuenta como clientes nuevos a clientes que repiten compra.",
+      "ejemplo": "Crecer en Andalucía T2: CRM 143.00 vs real 136.00",
+      "ocurrencias": 33
+    },
+    {
+      "id": "WA-PENDIENTES-SIN-CADUCAR",
+      "severidad": "media",
+      "area": "whatsapp",
+      "canal": "móvil",
+      "titulo": "Órdenes de WhatsApp abandonadas quedan pendientes para siempre",
+      "detalle": "79 órdenes",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ajustes_empresa-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ajustes de empresa, plan e integraciones (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-alta_usuario_dna-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Alta de usuario + vínculo DNA (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-coaching_comercial-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Coaching y retos del comercial (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ficha_cliente-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ficha de cliente (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-okr-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: OKR (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-panel_direccion-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Panel de dirección (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    }
+  ],
+  "resumen": {
+    "alta": 15,
+    "media": 4,
+    "baja": 14
+  },
+  "metricas": {
+    "twin_alertas": 77,
+    "twin_falsas_alarmas": 66,
+    "acciones_móvil": 22827,
+    "acciones_pc": 14945,
+    "seg_denegado_ok": 251,
+    "seg_director_ok": 251,
+    "seg_multiempresa_ok": 251,
+    "seg_rol_ok": 251,
+    "wa_mensajes": 1674,
+    "wa_eventos": 1674,
+    "wa_eventos_mal": 588,
+    "twin_alertas_correctas": 11,
+    "wa_abandonadas": 122,
+    "wa_aclaraciones": 33,
+    "wa_ventas_mal": 19,
+    "okr_individual_bloqueado_plan": 1,
+    "segundos_simulacion": 4.1,
+    "alarmas_total": 1595,
+    "eventos": 1595,
+    "oportunidades": 1730,
+    "actividades": 33171,
+    "clientes": 1574
+  },
+  "latencia_p95_ms": {
+    "run_alarms": 0.0,
+    "run_reports": 0.0,
+    "twin_daily": 4.81,
+    "recompute_krs": 6.86,
+    "create_account": 0.01,
+    "create_contact": 0.01,
+    "create_deal": 0.0,
+    "create_task": 0.0,
+    "log_activity": 0.0,
+    "move_deal": 0.01,
+    "wa_inbound": 0.82,
+    "complete_task": 0.0
+  }
+}

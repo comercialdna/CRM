@@ -1,0 +1,240 @@
+{
+  "ciclo": 4,
+  "version_modelo": "0.4",
+  "incidencias": [
+    {
+      "id": "FORECAST-ALCANCE",
+      "severidad": "alta",
+      "area": "seguridad",
+      "canal": "pc",
+      "titulo": "La previsión de un comercial incluye oportunidades que no son suyas",
+      "detalle": "dirección 818175 vs suma comerciales 747045",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "LEAD-SLA",
+      "severidad": "media",
+      "area": "leads",
+      "canal": "móvil",
+      "titulo": "Aviso de lead sin atender incorrecto (falta o sobra)",
+      "detalle": "1 leads",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-agenda-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Agenda / calendario con alarmas (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ajustes_empresa-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ajustes de empresa, plan e integraciones (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-alta_usuario_dna-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Alta de usuario + vínculo DNA (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-bandeja_whatsapp-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Bandeja de WhatsApp con clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-coaching_comercial-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Coaching y retos del comercial (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-embudo-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Embudo de oportunidades (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-ficha_cliente-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Ficha de cliente (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-lista_clientes-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Lista y búsqueda de clientes (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-okr-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: OKR (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-panel_direccion-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Panel de dirección (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-tablero_equipo-movil",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "móvil",
+      "titulo": "Pantalla sin diseñar: Tablero de equipo (tipo Trello) (móvil)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    },
+    {
+      "id": "UX-tablero_equipo-pc",
+      "severidad": "baja",
+      "area": "ux",
+      "canal": "pc",
+      "titulo": "Pantalla sin diseñar: Tablero de equipo (tipo Trello) (PC)",
+      "detalle": "",
+      "ejemplo": null,
+      "ocurrencias": 1
+    }
+  ],
+  "resumen": {
+    "alta": 1,
+    "media": 1,
+    "baja": 16
+  },
+  "metricas": {
+    "importados_clientes": 280,
+    "importados_actividades": 717,
+    "leads_web": 267,
+    "acciones_móvil": 17899,
+    "acciones_pc": 12094,
+    "seg_denegado_ok": 251,
+    "seg_director_ok": 251,
+    "seg_multiempresa_ok": 251,
+    "seg_rol_ok": 251,
+    "wa_mensajes": 1351,
+    "wa_eventos": 1267,
+    "wa_abandonadas": 78,
+    "wa_confirmacion_boton": 820,
+    "wa_audio_rechazado_amable": 84,
+    "twin_alertas": 9,
+    "twin_alertas_correctas": 9,
+    "wa_aclaraciones": 57,
+    "forecast_error_medio_pct": 21,
+    "okr_individual_bloqueado_plan": 1,
+    "segundos_simulacion": 9.6,
+    "alarmas_total": 1125,
+    "twin_precision_pct": 100,
+    "avisos_fuera_horario": 0,
+    "traspasos_Distribuciones Norte": 428,
+    "traspasos_Reformas Levante": 445,
+    "avisos_sla": 406,
+    "leads_sla_avisos": 144,
+    "eventos": 1125,
+    "oportunidades": 1877,
+    "actividades": 27758,
+    "clientes": 1745
+  },
+  "latencia_p95_ms": {
+    "run_alarms": 0.0,
+    "run_reports": 0.01,
+    "run_automations": 0.77,
+    "web_lead": 0.08,
+    "log_activity": 0.0,
+    "twin_daily": 8.74,
+    "recompute_krs": 14.02,
+    "create_account": 0.34,
+    "create_contact": 0.01,
+    "create_deal": 0.11,
+    "create_task": 0.01,
+    "move_deal": 0.06,
+    "wa_inbound": 1.54,
+    "complete_task": 0.0
+  }
+}

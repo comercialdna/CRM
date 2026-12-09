@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tablero de equipo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+a{color:#0275CC}a:hover{color:#015CA3}
+</style>
+</helmet>
+<div style="min-height: 940px; background: #F5F6F8; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+  <div style="margin: -24px -24px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+    <div style="flex: 1 1 320px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 28px; font-weight: 600">Tablero de equipo</h1>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #5A6170">Distribuciones Norte · plantilla cazador → consultor → closer → granjero · activo porque la empresa trabaja en equipo</p>
+    </div>
+    <span style="padding: 6px 12px; border-radius: 999px; background: #FDF0E6; color: #A8480A; font-size: 13px; font-weight: 600">Cuello de botella: Cierre (closer)</span>
+  </div>
+  <div style="overflow-x: auto">
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(270px, 1fr)); gap: 16px; min-width: 1120px">
+      <sc-for list="{{columnas}}" as="col" hint-placeholder-count="4">
+        <section style="background: #EEF0F3; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">{{col.nombre}}</h2>
+            <span style="font-size: 12px; color: #5A6170">{{col.rol}} · {{col.n}}</span>
+          </div>
+          <div style="font-size: 12px; color: #5A6170">SLA {{col.sla}} días</div>
+          <sc-for list="{{col.tarjetas}}" as="t" hint-placeholder-count="3">
+            <article style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 14px; font-weight: 600">{{t.cliente}}</span><span style="font-size: 13px; font-variant-numeric: tabular-nums">{{t.importe}}</span></div>
+              <div style="font-size: 12px; color: #5A6170">{{t.persona}} · {{t.dias}}</div>
+              <sc-if value="{{t.sla}}" hint-placeholder-val="{{ false }}">
+                <span style="align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: #FDF0E6; color: #A8480A; font-size: 11px; font-weight: 600">Fuera de SLA</span>
+              </sc-if>
+              <sc-if value="{{t.nota}}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 12px; background: #F5F6F8; border-radius: 6px; padding: 6px 8px; line-height: 1.4"><b>Traspaso:</b> {{t.nota}}</div>
+              </sc-if>
+            </article>
+          </sc-for>
+        </section>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = (cliente, importe, persona, dias, sla, nota) => ({ cliente, importe, persona, dias, sla, nota });
+    const columnas = [
+      { nombre: 'Prospección', rol: 'Cazador', sla: 15, tarjetas: [t('Bodegas Sierra', '4.500 €', 'Cazador · Norte 0', 'hace 3 días', false, ''), t('Frutas Marina', '1.500 €', 'Cazador · Norte 0', 'hace 9 días', false, ''), t('Electro Levante', '7.800 €', 'Cazador · Norte 0', 'hace 2 días', false, '')] },
+      { nombre: 'Diagnóstico', rol: 'Consultor', sla: 15, tarjetas: [t('Asesoría Olivar', '12.000 €', 'Consultor · Norte 1', 'hace 5 días', false, 'llamada 02/12 (contactado); visita 05/12'), t('Clínica Giralda', '2.400 €', 'Consultor · Norte 1', 'hace 11 días', false, '')] },
+      { nombre: 'Cierre', rol: 'Closer', sla: 20, tarjetas: [t('Muebles Costa', '18.500 €', 'Closer · Norte 2', 'hace 26 días', true, 'reunión 20/11 (propuesta)'), t('Hostal Atlántico', '7.800 €', 'Closer · Norte 2', 'hace 23 días', true, ''), t('Ópticas Sol', '4.500 €', 'Closer · Norte 2', 'hace 4 días', false, 'whatsapp 03/12 (propuesta)')] },
+      { nombre: 'Cuenta activa', rol: 'Granjero', sla: 7, tarjetas: [t('Agro Bética', '12.000 €', 'Granjero · Norte 3', 'ganada hace 2 días', false, 'onboarding del cliente')] }
+    ].map((c) => ({ ...c, n: c.tarjetas.length }));
+    return { columnas };
+  }
+}
+</script>
+</body>
+</html>
