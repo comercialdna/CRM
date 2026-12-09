@@ -1265,6 +1265,7 @@ class PlaudMixin:
         for c in (compromisos if compromisos is not None else (n["resumen"] or {}).get("action_items", [])):
             tareas.append(self.create_task(actor, c, (now + timedelta(days=2)).date(), now, account_id=acc_id, origen="plaud"))
         n.update(estado="incorporada", account_id=acc_id, activity_id=act["id"], tareas=[t["id"] for t in tareas], revisado=now)
+        n["documento_id"] = self._meeting_document(actor, acc_id, n["inicio"], texto, None, [t["titulo"] for t in tareas], now, origen="plaud")["id"]
         self._audit(actor, "plaud_incorporada", "plaud_notes", n, now)
         return n
 
@@ -1460,6 +1461,7 @@ class GrabacionesMixin:
             self._audit(actor, "importe_desde_grabacion", "deals", d, now)
         r.update(estado="incorporada", account_id=acc_id, activity_id=act["id"], tareas=[t["id"] for t in tareas],
                  citas=[c["id"] for c in citas], revisado=now, pendientes_confirmados=sel)
+        r["documento_id"] = self._meeting_document(actor, acc_id, r["inicio"], texto, ex, sel, now, origen="grabacion")["id"]
         # resumen a todos los asistentes del cliente (el comercial puede quitar destinatarios al revisar)
         enviados = []
         if enviar_resumen:
@@ -1481,6 +1483,26 @@ class GrabacionesMixin:
         r["resumen_enviado_a"] = enviados
         self._audit(actor, "grabacion_incorporada", "recordings", r, now)
         return r
+
+    def _meeting_document(self, actor, acc_id, cuando, texto, ex, pendientes, now, origen):
+        """Documento del cliente con el resumen de la reunión, adjunto a sus tarjetas del tablero de equipo,
+        para que quien recibe la tarjeta en la fase siguiente tenga lo hablado."""
+        loc = self.local(actor["tenant_id"], cuando)
+        cuerpo = texto
+        if ex and ex.get("decisiones"):
+            cuerpo += "\n\nDecisiones:\n" + "\n".join(f"- {x}" for x in ex["decisiones"])
+        if pendientes:
+            cuerpo += "\n\nPróximos pasos:\n" + "\n".join(f"- {p['texto'] if isinstance(p, dict) else p}" for p in pendientes)
+        doc = self._new("documents", tenant_id=actor["tenant_id"], account_id=acc_id, tipo="resumen_reunion", origen=origen,
+                        titulo=f"Resumen de reunión · {loc:%d/%m/%Y}", contenido=cuerpo, autor_id=actor["id"], creado=now)
+        for card in self.t["cards"].values():
+            if card["account_id"] == acc_id and card["estado"] == "activa":
+                card.setdefault("adjuntos", []).append(doc["id"])
+        return doc
+
+    def client_documents(self, actor, account_id):
+        self.get_account(actor, account_id)
+        return sorted((d for d in self.t["documents"].values() if d["account_id"] == account_id), key=lambda d: d["creado"], reverse=True)
 
     def discard_recording(self, actor, rec_id, now):
         r = self._get("recordings", rec_id)

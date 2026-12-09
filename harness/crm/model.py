@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 from . import interpreter
 
 UTC = timezone.utc
-VERSION = "0.9.4"
+VERSION = "0.9.5"
 
 
 class CRMError(Exception):
@@ -459,6 +459,9 @@ class CRM:
             if cl["contact_id"] == contact_id:  # solo se anonimiza lo que existía
                 cl.update(grabacion=None, transcripcion=None, compromisos_propuestos=[],
                           resumen="[suprimido]" if cl.get("resumen") else None)
+        for doc in self.t["documents"].values():
+            if doc["tenant_id"] == tid:
+                doc["contenido"] = limpio(doc["contenido"])
         for g in self.t["recordings"].values():  # grabaciones propias de reuniones con esta persona
             if g["tenant_id"] == tid and g.get("contact_id") == contact_id:
                 g.update(audio=None, transcripcion=None, extraccion=None)

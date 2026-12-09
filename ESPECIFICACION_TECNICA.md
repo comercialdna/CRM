@@ -397,3 +397,9 @@ Sustituye la dependencia de dispositivos externos (Plaud queda como entrada opci
 
 ### 20.4 CRM funcional (ahora)
 La página no puede usar el micrófono (restricción del entorno), así que: la agenda recuerda grabar; «Nota de reunión» importa la transcripción o resumen (móvil, Plaud, Teams, Meet, Zoom: .txt, .md, .vtt, .json); la IA propone resumen, conclusiones y próximos pasos; tras guardar, ofrece enviar el resumen a los contactos del cliente con email.
+
+## 21. Tablero de equipo en el CRM funcional y resúmenes como documentos del cliente (v0.9.5)
+
+- **Tablero de equipo** (ya en el modelo desde v0.4): ahora también en el CRM funcional. Se activa en Ajustes eligiendo plantilla (ciclo completo: cazador → consultor → closer → granjero; o calle + backoffice) y solo se muestra si hay al menos dos papeles distintos asignados. Al cambiar de etapa una oportunidad, su tarjeta pasa a la columna correspondiente y al compañero de ese papel con menos carga, que recibe una tarea «Tarjeta recibida». Reasignación manual dentro del mismo papel. Aviso de tarjeta atascada al superar el plazo de la columna.
+- **Resumen de la reunión como documento del cliente**: cada resumen revisado (grabación propia, Plaud o nota importada) se guarda como documento del cliente y se adjunta a sus tarjetas activas del tablero; viaja con la tarjeta en los traspasos, se ve en la ficha del cliente y se puede descargar como archivo. La supresión RGPD limpia también estos documentos.
+- Pruebas: `pruebas/test_grabaciones.py` (37 comprobaciones, incluido el traspaso cazador → closer con el resumen adjunto).
