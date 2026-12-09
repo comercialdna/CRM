@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Grabar reunión (móvil)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex-shrink: 0; height: 44px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; padding: 0 16px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 30px; width: auto; display: block"><span style="font-size: 11px; color: #6DB5DD">Comercial Cádiz</span></header>
+  <div role="tablist" aria-label="Pasos" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 12px 16px 0; padding: 4px; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 10px">
+    <sc-for list="{{pasos}}" as="p" hint-placeholder-count="3"><button role="tab" onClick="{{p.pick}}" style="{{p.est}}">{{p.t}}</button></sc-for>
+  </div>
+
+  <sc-if value="{{enAviso}}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #15181E; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.45"><b>Recordatorio · 9:45</b><br>Visita Ópticas Alcazaba Sierra a las 10:00. Recuerda grabar la reunión con el CRM (avisa antes a los asistentes).</div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; color: #5A6170">Cita de las 10:00 · visita</span>
+        <b style="font-family: 'Space Grotesk'; font-size: 20px">Ópticas Alcazaba Sierra</b>
+        <span style="font-size: 13px; color: #5A6170">Con Ana Romero · el cliente se toma de la cita</span>
+      </div>
+      <div style="background: #FDF0E6; color: #7A3A0C; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5">
+        <b>Antes de grabar, avisa a todos</b>
+        <span>«Para no perder detalles, voy a grabar la reunión. Solo se usa para el resumen y el audio se borra al transcribirlo. ¿Os parece bien?»</span>
+        <label style="display: flex; gap: 10px; align-items: flex-start; color: #15181E"><input type="checkbox" checked style="width: 20px; height: 20px; margin: 0"> Los participantes están informados y de acuerdo</label>
+      </div>
+      <button onClick="{{grabar}}" style="margin-top: auto; height: 64px; border: none; border-radius: 32px; background: #B42318; color: #FFFFFF; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF"></span>Grabar reunión</button>
+      <span style="font-size: 12px; color: #5A6170; text-align: center">Sigue grabando con la pantalla bloqueada · máximo 3 horas</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{enGrab}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+      <span style="margin-top: 24px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #B42318; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 50%; background: #B42318"></span>Grabando · Ópticas Alcazaba Sierra</span>
+      <b style="font-family: 'Space Grotesk'; font-size: 56px; font-variant-numeric: tabular-nums">24:13</b>
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 70px">
+        <sc-for list="{{onda}}" as="o" hint-placeholder-count="28"><span style="{{o}}"></span></sc-for>
+      </div>
+      <div style="width: 100%; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <b style="font-size: 14px">Marcar un momento</b>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E6EB; border-radius: 22px; background: #FFFFFF; font-size: 14px">Acuerdo</button>
+          <button style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E6EB; border-radius: 22px; background: #FFFFFF; font-size: 14px">Pendiente</button>
+          <button style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E6EB; border-radius: 22px; background: #FFFFFF; font-size: 14px">Precio</button>
+        </div>
+      </div>
+      <div style="margin-top: auto; width: 100%; display: grid; grid-template-columns: 1fr 2fr; gap: 10px">
+        <button style="height: 60px; border: 1px solid #E3E6EB; border-radius: 30px; background: #FFFFFF; font-size: 15px">Pausa</button>
+        <button onClick="{{parar}}" style="height: 60px; border: none; border-radius: 30px; background: #15181E; color: #FFFFFF; font-size: 16px; font-weight: 600">Terminar y resumir</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{enRev}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="font-size: 12px; color: #1E7B3A; background: #E6F4EA; border-radius: 8px; padding: 8px 10px">Audio borrado tras transcribir · nada se guarda hasta que confirmes</div>
+      <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+        <b style="font-size: 14px">Resumen</b>
+        <span style="font-size: 14px; line-height: 1.5">Necesitan 6 licencias anuales y formación del equipo, con un máximo de 7.500 €. Arranque en abril si lo aprueba dirección.</span>
+      </section>
+      <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <b style="font-size: 14px">Pendientes</b>
+        <sc-for list="{{pend}}" as="x" hint-placeholder-count="3">
+          <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" checked style="width: 20px; height: 20px; margin: 2px 0 0"><span style="flex: 1"><span style="display: block">{{x.t}}</span><span style="font-size: 12px; color: #5A6170">{{x.q}} · {{x.f}}</span></span></label>
+        </sc-for>
+      </section>
+      <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+        <b>Conclusiones y decisiones</b>
+        <span>Empezar en abril si dirección lo aprueba.</span>
+        <b style="margin-top: 6px">Próxima cita</b>
+        <span>Jueves 4 de marzo, 12:00 · se añadirá a la agenda</span>
+        <b style="margin-top: 6px">Importe hablado</b>
+        <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" style="width: 20px; height: 20px; margin: 0"> Actualizar la oportunidad a 7.500 €</label>
+      </section>
+      <section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <b>Enviar el resumen a los asistentes</b>
+        <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 20px; height: 20px; margin: 0"> Ana Romero · ana@opticasalcazaba.es</label>
+        <label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked style="width: 20px; height: 20px; margin: 0"> Jorge Sierra · jorge@opticasalcazaba.es</label>
+        <span style="font-size: 12px; color: #5A6170">Lleva acuerdos y próximos pasos; nunca la transcripción ni notas internas.</span>
+      </section>
+    </div>
+    <div style="flex-shrink: 0; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 10px 16px 24px; background: #FFFFFF; border-top: 1px solid #E3E6EB">
+      <button style="height: 52px; border: 1px solid #E3E6EB; border-radius: 12px; background: #FFFFFF; font-size: 15px">Descartar</button>
+      <button style="height: 52px; border: none; border-radius: 12px; background: #0275CC; color: #FFFFFF; font-size: 15px; font-weight: 600">Guardar en la ficha</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { paso: 0 }; }
+  renderVals() {
+    const p = this.state.paso;
+    const alt = [18, 30, 46, 26, 58, 40, 22, 64, 36, 50, 28, 44, 60, 32, 20, 52, 38, 66, 24, 48, 34, 56, 30, 42, 62, 26, 40, 22];
+    return {
+      pasos: ['Aviso', 'Grabando', 'Revisar'].map((t, i) => ({ t, pick: () => this.setState({ paso: i }),
+        est: `min-height: 36px; border: 0; border-radius: 7px; font-size: 13px; ${i === p ? 'background: #E1EEF9; color: #0275CC; font-weight: 600' : 'background: none; color: #5A6170'}` })),
+      enAviso: p === 0, enGrab: p === 1, enRev: p === 2,
+      grabar: () => this.setState({ paso: 1 }), parar: () => this.setState({ paso: 2 }),
+      onda: alt.map(h => `width: 5px; height: ${h}px; border-radius: 3px; background: #B42318; opacity: 0.85`),
+      pend: [{ t: 'Enviar la propuesta con las 6 licencias', q: 'Tú', f: 'viernes 5 mar' }, { t: 'Consultar con el director financiero', q: 'Cliente', f: 'sin fecha' }, { t: 'Preparar condiciones de formación', q: 'Tú', f: 'antes del jueves' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

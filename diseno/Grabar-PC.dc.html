@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Grabar reunión o videollamada (PC)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#15181E;background:#F5F6F8}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #F5F6F8; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <div style="margin: -24px -24px 0; height: 52px; background: #010A1A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px"><img src="/_blob/d311a67d8b2b649c8e444b8d6fae913c" alt="Comercial DNA" style="height: 34px; width: auto; display: block"><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #6DB5DD">Equipo Andalucía</span><span style="font-size: 9px; color: #8A909C">con tecnología Comercial DNA</span></span></div>
+  <div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk'; font-size: 28px; font-weight: 600">Grabar reunión</h1>
+    <p style="margin: 4px 0 0; font-size: 14px; color: #5A6170">Demo de producto · Distribuciones Sol · hoy 16:00 · Microsoft Teams</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <section aria-label="Grabación" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">1 · Qué grabar</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{modos}}" as="m" hint-placeholder-count="3">
+          <button onClick="{{m.pick}}" style="{{m.est}}"><b style="display: block; font-size: 14px">{{m.t}}</b><span style="font-size: 13px; color: #5A6170">{{m.d}}</span></button>
+        </sc-for>
+      </div>
+      <div style="padding: 12px; border-radius: 10px; background: #FDF0E6; color: #7A3A0C; font-size: 13px; line-height: 1.5">{{aviso}}</div>
+      <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 2px 0 0"> Participantes informados y de acuerdo</label>
+      <div style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 10px; background: #F5F6F8">
+        <span style="width: 12px; height: 12px; border-radius: 50%; background: #B42318"></span>
+        <b style="font-family: 'Space Grotesk'; font-size: 28px; font-variant-numeric: tabular-nums">38:02</b>
+        <span style="font-size: 13px; color: #5A6170; flex: 1">{{fuente}}</span>
+        <button style="min-height: 40px; padding: 0 14px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; font-size: 14px">Pausa</button>
+        <button style="min-height: 40px; padding: 0 14px; border: none; border-radius: 8px; background: #15181E; color: #FFFFFF; font-size: 14px; font-weight: 600">Terminar y resumir</button>
+      </div>
+      <div style="font-size: 12px; color: #5A6170">El audio se transcribe en servidores de la UE y se borra en cuanto hay transcripción. La transcripción se borra a los 90 días; queda el resumen que guardes.</div>
+    </section>
+
+    <section aria-label="Revisión" style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">2 · Revisa antes de guardar</h2>
+        <span style="padding: 3px 10px; border-radius: 999px; background: #E6F4EA; color: #1E7B3A; font-size: 12px; font-weight: 600">Audio borrado</span>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5A6170">Resumen
+        <textarea rows="3" style="font: inherit; font-size: 15px; color: #15181E; padding: 10px; border: 1px solid #E3E6EB; border-radius: 8px; resize: vertical">Interés en el plan de 12 licencias para las dos delegaciones. Piden integración con su ERP y una prueba de 30 días antes de decidir. Presupuesto aprobado hasta 14.000 €.</textarea>
+      </label>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <b style="font-size: 14px">Conclusiones</b>
+          <span style="font-size: 14px">Prueba de 30 días con 3 usuarios.</span>
+          <span style="font-size: 14px">La integración con el ERP es requisito.</span>
+          <b style="font-size: 14px; margin-top: 6px">Decisiones</b>
+          <span style="font-size: 14px">Siguen adelante con la prueba si el informe técnico es favorable.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <b style="font-size: 14px">Pendientes (se crean como tareas)</b>
+          <sc-for list="{{pend}}" as="x" hint-placeholder-count="4">
+            <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 2px 0 0"><span><span style="display: block">{{x.t}}</span><span style="font-size: 12px; color: #5A6170">{{x.q}} · {{x.f}}</span></span></label>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; padding-top: 10px; border-top: 1px solid #EEF0F3">
+        <span><b>Próxima cita:</b> martes 9, 11:00 · revisión técnica (a la agenda)</span>
+        <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px; margin: 0"> Actualizar la oportunidad a 14.000 €</label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #EEF0F3; font-size: 14px">
+        <b>Enviar el resumen a los asistentes del cliente</b>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px">
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 0"> Laura Sol · compras</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 0"> Iván Moreno · sistemas</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="width: 18px; height: 18px; margin: 0"> gerencia@distribucionessol.es (invitado)</label>
+        </div>
+        <span style="font-size: 12px; color: #5A6170">Con tu imagen corporativa: acuerdos, próximos pasos de ambas partes y la próxima reunión. Nunca la transcripción ni notas internas.</span>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <button style="min-height: 44px; padding: 0 18px; border: none; border-radius: 8px; background: #0275CC; color: #FFFFFF; font-size: 15px; font-weight: 600">Guardar y enviar resumen</button>
+        <button style="min-height: 44px; padding: 0 18px; border: 1px solid #E3E6EB; border-radius: 8px; background: #FFFFFF; font-size: 15px">Descartar</button>
+      </div>
+      <div style="font-size: 12px; color: #5A6170">Sin análisis de emociones ni de tono. Nada se guarda en la ficha hasta que pulses Guardar.</div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { m: 1 }; }
+  renderVals() {
+    const M = [
+      { t: 'Reunión presencial', d: 'Micrófono del ordenador', aviso: 'Avisa a todos al empezar: «Voy a grabar la reunión para el resumen; el audio se borra al transcribirlo».', f: 'Micrófono del ordenador' },
+      { t: 'Videollamada en el navegador', d: 'Pestaña de Meet, Teams o Zoom + tu micrófono', aviso: 'Al empezar se publica en el chat de la llamada: «Esta reunión se graba para el resumen del CRM». Elige la pestaña de la llamada cuando te lo pida el navegador.', f: 'Pestaña de Teams + micrófono' },
+      { t: 'Transcripción oficial de la plataforma', d: 'Meet, Teams o Zoom con la transcripción activada', aviso: 'La plataforma avisa a todos los participantes. El CRM importa la transcripción al terminar; no graba audio.', f: 'Transcripción de Teams' }
+    ];
+    const m = this.state.m;
+    return {
+      modos: M.map((x, i) => ({ t: x.t, d: x.d, pick: () => this.setState({ m: i }),
+        est: `text-align: left; padding: 12px; border-radius: 10px; background: ${i === m ? '#E1EEF9' : '#FFFFFF'}; border: ${i === m ? '2px solid #0275CC' : '1px solid #E3E6EB'}; display: flex; flex-direction: column; gap: 2px` })),
+      aviso: M[m].aviso, fuente: M[m].f,
+      pend: [{ t: 'Enviar documentación de la integración con el ERP', q: 'Tú', f: 'viernes 5' }, { t: 'Alta de 3 usuarios de prueba', q: 'Tú', f: 'lunes 8' }, { t: 'Informe técnico interno', q: 'Cliente', f: 'martes 9' }, { t: 'Preparar presupuesto de 12 licencias', q: 'Tú', f: 'tras la prueba' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

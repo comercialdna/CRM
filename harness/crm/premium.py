@@ -1272,3 +1272,226 @@ class PlaudMixin:
         for n in self.t["plaud_notes"].values():
             if n.get("transcripcion") and not n["purgada"] and now - n["recibido"] > RETENCION_TRANSCRIPCION_PLAUD:
                 n.update(transcripcion=None, purgada=now)  # queda el resumen revisado en la ficha
+
+
+# ---------------------------------------------------------------------------
+# Grabadora propia del CRM: «Grabar reunión» (voz en móvil y PC) y «Grabar videollamada» (PC: pestaña
+# de la llamada + micrófono, o transcripción oficial de Meet/Teams/Zoom). Transcripción en la UE,
+# resumen estructurado por la IA del CRM, revisión obligatoria del comercial.
+DURACION_MAX_GRABACION = timedelta(hours=3)
+RETENCION_TRANSCRIPCION = timedelta(days=90)
+MODOS_GRABACION = {"presencial": {"microfono"}, "videollamada": {"pestana", "plataforma"}}
+PLATAFORMAS_VIDEO = {"meet", "teams", "zoom"}
+DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+
+
+def _fecha_dicha(texto, hoy):
+    """«el viernes», «mañana», «el 15» → fecha (mismo criterio que el intérprete de WhatsApp)."""
+    t = texto.lower()
+    if "pasado mañana" in t:
+        return hoy + timedelta(days=2)
+    if "mañana" in t:
+        return hoy + timedelta(days=1)
+    for i, d in enumerate(DIAS_SEMANA):
+        if re.search(rf"\b{d}\b", t):
+            return hoy + timedelta(days=(i - hoy.weekday()) % 7 or 7)
+    m = re.search(r"\bel (\d{1,2})\b", t)
+    if m and 1 <= int(m.group(1)) <= 31:
+        n = int(m.group(1))
+        y, mo = (hoy.year, hoy.month) if n > hoy.day else ((hoy.year + (hoy.month == 12)), hoy.month % 12 + 1)
+        try:
+            return date(y, mo, n)
+        except ValueError:
+            return None
+    return None
+
+
+def extraer_reunion(segmentos, hoy, nombre_comercial):
+    """Extractor de referencia (en producción lo hace la IA con salida estructurada y el mismo esquema).
+    Nunca produce emociones, tono ni valoraciones de personas."""
+    from .interpreter import parse_amount
+    out = {"resumen": "", "conclusiones": [], "pendientes": [], "decisiones": [], "importes": [], "proximas_citas": []}
+    frases = []
+    for s in segmentos:
+        for f in re.split(r"(?<=[.!?])\s+", s["texto"].strip()):
+            if f:
+                frases.append((s.get("hablante", ""), f))
+    for hablante, f in frases:
+        low = f.lower()
+        es_comercial = hablante == "comercial" or hablante == nombre_comercial
+        if re.search(r"\b(acordamos|quedamos en|conclusi[oó]n|en resumen|de acuerdo en)\b", low):
+            out["conclusiones"].append(f)
+        if re.search(r"\b(decidimos|aprobad[oa]|vamos adelante|cerramos|confirmamos)\b", low):
+            out["decisiones"].append(f)
+        if re.search(r"\b(enviar[ée]|te env[ií]o|os env[ií]o|te mando|os mando|preparar[ée]|llamar[ée]|me encargo|me comprometo)\b", low):
+            out["pendientes"].append({"texto": f, "responsable": "comercial" if es_comercial else "cliente", "fecha": _fecha_dicha(low, hoy)})
+        elif re.search(r"\b(nos enviar[áa]is|nos mandar[áa]is|os enviaremos|te enviaremos|revisar[ée]mos|lo consulto|lo hablo con)\b", low):
+            out["pendientes"].append({"texto": f, "responsable": "cliente" if not es_comercial else "comercial", "fecha": _fecha_dicha(low, hoy)})
+        for m in re.finditer(r"([\d\.,]+)(?: ?(mil))? ?(?:euros|€)", low):
+            try:
+                out["importes"].append(parse_amount(m.group(1), m.group(2)))
+            except ValueError:
+                pass
+        if re.search(r"\b(nos vemos|reuni[oó]n|visita|llamada)\b.*\b(el|mañana|lunes|martes|miércoles|jueves|viernes)\b", low):
+            fd = _fecha_dicha(low, hoy)
+            if fd:
+                h = re.search(r"a las (\d{1,2})", low)
+                out["proximas_citas"].append({"texto": f, "fecha": fd, "hora": int(h.group(1)) if h else 10})
+    claves = out["conclusiones"][:2] + out["decisiones"][:1] + [p["texto"] for p in out["pendientes"][:2]]
+    out["resumen"] = " ".join(dict.fromkeys(claves)) or " ".join(f for _, f in frases[:3])
+    return out
+
+
+class GrabacionesMixin:
+    def start_recording(self, actor, modo, fuente, now, aviso_participantes, account_id=None, event_id=None, plataforma=None, asistentes_ids=None):
+        """Empieza una grabación. Sin aviso a los participantes no se graba (en videollamada, también mensaje en el chat)."""
+        from .model import CRMError
+        self.require(actor["tenant_id"], "llamadas")
+        if modo not in MODOS_GRABACION or fuente not in MODOS_GRABACION[modo]:
+            raise CRMError("Modo o fuente de grabación no válidos")
+        if fuente == "plataforma" and plataforma not in PLATAFORMAS_VIDEO:
+            raise CRMError("Plataforma de videollamada no soportada")
+        if not aviso_participantes:
+            raise CRMError("Antes de grabar hay que avisar a todos los participantes")
+        if any(r["user_id"] == actor["id"] and r["estado"] == "grabando" for r in self.t["recordings"].values()):
+            raise CRMError("Ya hay una grabación en curso")
+        ev = self.t["events"].get(event_id) if event_id else None
+        if ev and ev["user_id"] != actor["id"]:
+            raise CRMError("Esa cita no es tuya")
+        acc_id = account_id or (self.t["contacts"][ev["contact_id"]]["account_id"] if ev and ev.get("contact_id") else None)
+        if acc_id:
+            self.get_account(actor, acc_id)
+        asistentes = []  # asistentes del cliente: contacto de la cita, contactos añadidos e invitados externos por email
+        for cid in ([ev["contact_id"]] if ev and ev.get("contact_id") else []) + list(asistentes_ids or []):
+            k = self.t["contacts"].get(cid)
+            if k and k["tenant_id"] == actor["tenant_id"] and not any(a.get("contact_id") == cid for a in asistentes):
+                asistentes.append({"contact_id": cid, "nombre": k["nombre"]})
+        for inv in (ev.get("invitados", []) if ev else []):
+            if isinstance(inv["ref"], str) and "@" in inv["ref"] and not any(a.get("email") == inv["ref"] for a in asistentes):
+                asistentes.append({"contact_id": None, "nombre": inv["ref"], "email": inv["ref"]})
+        rec = self._new("recordings", tenant_id=actor["tenant_id"], user_id=actor["id"], modo=modo, fuente=fuente, plataforma=plataforma, asistentes=asistentes,
+                        account_id=acc_id, event_id=event_id, contact_id=ev.get("contact_id") if ev else None,
+                        inicio=now, fin=None, estado="grabando", audio=None, audio_borrado=None,
+                        transcripcion=None, extraccion=None, aviso={"participantes": True, "chat": modo == "videollamada", "ts": now})
+        self._audit(actor, f"grabacion_inicio:{modo}", "recordings", rec, now)
+        return rec
+
+    def stop_recording(self, actor, rec_id, now, audio_ref):
+        from .model import CRMError, PermissionDenied
+        r = self._get("recordings", rec_id)
+        if r["user_id"] != actor["id"]:
+            raise PermissionDenied("grabación de otra persona")
+        if r["estado"] != "grabando":
+            raise CRMError("No está grabando")
+        fin = min(now, r["inicio"] + DURACION_MAX_GRABACION)  # tope de duración: se corta sola
+        r.update(fin=fin, estado="transcribiendo", audio=audio_ref, duracion_s=int((fin - r["inicio"]).total_seconds()))
+        return r
+
+    def transcription_done(self, rec_id, segmentos, now):
+        """Llega la transcripción (servicio en la UE o transcripción oficial de la plataforma).
+        El audio se borra en ese momento; la IA prepara la propuesta estructurada."""
+        r = self._get("recordings", rec_id)
+        u = self.t["users"][r["user_id"]]
+        segs = [_sin_emociones(dict(s)) for s in segmentos]
+        hoy = self.local(r["tenant_id"], r["inicio"]).date()
+        r.update(transcripcion=segs, audio=None, audio_borrado=now, estado="pendiente_revision",
+                 extraccion=_sin_emociones(extraer_reunion(segs, hoy, u["nombre"])))
+        self._send(r["tenant_id"], u["id"], "push", "Resumen de la reunión listo para revisar", now, tipo="grabacion")
+        return r
+
+    def import_platform_transcript(self, actor, plataforma, event_id, segmentos, now, asistentes_ids=None):
+        """Videollamada de Meet/Teams/Zoom con transcripción oficial activada: se importa sin grabar audio en el CRM."""
+        r = self.start_recording(actor, "videollamada", "plataforma", now, aviso_participantes=True, event_id=event_id, plataforma=plataforma,
+                                 asistentes_ids=asistentes_ids)
+        r.update(fin=now, estado="transcribiendo", audio=None, duracion_s=None)
+        return self.transcription_done(r["id"], segmentos, now)
+
+    def meeting_summary_email(self, r, resumen):
+        """Resumen para los asistentes del cliente: lo acordado y los próximos pasos de ambas partes.
+        Nunca incluye notas internas, importes internos de la oportunidad ni la transcripción."""
+        ex = r["extraccion"]
+        u = self.t["users"][r["user_id"]]
+        loc = self.local(r["tenant_id"], r["inicio"])
+        partes = [f"Resumen de nuestra reunión del {loc:%d/%m/%Y}", "", resumen]
+        if ex["conclusiones"] or ex["decisiones"]:
+            partes += ["", "Acuerdos:"] + [f"- {x}" for x in dict.fromkeys(ex["conclusiones"] + ex["decisiones"])]
+        sel = r.get("pendientes_confirmados", ex["pendientes"])
+        if sel:
+            partes += ["", "Próximos pasos:"] + [f"- {p['texto']}" + (f" ({p['fecha']:%d/%m})" if p.get("fecha") else "") for p in sel]
+        if ex["proximas_citas"]:
+            c = ex["proximas_citas"][0]
+            partes += ["", f"Próxima reunión: {c['fecha']:%d/%m} a las {c['hora']}:00"]
+        partes += ["", "Si algo no refleja lo que hablamos, respóndenos a este correo y lo corregimos.", "", u["nombre"]]
+        return "\n".join(partes)
+
+    def confirm_recording(self, actor, rec_id, now, account_id=None, resumen=None, pendientes=None, crear_citas=True, aplicar_importe=None,
+                          enviar_resumen=True, destinatarios=None):
+        """Revisión del comercial: nada entra en la ficha hasta aquí. Pendientes propios → tareas; citas → agenda;
+        el importe solo se aplica a la oportunidad si el comercial lo elige."""
+        from .model import CRMError, PermissionDenied, STAGE_TYPE
+        r = self._get("recordings", rec_id)
+        if r["user_id"] != actor["id"]:
+            raise PermissionDenied("grabación de otra persona")
+        if r["estado"] != "pendiente_revision":
+            raise CRMError("No hay nada que revisar")
+        acc_id = account_id or r["account_id"]
+        if not acc_id:
+            raise CRMError("Elige el cliente de esta reunión")
+        ex = r["extraccion"]
+        texto = resumen if resumen is not None else ex["resumen"]
+        if ex["conclusiones"]:
+            texto += " · Conclusiones: " + " ".join(ex["conclusiones"])
+        act = self.log_activity(actor, "visita" if r["modo"] == "presencial" else "reunion_video", r["inicio"], account_id=acc_id,
+                                contact_id=r.get("contact_id"), origen="grabacion", resumen=texto)
+        sel = ex["pendientes"] if pendientes is None else [ex["pendientes"][i] for i in pendientes]
+        tareas = [self.create_task(actor, ("Cliente: " if p["responsable"] == "cliente" else "") + p["texto"],
+                                   p["fecha"] or (now + timedelta(days=2)).date(), now, account_id=acc_id, origen="grabacion")
+                  for p in sel]
+        citas = []
+        if crear_citas and self.has(actor["tenant_id"], "calendar"):
+            for c in ex["proximas_citas"]:
+                citas.append(self.create_event(actor, f"Seguimiento: {c['texto'][:60]}", datetime.combine(c["fecha"], time(c["hora"])), 60, now,
+                                               contact_id=r.get("contact_id"), origen="grabacion"))
+        if aplicar_importe is not None:
+            d = self._get("deals", aplicar_importe["deal_id"])
+            if d["account_id"] != acc_id or STAGE_TYPE[d["stage"]] != "abierta":
+                raise CRMError("Oportunidad no válida para este cliente")
+            d["importe"] = float(aplicar_importe["importe"])
+            self._audit(actor, "importe_desde_grabacion", "deals", d, now)
+        r.update(estado="incorporada", account_id=acc_id, activity_id=act["id"], tareas=[t["id"] for t in tareas],
+                 citas=[c["id"] for c in citas], revisado=now, pendientes_confirmados=sel)
+        # resumen a todos los asistentes del cliente (el comercial puede quitar destinatarios al revisar)
+        enviados = []
+        if enviar_resumen:
+            cuerpo = self.meeting_summary_email(r, resumen if resumen is not None else ex["resumen"])
+            for a in r.get("asistentes", []):
+                if destinatarios is not None and (a.get("contact_id") or a.get("email")) not in destinatarios:
+                    continue
+                k = self.t["contacts"].get(a["contact_id"]) if a.get("contact_id") else None
+                email = (k or {}).get("email") or a.get("email")
+                if not email or (k and k.get("suprimido")):
+                    continue
+                self.outbox.append({"tenant_id": r["tenant_id"], "user_id": None, "canal": "email", "tipo": "resumen_reunion",
+                                    "email": email, "ts": now, "ref": r["id"], "de": actor["id"],
+                                    "asunto": f"Resumen de la reunión · {self.t['accounts'][acc_id]['nombre']}", "texto": cuerpo})
+                enviados.append(email)
+            if enviados:
+                self.log_activity(actor, "email", now, account_id=acc_id, origen="grabacion",
+                                  resumen=f"Resumen de la reunión enviado a {len(enviados)} asistente(s)")
+        r["resumen_enviado_a"] = enviados
+        self._audit(actor, "grabacion_incorporada", "recordings", r, now)
+        return r
+
+    def discard_recording(self, actor, rec_id, now):
+        r = self._get("recordings", rec_id)
+        from .model import PermissionDenied
+        if r["user_id"] != actor["id"]:
+            raise PermissionDenied("grabación de otra persona")
+        r.update(estado="descartada", audio=None, transcripcion=None, extraccion=None, audio_borrado=r["audio_borrado"] or now)
+        self._audit(actor, "grabacion_descartada", "recordings", r, now)
+        return r
+
+    def _purge_meeting_recordings(self, now):
+        for r in self.t["recordings"].values():
+            if r.get("transcripcion") and r.get("fin") and now - r["fin"] > RETENCION_TRANSCRIPCION:
+                r.update(transcripcion=None, transcripcion_purgada=now)  # queda el resumen revisado en la ficha

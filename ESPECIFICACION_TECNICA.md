@@ -370,3 +370,30 @@ Plaud (grabadoras de voz con IA: Note, NotePin) transcribe y resume reuniones pr
 ### 19.2 Ahora (CRM funcional)
 - Botón «Nota de Plaud» en la ficha del cliente: se pega o se sube el resumen o la transcripción exportados desde la app de Plaud (.txt, .md, .json), la IA prepara resumen y compromisos sin emociones ni valoraciones, el comercial revisa y guarda. Exige marcar que se informó al cliente. La transcripción no se almacena.
 - Alternativa sin desarrollo para equipos que ya usan Plaud: su integración con Zapier puede enviar cada resumen a un webhook cuando exista el endpoint de producción.
+
+## 20. Grabadora propia: «Grabar reunión» y «Grabar videollamada» (v0.9.4)
+
+Sustituye la dependencia de dispositivos externos (Plaud queda como entrada opcional, sección 19).
+
+### 20.1 Flujo
+1. **Recordatorio de la agenda** (citas que no son tareas): «Recuerda grabar la reunión con el CRM (avisa antes a los asistentes)».
+2. **Aviso obligatorio** a los participantes antes de grabar (texto sugerido en pantalla); en videollamada, además, mensaje automático en el chat de la llamada. Sin aviso no se puede grabar.
+3. **Fuentes:** móvil → micrófono (app nativa: sigue grabando con la pantalla bloqueada); PC → micrófono (presencial), pestaña de la videollamada + micrófono (Chrome/Edge, `getDisplayMedia` con audio de pestaña), o transcripción oficial de Meet/Teams/Zoom (sin audio en el CRM; separa quién habla). Máximo 3 h; una grabación a la vez por persona.
+4. **Cliente y asistentes:** se toman de la cita (contacto, contactos añadidos e invitados externos por email); el comercial puede añadir o quitar.
+5. **Transcripción** en servidores de la UE; el audio se borra al recibirla.
+6. **Extracción estructurada** por la IA del CRM: resumen, conclusiones, decisiones, pendientes (quién: comercial o cliente; fecha), importes mencionados y próximas citas. Se eliminan campos de emoción, tono o sentimiento (Reglamento de IA, art. 5).
+7. **Revisión obligatoria** del comercial: edita el resumen, elige pendientes (→ tareas), confirma citas (→ agenda) y decide si actualiza el importe de la oportunidad. Nada entra en la ficha antes.
+8. **Resumen a los asistentes del cliente**: un email a cada uno (con la imagen de la empresa) con acuerdos, próximos pasos de ambas partes y la próxima reunión, y la invitación a corregir. Nunca la transcripción ni notas internas; no se envía a contactos que ejercieron la supresión. El envío queda en el historial.
+9. **Retención:** audio borrado al transcribir; transcripción a 90 días; queda el resumen revisado. La supresión RGPD de un contacto alcanza a sus grabaciones.
+
+### 20.2 Modelo y pruebas
+`start_recording`, `stop_recording`, `transcription_done`, `import_platform_transcript`, `confirm_recording` (con `destinatarios`), `discard_recording`, `meeting_summary_email`; extractor de referencia `extraer_reunion` (en producción, IA con el mismo esquema). Pruebas: `pruebas/test_grabaciones.py` (33 comprobaciones).
+
+### 20.3 Requisitos de producción
+- App nativa en móvil (iOS/Android) para grabar con la pantalla bloqueada; en PC, navegador (Chrome/Edge) para audio de pestaña.
+- Servicio de transcripción con alojamiento en la UE y contrato de encargado.
+- Conectores Meet (Workspace), Teams (Microsoft Graph) y Zoom para importar transcripciones oficiales.
+- Envío de email desde el dominio de la empresa cliente (SPF/DKIM).
+
+### 20.4 CRM funcional (ahora)
+La página no puede usar el micrófono (restricción del entorno), así que: la agenda recuerda grabar; «Nota de reunión» importa la transcripción o resumen (móvil, Plaud, Teams, Meet, Zoom: .txt, .md, .vtt, .json); la IA propone resumen, conclusiones y próximos pasos; tras guardar, ofrece enviar el resumen a los contactos del cliente con email.
