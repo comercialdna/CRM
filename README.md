@@ -9,6 +9,7 @@ Módulo CRM multiempresa de la plataforma Comercial DNA, con marca blanca para c
 | `ciclos/` | Informes de cada ciclo de pruebas (1–8) y resumen |
 | `prueba-6-meses/` | Prueba en vivo de 6 meses (Equipo Andalucía): estado final, registro y resultados |
 | `app/crm.html` | CRM funcional para PC y móvil (página de Claude con datos compartidos); `datos-iniciales.json`, configuración y equipo de partida |
+| `app/modo-local.js`, `app/vercel.json` | Versión de prueba pública (Vercel, directorio raíz `app`): fuera de Claude los datos se guardan en el navegador de cada visitante, con la demostración ya cargada; sin asistente de IA |
 | `diseno/` | Prototipo de pantallas (lienzo de diseño: `canvas.json` y un `.dc.html` por pantalla) |
 | `herramientas/panel-vivo/` | Panel en vivo usado durante la prueba de 6 meses |
 | `marcas/` | Logo de prueba de personalización |
