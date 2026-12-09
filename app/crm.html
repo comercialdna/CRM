@@ -105,7 +105,7 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .como{display:flex;flex-direction:column;gap:3px;font-size:11px;opacity:.9;margin:0 4px 8px}
 .como select{font-size:14px;padding:6px;border-radius:7px;border:0;color:#15181E;background:#fff}
 .modoMovil{display:none}
-.soyyo{margin:0 4px 8px}
+.soyyo{margin:0 4px 8px;color:#15181E;background:#fff;border-color:#fff;font-weight:600}
 @media(max-width:800px){
 .app{grid-template-columns:minmax(0,1fr)}
 .side{display:none}
@@ -144,7 +144,6 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 <nav class="bnav" id="bnav" aria-label="Navegación"></nav>
 <div id="dlg"></div>
 
-<script src="modo-local.js"></script>
 <script>
 {
 const ICO = {
@@ -212,8 +211,11 @@ async function traspaso(o, etapa){
 }
 function toast(t){ const el=document.createElement('div'); el.className='toast'; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),2800); }
 async function put(col, id, data){ try{ if(id) await S.db.collection(col).doc(id).set(data); else await S.db.collection(col).add(data); }catch(e){ toast(e.code==='quota_exceeded' ? 'Se ha llenado el espacio de datos: archiva registros antiguos.' : 'No se pudo guardar: ' + (e.message||e.code)); throw e; } }
-async function upd(col, id, data){ try{ await S.db.collection(col).doc(id).update(data); }catch(e){ toast('No se pudo guardar: ' + (e.message||e.code)); throw e; } }
-async function del(col, id){ try{ await S.db.collection(col).doc(id).delete(); }catch(e){ toast('No se pudo borrar'); } }
+const BASE = {}; const FILAS = {};
+const enBase = (col, id) => !!(BASE[col] && BASE[col][id]);
+function mezcla(col){ const k=KEY[col]; const b=BASE[col]||{}; const f=FILAS[col]||{}; const out=[]; for (const id in b) if(!(id in f)) out.push({id, ...b[id]}); for (const id in f) if(!f[id].borrado) out.push({id, ...f[id]}); S[k]=out; }
+async function upd(col, id, data){ try{ if(!(FILAS[col]||{})[id] && enBase(col,id)) await S.db.collection(col).doc(id).set({...BASE[col][id], ...data}); else await S.db.collection(col).doc(id).update(data); }catch(e){ toast('No se pudo guardar: ' + (e.message||e.code)); throw e; } }
+async function del(col, id){ try{ if(enBase(col,id)) await S.db.collection(col).doc(id).set({borrado:true}); else await S.db.collection(col).doc(id).delete(); }catch(e){ toast('No se pudo borrar'); } }
 const act = (tipo, clienteId, resumen, extra={}) => put('actividades', null, {tipo, clienteId, resumen, ownerId: yo()?.id || null, ts: new Date().toISOString(), ...extra});
 
 /* ---------- marca ---------- */
@@ -444,7 +446,7 @@ function vPre(id){
       ${ed?`<button class="btn s del" data-act="quitaLinea" data-i="${i}" aria-label="Quitar línea">×</button>`:'<span></span>'}
       <label class="small row" style="grid-column:1/-1;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" data-l="${i}" data-k="especial" ${l.especial?'checked':''} ${ed?'':'disabled'}> Descuento especial o temporal (lo autoriza tu superior directo)</label>
     </div>`).join('')}
-    <datalist id="catalogo">${(cfg().catalogo||[]).map(x=>`<option value="${h(x.nombre)}">`).join('')}</datalist>
+    <datalist id="catalogo">${((cfg().catalogo&&cfg().catalogo.length?cfg().catalogo:S.catalogoDemo)||[]).map(x=>`<option value="${h(x.nombre)}">`).join('')}</datalist>
     ${ed?'<div class="row"><button class="btn s" data-act="addLinea">Añadir línea</button></div>':''}
     <div class="row" style="justify-content:flex-end;gap:16px"><span class="num">Base ${eur2(pol.t.base)}</span><span class="num">IVA 21% ${eur2(pol.t.iva)}</span><b class="num">Total ${eur2(pol.t.total)}</b>${(p.lineas||[]).some(l=>+l.coste)?`<span class="num small">Margen ${Math.round(pol.t.margen*100)}%</span>`:''}</div>
     ${pol.mot.length && ed ? `<div class="alert"><b>Requiere valoración${pol.ap?' de '+h(pol.ap.nombre):''}:</b> ${h(pol.mot.join(' · '))}. No podrás enviarlo hasta que lo apruebe.</div>`:''}
@@ -508,14 +510,14 @@ function vAjustes(){
   </div><div class="small">Si el color de botones no se lee bien con texto blanco, el CRM lo oscurece automáticamente.</div><div class="row"><button class="btn p" data-act="guardarAj">Guardar</button></div></section>
   <section class="card"><h2>Niveles de decisión</h2><div class="small">Descuento máximo y importe máximo por rol. Por encima, el presupuesto sube a quien tenga nivel en la cadena de mando.</div>
    <div class="form">${['comercial','mando','director'].map(r=>{ const n=(c.niveles||{})[r]||{}; return `<label class="f">${r}: dto. máx %<input id="n_${r}_d" type="number" value="${h(n.dto??(r==='comercial'?10:r==='mando'?25:100))}"></label><label class="f">${r}: importe máx €<input id="n_${r}_i" type="number" value="${h(n.importe??(r==='comercial'?15000:r==='mando'?60000:1000000))}"></label>`; }).join('')}</div><div class="row"><button class="btn p" data-act="guardarNiv">Guardar niveles</button></div></section>
-  ${S.owner ? `<section class="card"><h2>Datos de demostración</h2><div class="small">Carga la simulación de 6 meses del Equipo Andalucía (clientes, contactos, oportunidades, actividad del último mes, agenda, presupuestos y catálogo), con las fechas desplazadas a hoy, para mostrar cómo funciona. Se pueden quitar después sin tocar los datos reales.</div><div class="row"><button class="btn p" data-act="cargarDemo">Cargar demostración</button><button class="btn" data-act="quitarDemo">Quitar demostración</button>${S.demoProg?`<span class="small">${h(S.demoProg)}</span>`:''}</div></section>` : ''}
+  ${S.owner ? `<section class="card"><h2>Datos de demostración</h2><div class="small">Muestra la simulación de 6 meses del Equipo Andalucía (clientes, contactos, oportunidades, actividad del último mes, agenda, presupuestos y catálogo) con las fechas desplazadas a hoy. Se lee del archivo de la simulación, así que es instantáneo; lo que cambies se guarda encima. Al quitarla quedan solo los datos reales.</div><div class="row">${cfg().demo?.activa ? '<span class="chip ok">Activa</span><button class="btn" data-act="quitarDemo">Quitar demostración</button>' : '<button class="btn p" data-act="cargarDemo">Mostrar demostración</button>'}${S.demoProg?`<span class="small">${h(S.demoProg)}</span>`:''}</div></section>` : ''}
   <section class="card"><h2>Tablero de equipo</h2><div class="small">Actívalo si en la empresa varias personas se reparten las fases de la venta. Asigna el papel de cada persona en la tabla de Equipo (botón Editar).</div><div class="form"><label class="f">Plantilla<select id="aTab"><option value="">Sin tablero (cada comercial lleva sus ventas)</option>${Object.entries(PLANTILLAS).map(([k,p])=>`<option value="${k}" ${c.tablero===k?'selected':''}>${p.nombre}: ${p.cols.map(x=>x[1]+' ('+ROLES_EQUIPO[x[2]].toLowerCase()+')').join(' → ')}</option>`).join('')}</select></label></div><div class="row"><button class="btn p" data-act="guardarTablero">Guardar</button>${c.tablero && !tableroActivo()?'<span class="small">Falta asignar al menos dos papeles distintos.</span>':''}</div></section>
   <section class="card"><div class="bar"><h2>Equipo</h2><button class="btn s" data-act="nuevoMiembro">Añadir persona</button></div><div class="scroll"><table><thead><tr><th>Nombre</th><th>Rol</th><th>Provincia</th><th>Responsable</th><th>Papel</th><th>Perfil DNA</th><th>Usuario</th><th></th></tr></thead><tbody>${S.eq.map(x=>`<tr><td>${h(x.nombre)}</td><td>${h(x.rol)}</td><td>${h(x.provincia||'')}</td><td>${h(x.managerId?nombre(x.managerId):'—')}</td><td>${h(ROLES_EQUIPO[x.rolEquipo]||'—')}</td><td>${h(x.arquetipo||'—')}</td><td>${x.uid?(x.uid===S.uid?'<span class="chip ok">Tú</span>':'<span class="chip">Vinculado</span>'):`<button class="btn s" data-act="soy" data-id="${h(x.id)}">Soy yo</button>`}</td><td><button class="btn s" data-act="editMiembro" data-id="${h(x.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></section>
   <section class="card"><h2>Instalar en el PC y en el móvil</h2><div class="small"><b>Móvil (iPhone):</b> abre este enlace en Safari › Compartir › Añadir a pantalla de inicio. <b>Android:</b> Chrome › menú › Añadir a pantalla de inicio. <b>PC:</b> en Chrome o Edge, menú › Guardar y compartir › Crear acceso directo (marca «Abrir como ventana»). También puedes fijarlo en tu barra lateral de Claude.</div></section>`;
 }
 
 const VR = {panel:vPanel, tablero:vTablero, inicio:vInicio, clientes:vClientes, embudo:vEmbudo, agenda:vAgenda, presupuestos:vPresupuestos, dictar:vDictar, equipo:vEquipo, ajustes:vAjustes};
-function banner(){ return S.demoProg && /^(Descargando|Cargando)/.test(S.demoProg) ? `<div class="note" id="demoBanner"><b>Preparando el CRM con la simulación del Equipo Andalucía.</b> <span>${h(S.demoProg)}</span></div>` : ''; }
+function banner(){ return S.cargandoDemo ? `<div class="note" id="demoBanner"><b>Cargando la simulación del Equipo Andalucía…</b></div>` : ''; }
 function render(){ const ks=vistasModo().map(x=>x[0]); if(!ks.includes(S.view)){ S.view=ks[0]; S.sel=null; try{ history.replaceState(null,'','#'+S.view); }catch(e){} } shell(); const f = VR[S.view] || vInicio; try{ document.getElementById('main').innerHTML = banner() + f(); }catch(e){ document.getElementById('main').innerHTML = `<div class="card"><h2>Algo ha fallado al mostrar esta pantalla</h2><p class="sub">${h(e.message)}</p></div>`; } }
 
 /* ---------- formularios ---------- */
@@ -565,22 +567,8 @@ const A = {
   async guardarAj(){ const f=document.getElementById('aLogo').files[0]; let logo = cfg().marca?.logo || ''; if(f){ const as = await claude.use('assets'); if(!as){ toast('No se pueden subir imágenes desde esta vista'); } else { try{ const r = await as.upload(f); logo = r.url; }catch(e){ toast('No se pudo subir el logo'); } } } const bot = legible(document.getElementById('aBot').value); await put('config','empresa',{...cfg(), empresa:document.getElementById('aEmp').value, modoVenta:document.getElementById('aModo').value, margenMinimo:+document.getElementById('aMar').value, marca:{...(cfg().marca||{}), cabecera:document.getElementById('aCab').value, boton:bot, logo}}); toast('Guardado'); },
   async guardarNiv(){ const n={}; ['comercial','mando','director'].forEach(r=>n[r]={dto:+document.getElementById(`n_${r}_d`).value, importe:+document.getElementById(`n_${r}_i`).value}); await put('config','empresa',{...cfg(), niveles:{...(cfg().niveles||{}), ...n}}); toast('Niveles guardados'); },
   nuevoMiembro(){ editarMiembro({}); },
-  async cargarDemo(){ if(S.demoProg && S.demoProg.startsWith('Cargando')) return; let demo; try{ S.demoProg='Descargando datos…'; render(); const r=await fetch('demo.json'); demo=await r.json(); }catch(e){ S.demoProg='No se pudo leer la demostración'; return render(); }
-    const dias = 7*Math.round((new Date(hoyISO()+'T12:00') - new Date(demo.d0+'T12:00'))/864e5/7); // semanas completas: cada cita conserva su día de la semana
-    const mueve = (v, local) => { if(!v) return v; const d=new Date(v.length<=10? v+'T12:00' : v); d.setDate(d.getDate()+dias); return v.length<=10 ? hoyISO2(d) : (local ? isoLocal(d) : d.toISOString()); };
-    const tareas=[];
-    for (const [id,c] of Object.entries(demo.clientes)) tareas.push(['clientes', id, {...c, creado:mueve(c.creado), demo:true}]);
-    for (const [id,o] of Object.entries(demo.oportunidades)) tareas.push(['oportunidades', id, {...o, historial:(o.historial||[]).map(([e,t])=>[e, mueve(t)]), cierre:mueve(o.cierre), creado:mueve(o.creado), demo:true}]);
-    for (const [id,a] of Object.entries(demo.actividades)) tareas.push(['actividades', id, {...a, ts:mueve(a.ts), demo:true}]);
-    for (const [id,e] of Object.entries(demo.agenda)) tareas.push(['agenda', id, {...e, inicio:mueve(e.inicio, true), demo:true}]);
-    for (const [id,p] of Object.entries(demo.presupuestos)) tareas.push(['presupuestos', id, {...p, creado:mueve(p.creado), enviado:mueve(p.enviado), demo:true}]);
-    let hechas=0, fallos=0; const total=tareas.length; S.demoProg=`Cargando 0 de ${total}…`; render();
-    const pinta = () => { S.demoProg=`Cargando ${hechas} de ${total}…`; const el=document.querySelector('#demoBanner span'); if(el) el.textContent=S.demoProg; };
-    const uno = async ([col,id,data]) => { for (let k=0;k<4;k++){ try{ await S.db.collection(col).doc(id).set(data); hechas++; return; }catch(e){ if(e.code==='quota_exceeded'){ fallos++; return; } await new Promise(r=>setTimeout(r, 800*(k+1))); } } fallos++; };
-    let i=0; await Promise.all([...Array(6)].map(async()=>{ while(i<tareas.length){ const t=tareas[i++]; await uno(t); if(hechas%50===0) pinta(); } }));
-    try{ await put('config','empresa',{...cfg(), catalogo: demo.catalogo, demo:{cargada:new Date().toISOString(), d0:demo.d0}}); }catch(e){}
-    S.demoProg = fallos ? `Cargados ${hechas} de ${total}; ${fallos} no se pudieron guardar. Pulsa de nuevo para completar.` : `Demostración cargada: ${hechas} registros.`; render(); },
-  async quitarDemo(){ const cols=[['clientes','cli'],['oportunidades','opp'],['actividades','act'],['agenda','ag'],['presupuestos','pre']]; let n=0; S.demoProg='Quitando la demostración…'; render(); for (const [col,k] of cols){ const ids=S[k].filter(x=>x.demo).map(x=>x.id); let i=0; await Promise.all([...Array(6)].map(async()=>{ while(i<ids.length){ const id=ids[i++]; try{ await S.db.collection(col).doc(id).delete(); n++; }catch(e){} } })); } S.demoProg=`Demostración quitada (${n} registros).`; render(); },
+  async cargarDemo(){ await put('config','empresa',{...cfg(), demo:{activa:true, desde:new Date().toISOString()}}); toast('Demostración activada'); },
+  async quitarDemo(){ await put('config','empresa',{...cfg(), demo:{activa:false}}); toast('Demostración desactivada: quedan solo tus datos'); },
   setModo(el){ S.modo=el.dataset.m; try{ localStorage.setItem('modoCRM', S.modo); }catch(e){} S.view = S.modo==='jefe' ? 'panel' : 'inicio'; S.sel=null; S.draft=null; S.agQuien=null; render(); scrollTo(0,0); },
   verComercial(el){ const m=S.eq.find(x=>x.id===el.dataset.id); openDlg(`<h2>${h(m.nombre)}</h2><div class="small">${codigo(m.id)} · ${h(m.provincia||'')} · ${h(m.arquetipo||'')}</div>${cardTwin(m, twin(m), false)}<div class="row"><button class="btn" data-act="comoComercial" data-id="${h(m.id)}" data-close="1">Ver su vista comercial</button><button class="btn" data-close="1">Cerrar</button></div>`); },
   comoComercial(el){ S.comoId=el.dataset.id; S.modo='comercial'; S.view='inicio'; S.sel=null; render(); scrollTo(0,0); },
@@ -644,7 +632,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const el=e.target;
-  if (el.dataset.l!=null && S.draft){ const l=S.draft.lineas[+el.dataset.l]; const k=el.dataset.k; l[k] = k==='especial'?el.checked : k==='concepto'?el.value : +el.value; if(k==='concepto'){ const p=(cfg().catalogo||[]).find(x=>x.nombre===el.value); if(p){ l.precio=p.precio; l.coste=p.coste||0; } } render(); }
+  if (el.dataset.l!=null && S.draft){ const l=S.draft.lineas[+el.dataset.l]; const k=el.dataset.k; l[k] = k==='especial'?el.checked : k==='concepto'?el.value : +el.value; if(k==='concepto'){ const p=((cfg().catalogo&&cfg().catalogo.length?cfg().catalogo:S.catalogoDemo)||[]).find(x=>x.nombre===el.value); if(p){ l.precio=p.precio; l.coste=p.coste||0; } } render(); }
   if (el.id==='filtroCom'){ S.filtroCom=el.value||null; render(); }
   if (el.id==='comoId'){ S.comoId=el.value||null; S.sel=null; S.draft=null; render(); }
   if (el.id==='agQuien'){ S.agQuien=el.value; render(); }
@@ -665,9 +653,27 @@ addEventListener('hashchange', ()=>{ closeDlg(); const v=location.hash.slice(1);
   claude.use('sample').then(s => { S.sample = s || false; if(S.view==='dictar') render(); });
   let t=null; const later = () => { clearTimeout(t); t=setTimeout(render, 60); };
   db.doc('config/empresa').onSnapshot(s => { S.cfg = s.exists ? s.data() : {}; later(); }, e => toast('Datos: ' + e.code));
-  const listos = new Set(); const auto = () => { if (S.autoDemo || !S.owner || listos.size < C.length + 1) return; S.autoDemo = true; if (!S.cli.length && !S.opp.length && !(cfg().demo && cfg().demo.cargada)) A.cargarDemo(); };
-  db.doc('config/empresa').onSnapshot(() => { listos.add('config'); setTimeout(auto, 300); }, () => {});
-  for (const c of C) db.collection(c).onSnapshot(s => { listos.add(c); setTimeout(auto, 300); S[KEY[c]] = s.docs.map(d => ({id:d.id, ...d.data()})); if (c==='presupuestos' && S.draft && S.draft.id){ /* refresca la vista abierta */ const f=S.pre.find(x=>x.id===S.draft.id); if(f && f.estado!==S.draft.estado) S.draft=null; } later(); }, e => toast('Datos: ' + e.code));
+  const demoOn = () => !S.cfg || !S.cfg.demo || S.cfg.demo.activa !== false; // por defecto, la demostración está activa
+  let demoCargada=false;
+  async function cargarBase(){
+    if (demoCargada) return; demoCargada=true; S.cargandoDemo=true; later();
+    try{
+      const demo = await (await fetch('demo.json')).json();
+      const dias = 7*Math.round((new Date(hoyISO()+'T12:00') - new Date(demo.d0+'T12:00'))/864e5/7); // semanas completas
+      const mueve = (v, local) => { if(!v) return v; const d=new Date(v.length<=10? v+'T12:00' : v); d.setDate(d.getDate()+dias); return v.length<=10 ? hoyISO2(d) : (local ? isoLocal(d) : d.toISOString()); };
+      const m = (o, f) => Object.fromEntries(Object.entries(o).map(([id,x]) => [id, {...f(x), demo:true}]));
+      BASE.clientes = m(demo.clientes, c=>({...c, creado:mueve(c.creado)}));
+      BASE.oportunidades = m(demo.oportunidades, o=>({...o, historial:(o.historial||[]).map(([e,t])=>[e, mueve(t)]), cierre:mueve(o.cierre), creado:mueve(o.creado)}));
+      BASE.actividades = m(demo.actividades, a=>({...a, ts:mueve(a.ts)}));
+      BASE.agenda = m(demo.agenda, e=>({...e, inicio:mueve(e.inicio, true)}));
+      BASE.presupuestos = m(demo.presupuestos, p=>({...p, creado:mueve(p.creado), enviado:mueve(p.enviado)}));
+      S.catalogoDemo = demo.catalogo;
+    }catch(e){ toast('No se pudo leer la simulación'); }
+    S.cargandoDemo=false; for (const c of C) mezcla(c); later();
+  }
+  function quitarBase(){ for (const k in BASE) delete BASE[k]; demoCargada=false; for (const c of C) mezcla(c); later(); }
+  db.doc('config/empresa').onSnapshot(s => { S.cfg = s.exists ? s.data() : {}; if (demoOn()) cargarBase(); else quitarBase(); }, () => {});
+  for (const c of C) db.collection(c).onSnapshot(s => { FILAS[c] = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); mezcla(c); if (c==='presupuestos' && S.draft && S.draft.id){ const f=S.pre.find(x=>x.id===S.draft.id); if(f && f.estado!==S.draft.estado) S.draft=null; } later(); }, e => toast('Datos: ' + e.code));
 })();
 }
 </script>
