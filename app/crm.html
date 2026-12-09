@@ -99,6 +99,12 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .mini{display:block;font-size:11px;line-height:1.25;border-left:3px solid;padding-left:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .punto{display:none}
 .bnav{display:none}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;margin:0 4px 6px;border-radius:9px;background:rgba(255,255,255,.1)}
+.modo button{border:0;border-radius:7px;background:none;color:inherit;font-size:12px;padding:7px 4px;min-height:34px;opacity:.8}
+.modo button[aria-pressed=true]{background:#fff;color:#010A1A;opacity:1;font-weight:600}
+.como{display:flex;flex-direction:column;gap:3px;font-size:11px;opacity:.9;margin:0 4px 8px}
+.como select{font-size:14px;padding:6px;border-radius:7px;border:0;color:#15181E;background:#fff}
+.modoMovil{display:none}
 @media(max-width:800px){
 .app{grid-template-columns:minmax(0,1fr)}
 .side{display:none}
@@ -107,6 +113,9 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .top b{font-family:'Space Grotesk'}
 .top span{font-size:11px;color:#6DB5DD}
 .main{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modoMovil{display:flex;flex-wrap:wrap;gap:8px;align-items:end;background:var(--cab);color:#fff;padding:0 16px 10px}
+.modoMovil .modo{flex:1 1 220px;margin:0}
+.modoMovil .como{flex:1 1 160px;margin:0}
 .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--sf);border-top:1px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
 .bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:6px 2px;min-height:48px}
 .bnav button[aria-current=page]{color:var(--acc);font-weight:600}
@@ -127,6 +136,7 @@ th{font-size:12px;color:var(--mut);font-weight:600}
   <aside class="side" id="side"></aside>
   <div>
     <header class="top" id="top"></header>
+    <div id="modoMovil" class="modoMovil"></div>
     <main class="main" id="main"><div class="card"><h2>Cargando el CRM…</h2><p class="sub">Conectando con los datos compartidos del equipo.</p></div></main>
   </div>
 </div>
@@ -143,6 +153,7 @@ const ICO = {
   presupuestos:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
   tablero:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',
   dictar:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  panel:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
   equipo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M14 20c.3-2.6 2-4 4-4s3.5 1.4 4 4"/>',
   ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
@@ -170,11 +181,15 @@ const S = { db:null, user:null, uid:null, owner:false, view:'inicio', sel:null, 
 const C = ['equipo','clientes','oportunidades','actividades','agenda','presupuestos','twin_decisiones','documentos'];
 const KEY = {documentos:'docs',twin_decisiones:'dec',equipo:'eq',clientes:'cli',oportunidades:'opp',actividades:'act',agenda:'ag',presupuestos:'pre'};
 
-const yo = () => S.eq.find(m => m.uid && m.uid === S.uid) || null;
-const rol = () => S.owner ? (yo()?.rol || 'admin') : (yo()?.rol || null);
-const esMando = () => ['director','admin','mando'].includes(rol());
+// Identidad real (cuenta vinculada) y persona que actúa según la vista elegida
+const yoReal = () => S.eq.find(m => m.uid && m.uid === S.uid) || null;
+const puedeJefe = () => S.owner || ['director','admin','mando'].includes(yoReal()?.rol);
+const modo = () => puedeJefe() ? (S.modo || 'jefe') : 'comercial';
+const yo = () => { const r = yoReal(); if (modo()==='jefe') return r; if (r && r.rol==='comercial') return r; return S.eq.find(m => m.id === S.comoId && m.rol==='comercial') || null; };
+const rol = () => modo()==='comercial' ? 'comercial' : (yoReal()?.rol || (S.owner ? 'admin' : null));
+const esMando = () => modo()==='jefe' && ['director','admin','mando'].includes(rol());
 const nombre = id => S.eq.find(m=>m.id===id)?.nombre || 'Sin asignar';
-const visible = (ownerId) => esMando() || !yo() || ownerId === yo().id;
+const visible = (ownerId) => esMando() || (!!yo() && ownerId === yo().id);
 const cfg = () => S.cfg || {};
 const codigo = id => { let x=2166136261; for (const ch of String(id)) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; } return 'C-' + x.toString(16).toUpperCase().slice(-5).padStart(5,'0'); };
 const nivel = m => { const n = cfg().niveles || {}; return (m && n[m.id]) || n[m?.rol] || (m?.rol==='comercial' ? {dto:10, importe:15000} : {dto:100, importe:1e12}); };
@@ -208,25 +223,61 @@ function marca(){
   const logo = m.logo ? `<img src="${h(m.logo)}" alt="${h(cfg().empresa||'Logo')}">` : `<b>${h(cfg().empresa || 'Comercial DNA')}</b>`;
   return logo;
 }
-const VIEWS = [['inicio','Hoy'],['clientes','Clientes'],['embudo','Embudo'],['agenda','Agenda'],['presupuestos','Presupuestos'],['tablero','Tablero'],['dictar','Dictar'],['equipo','Equipo y Twin'],['ajustes','Ajustes']];
+const VIEWS_COM = [['inicio','Hoy'],['clientes','Mis clientes'],['embudo','Mi embudo'],['agenda','Mi agenda'],['presupuestos','Presupuestos'],['tablero','Tablero'],['dictar','Dictar']];
+const VIEWS_JEFE = [['panel','Panel del equipo'],['clientes','Clientes'],['embudo','Embudo del equipo'],['agenda','Agenda del equipo'],['presupuestos','Valoraciones'],['tablero','Tablero'],['equipo','Equipo y Twin'],['ajustes','Ajustes']];
+const VIEWS = [...VIEWS_COM, ...VIEWS_JEFE];
+const vistasModo = () => (modo()==='jefe' ? VIEWS_JEFE : VIEWS_COM).filter(([k]) => k!=='tablero' || tableroActivo());
+function selModo(){
+  if (!puedeJefe()) return '';
+  const coms = S.eq.filter(m=>m.rol==='comercial');
+  return `<div class="modo" role="group" aria-label="Vista"><button data-act="setModo" data-m="comercial" aria-pressed="${modo()==='comercial'}">Comercial</button><button data-act="setModo" data-m="jefe" aria-pressed="${modo()==='jefe'}">Jefe de ventas</button></div>
+  ${modo()==='comercial' && !(yoReal()?.rol==='comercial') ? `<label class="como">Ver como<select id="comoId"><option value="">Elige comercial…</option>${coms.map(m=>`<option value="${h(m.id)}" ${m.id===S.comoId?'selected':''}>${h(m.nombre)}</option>`).join('')}</select></label>` : ''}`;
+}
 function shell(){
   const logo = marca();
-  const pend = S.pre.filter(p => p.estado==='pendiente_aprobacion' && p.aprobadorId === yo()?.id).length;
-  const vs = VIEWS.filter(([k]) => k!=='equipo' || esMando()).filter(([k]) => k!=='ajustes' || esMando() || S.owner).filter(([k]) => k!=='tablero' || tableroActivo());
-  document.getElementById('side').innerHTML = `<div class="logo">${logo}</div>` + vs.map(([k,t]) => `<button class="nav" data-go="${k}" ${S.view===k?'aria-current="page"':''}>${ico(k)}${t}${k==='presupuestos'&&pend?`<span class="badge">${pend}</span>`:''}</button>`).join('') + `<div class="yo">${yo()? h(yo().nombre) + ' · ' + h(yo().rol) : 'Sin perfil vinculado'}</div><div class="firma">con tecnología Comercial DNA</div>`;
-  document.getElementById('top').innerHTML = `${logo}<span>${h(yo()?.nombre || '')}</span>`;
-  const mv = [['inicio','Hoy'],['clientes','Clientes'],['dictar','Dictar'],['agenda','Agenda'],['mas','Más']];
-  document.getElementById('bnav').innerHTML = mv.map(([k,t]) => `<button data-go="${k}" ${S.view===k||(k==='mas'&&['embudo','presupuestos','tablero','equipo','ajustes'].includes(S.view))?'aria-current="page"':''}>${ico(k==='mas'?'embudo':k)}${t}</button>`).join('');
+  const pend = modo()==='jefe' ? S.pre.filter(p => p.estado==='pendiente_aprobacion' && p.aprobadorId === yoReal()?.id).length : 0;
+  const vs = vistasModo();
+  document.getElementById('side').innerHTML = `<div class="logo">${logo}</div>${selModo()}` + vs.map(([k,t]) => `<button class="nav" data-go="${k}" ${S.view===k?'aria-current="page"':''}>${ico(k)}${t}${k==='presupuestos'&&pend?`<span class="badge">${pend}</span>`:''}</button>`).join('') + `<div class="yo">${modo()==='jefe' ? 'Vista jefe de ventas' + (yoReal()?' · '+h(yoReal().nombre):'') : (yo()? 'Vista comercial · ' + h(yo().nombre) : 'Vista comercial · elige comercial')}</div><div class="firma">con tecnología Comercial DNA</div>`;
+  document.getElementById('top').innerHTML = `${logo}<span>${modo()==='jefe'?'Jefe de ventas':h(yo()?.nombre || 'Comercial')}</span>`;
+  document.getElementById('modoMovil').innerHTML = selModo();
+  const mv = modo()==='jefe' ? [['panel','Panel'],['clientes','Clientes'],['presupuestos','Valorar'],['agenda','Agenda'],['mas','Más']] : [['inicio','Hoy'],['clientes','Clientes'],['dictar','Dictar'],['agenda','Agenda'],['mas','Más']];
+  const enMas = vistasModo().map(x=>x[0]).filter(k=>!mv.some(m=>m[0]===k));
+  document.getElementById('bnav').innerHTML = mv.map(([k,t]) => `<button data-go="${k}" ${S.view===k||(k==='mas'&&enMas.includes(S.view))?'aria-current="page"':''}>${ico(k==='mas'?'embudo':k==='panel'?'equipo':k)}${t}</button>`).join('');
 }
 function go(v, sel=null){ if(v==='mas'){ return dialogMas(); } S.view=v; S.sel=sel; if(location.hash.slice(1)!==v) history.replaceState(null,'','#'+v); render(); scrollTo(0,0); }
 function dialogMas(){
-  const vs = VIEWS.filter(([k]) => ['embudo','presupuestos','tablero','equipo','ajustes'].includes(k) && (k!=='tablero' || tableroActivo())).filter(([k]) => (k!=='equipo' || esMando()) && (k!=='ajustes' || esMando() || S.owner));
+  const base = modo()==='jefe' ? ['panel','clientes','presupuestos','agenda'] : ['inicio','clientes','dictar','agenda'];
+  const vs = vistasModo().filter(([k]) => !base.includes(k));
   openDlg(`<h2>Más</h2><div class="list">${vs.map(([k,t]) => `<button class="it" data-go="${k}" data-close="1">${ico(k)}<span class="t"><b>${t}</b></span></button>`).join('')}</div><div class="small">con tecnología Comercial DNA</div><button class="btn" data-close="1">Cerrar</button>`);
 }
 function openDlg(html){ document.getElementById('dlg').innerHTML = `<div class="dlg" data-bg="1"><div role="dialog" aria-modal="true">${html}</div></div>`; }
 function closeDlg(){ document.getElementById('dlg').innerHTML=''; }
 
 /* ---------- vistas ---------- */
+function vPanel(){
+  const hoy=hoyISO(); const mes=hoy.slice(0,7); const l=lunes(new Date()); const fin=new Date(l); fin.setDate(l.getDate()+7);
+  const coms=S.eq.filter(m=>m.rol==='comercial');
+  const abiertas=S.opp.filter(o=>!['ganada','perdida'].includes(o.etapa));
+  const ganadoMes=S.opp.filter(o=>o.etapa==='ganada'&&(o.cierre||'').slice(0,7)===mes).reduce((a,o)=>a+(+o.importe||0),0);
+  const pond=abiertas.reduce((a,o)=>a+(+o.importe||0)*(PROB[o.etapa]||0),0);
+  const citasSem=S.ag.filter(e=>e.inicio&&e.tipo!=='tarea'&&!e.cancelado&&new Date(e.inicio)>=l&&new Date(e.inicio)<fin).length;
+  const val=S.pre.filter(p=>p.estado==='pendiente_aprobacion'&&p.aprobadorId===yoReal()?.id);
+  const desv=coms.filter(m=>twin(m).some(x=>x.bajo));
+  const atrasadas=S.ag.filter(e=>e.tipo==='tarea'&&!e.hecho&&(e.inicio||'').slice(0,10)<hoy).length;
+  const fila=m=>{ const os=S.opp.filter(o=>o.ownerId===m.id); const g=os.filter(o=>o.etapa==='ganada'&&(o.cierre||'').slice(0,7)===mes).reduce((a,o)=>a+(+o.importe||0),0); const cp=os.filter(o=>!['ganada','perdida'].includes(o.etapa)).reduce((a,o)=>a+(+o.importe||0)*(PROB[o.etapa]||0),0); const act7=S.act.filter(a=>a.ownerId===m.id&&Date.now()-new Date(a.ts).getTime()<7*864e5).length; const cs=S.ag.filter(e=>e.ownerId===m.id&&e.inicio&&e.tipo!=='tarea'&&new Date(e.inicio)>=l&&new Date(e.inicio)<fin).length; const tw=twin(m).some(x=>x.bajo);
+    return `<tr><td><button class="btn s" data-act="verComercial" data-id="${h(m.id)}">${codigo(m.id)}</button></td><td>${h(m.provincia||'')}</td><td class="num">${eur(g)}</td><td class="num">${eur(cp)}</td><td class="num">${cs}</td><td class="num">${act7}</td><td>${tw?'<span class="chip warn">Desviación</span>':'<span class="chip ok">En línea</span>'}</td></tr>`; };
+  return `<div class="bar"><div><h1>Panel del equipo</h1><div class="sub">${h(cfg().empresa||'')} · ${coms.length} comerciales · ${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</div></div><div class="row"><button class="btn" data-go="agenda">Agenda del equipo</button>${tableroActivo()?'<button class="btn" data-go="tablero">Tablero</button>':''}</div></div>
+  ${val.length?`<div class="alert"><b>${val.length} presupuesto${val.length>1?'s':''} esperando tu valoración.</b> <button class="btn s w" data-go="presupuestos">Valorar</button></div>`:''}
+  <div class="kpis">
+    <div class="kpi"><span>Ganado este mes</span><b>${eur(ganadoMes)}</b></div>
+    <div class="kpi"><span>Cartera ponderada</span><b>${eur(pond)}</b></div>
+    <div class="kpi"><span>Previsión 90 días</span><b>${eur(prevision(S.opp).total)}</b></div>
+    <div class="kpi"><span>Citas esta semana</span><b>${citasSem}</b></div>
+    <div class="kpi"><span>Twin con desviación</span><b>${desv.length}</b></div>
+    <div class="kpi"><span>Tareas atrasadas</span><b>${atrasadas}</b></div>
+  </div>
+  <section class="card"><div class="bar"><h2>Comerciales</h2><span class="small">Comparativa con códigos; pulsa uno para ver su ficha</span></div><div class="scroll"><table><thead><tr><th>Código</th><th>Provincia</th><th class="num">Ganado mes</th><th class="num">Cartera pond.</th><th class="num">Citas semana</th><th class="num">Actividad 7 días</th><th>Twin</th></tr></thead><tbody>${coms.map(fila).join('') || '<tr><td colspan="7" class="empty">Sin comerciales dados de alta.</td></tr>'}</tbody></table></div></section>`;
+}
 function vInicio(){
   const me = yo(); const hoy = hoyISO();
   const mias = S.ag.filter(e => visible(e.ownerId) && (e.inicio||'').slice(0,10)===hoy && !e.hecho).sort((a,b)=>a.inicio<b.inicio?-1:1);
@@ -236,8 +287,9 @@ function vInicio(){
   const pond = abiertas.reduce((s,o)=>s+(+o.importe||0)*(PROB[o.etapa]||0),0);
   const tw = me && me.rol==='comercial' ? twin(me) : null;
   const pendAprob = S.pre.filter(p => p.estado==='pendiente_aprobacion' && p.aprobadorId === me?.id);
-  return `<div class="bar"><div><h1>${saludo()}${me? ', ' + h(me.nombre.split(' ')[0]) : ''}</h1><div class="sub">${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</div></div><div class="row"><button class="btn p" data-go="dictar">${ico('dictar')} Dictar al CRM</button><button class="btn" data-act="nuevaCita">Nueva cita</button></div></div>
-  ${!me && S.eq.length ? `<div class="alert">Tu usuario aún no está vinculado a ningún miembro del equipo. ${S.owner ? 'Vincúlate en Ajustes › Equipo.' : 'Pide a tu responsable que te dé de alta, y luego elige tu nombre:'} ${!S.owner ? `<div class="row" style="margin-top:8px">${S.eq.filter(m=>!m.uid).map(m=>`<button class="btn s" data-act="soy" data-id="${h(m.id)}">Soy ${h(m.nombre)}</button>`).join('')}</div>`:''}</div>`:''}
+  return `<div class="bar"><div><h1>${saludo()}${me? ', ' + h(/^(Comercial|Director|Directora)\b/.test(me.nombre) ? me.nombre : me.nombre.split(' ')[0]) : ''}</h1><div class="sub">${new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</div></div><div class="row"><button class="btn p" data-go="dictar">${ico('dictar')} Dictar al CRM</button><button class="btn" data-act="nuevaCita">Nueva cita</button></div></div>
+  ${!me && puedeJefe() ? `<div class="note">Estás en la vista comercial. Elige arriba, en «Ver como», qué comercial quieres ver.</div>` : ''}
+  ${!me && !puedeJefe() && S.eq.length ? `<div class="alert">Tu usuario aún no está vinculado a ningún miembro del equipo. ${S.owner ? 'Vincúlate en Ajustes › Equipo.' : 'Pide a tu responsable que te dé de alta, y luego elige tu nombre:'} ${!S.owner ? `<div class="row" style="margin-top:8px">${S.eq.filter(m=>!m.uid).map(m=>`<button class="btn s" data-act="soy" data-id="${h(m.id)}">Soy ${h(m.nombre)}</button>`).join('')}</div>`:''}</div>`:''}
   ${pendAprob.length ? `<div class="alert"><b>${pendAprob.length} presupuesto${pendAprob.length>1?'s':''} esperando tu valoración.</b> <button class="btn s w" data-go="presupuestos">Revisar</button></div>`:''}
   <div class="kpis">
     <div class="kpi"><span>Citas hoy</span><b>${mias.length}</b></div>
@@ -264,9 +316,9 @@ function itemOpp(o){ const cli=S.cli.find(c=>c.id===o.clienteId); return `<butto
 function vClientes(){
   if (S.sel) return vFicha(S.sel);
   const q = (S.q||'').toLowerCase();
-  const cs = S.cli.filter(c => visible(c.ownerId)).filter(c => !q || (c.nombre+' '+(c.provincia||'')).toLowerCase().includes(q)).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  const cs = S.cli.filter(c => visible(c.ownerId)).filter(c => !esMando() || !S.filtroCom || c.ownerId===S.filtroCom).filter(c => !q || (c.nombre+' '+(c.provincia||'')).toLowerCase().includes(q)).sort((a,b)=>a.nombre.localeCompare(b.nombre));
   return `<div class="bar"><div><h1>Clientes</h1><div class="sub">${cs.length} ${esMando()?'en el equipo':'en tu cartera'}</div></div><button class="btn p" data-act="nuevoCli">Nuevo cliente</button></div>
-  <input class="in" id="q" type="search" placeholder="Buscar por nombre o provincia" value="${h(S.q||'')}" aria-label="Buscar clientes">
+  <div class="row" style="flex-wrap:nowrap"><input class="in" id="q" type="search" placeholder="Buscar por nombre o provincia" value="${h(S.q||'')}" aria-label="Buscar clientes">${esMando()?`<select class="in" id="filtroCom" style="max-width:220px" aria-label="Comercial"><option value="">Todos los comerciales</option>${S.eq.filter(m=>m.rol==='comercial').map(m=>`<option value="${h(m.id)}" ${S.filtroCom===m.id?'selected':''}>${h(m.nombre)}</option>`).join('')}</select>`:''}</div>
   <section class="card"><div class="list">${cs.map(c=>{ const ab=S.opp.filter(o=>o.clienteId===c.id&&!['ganada','perdida'].includes(o.etapa)); return `<button class="it" data-act="verCli" data-id="${h(c.id)}"><span class="t"><b>${h(c.nombre)}</b><span>${h(c.provincia||'')}${esMando()?' · '+h(nombre(c.ownerId)):''}${c.heredadoDe?' · heredado':''}</span></span>${ab.length?`<span class="chip">${ab.length} abierta${ab.length>1?'s':''}</span>`:''}</button>`; }).join('') || '<div class="empty">Aún no hay clientes. Crea el primero o díctalo.</div>'}</div></section>`;
 }
 function vFicha(id){
@@ -316,7 +368,7 @@ const vistaAg = () => S.vistaAg || yo()?.vistaAgenda || (()=>{ try{ return local
 const lunes = d => { const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
 const dISO = d => hoyISO2(d);
 const TIPO_COL = {visita:'var(--warn)', llamada:'var(--mut)', reunion:'var(--acc)', video:'var(--acc)', tarea:'var(--ok)'};
-function agFiltrados(){ const quien = S.agQuien || 'mia'; return S.ag.filter(e=>e.inicio && visible(e.ownerId) && !e.cancelado && (quien==='equipo' && esMando() ? true : quien!=='mia' && esMando() ? e.ownerId===quien : (!yo() || e.ownerId===yo().id))); }
+function agFiltrados(){ const quien = S.agQuien || (esMando() ? 'equipo' : 'mia'); return S.ag.filter(e=>e.inicio && visible(e.ownerId) && !e.cancelado && (quien==='equipo' && esMando() ? true : quien!=='mia' && esMando() ? e.ownerId===quien : (!yo() || e.ownerId===yo().id))); }
 function chipCita(e, corto){ const cli=S.cli.find(c=>c.id===e.clienteId); const hora=e.inicio&&e.inicio.length>10?e.inicio.slice(11,16):''; return `<button class="opp" data-act="verCita" data-id="${h(e.id)}" style="padding:6px 8px;gap:2px;border-left:4px solid ${TIPO_COL[e.tipo]||'var(--acc)'};${e.hecho?'opacity:.55;':''}"><span class="small num">${hora||'tarea'}${esMando()&&S.agQuien==='equipo'?' · '+h(nombre(e.ownerId)):''}</span><b style="font-size:13px;line-height:1.25">${h(e.titulo)}</b>${corto?'':`<span class="small">${h(cli?.nombre||'')}</span>`}</button>`; }
 function vAgenda(){
   const v = vistaAg(); const ref = new Date(S.agRef || hoyISO()+'T12:00'); const es = agFiltrados(); const hoy=hoyISO();
@@ -339,7 +391,7 @@ function vAgenda(){
     titulo = ref.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
     cuerpo = `<section class="card" style="padding:10px"><div class="mes">${['L','M','X','J','V','S','D'].map(d=>`<span class="small" style="text-align:center;font-weight:600">${d}</span>`).join('')}${celdas.slice(0,filas*7).map(x=>{ const d=dISO(x); const xs=porDia[d]||[]; const fuera=x.getMonth()!==ref.getMonth(); return `<button class="celda ${d===hoy?'hoy':''}" data-act="irDia" data-d="${d}" style="${fuera?'opacity:.45':''}" aria-label="${h(x.toLocaleDateString('es-ES',{day:'numeric',month:'long'}))}: ${xs.length} citas"><span class="num">${x.getDate()}</span>${xs.slice(0,2).map(e=>`<span class="mini" style="border-color:${TIPO_COL[e.tipo]||'var(--acc)'}">${h((e.inicio.length>10?e.inicio.slice(11,16)+' ':'')+e.titulo)}</span>`).join('')}${xs.length>2?`<span class="small">+${xs.length-2}</span>`:''}${xs.length?`<span class="punto">${xs.length}</span>`:''}</button>`; }).join('')}</div></section>`;
   }
-  const quien = esMando() ? `<label class="f" style="min-width:180px">Agenda de<select id="agQuien"><option value="mia" ${(!S.agQuien||S.agQuien==='mia')?'selected':''}>La mía</option><option value="equipo" ${S.agQuien==='equipo'?'selected':''}>Todo el equipo</option>${S.eq.filter(m=>m.id!==yo()?.id).map(m=>`<option value="${h(m.id)}" ${S.agQuien===m.id?'selected':''}>${h(m.nombre)}</option>`).join('')}</select></label>` : '';
+  const quien = esMando() ? `<label class="f" style="min-width:180px">Agenda de<select id="agQuien"><option value="equipo" ${(!S.agQuien||S.agQuien==='equipo')?'selected':''}>Todo el equipo</option><option value="mia" ${S.agQuien==='mia'?'selected':''}>La mía</option>${S.eq.filter(m=>m.id!==yo()?.id).map(m=>`<option value="${h(m.id)}" ${S.agQuien===m.id?'selected':''}>${h(m.nombre)}</option>`).join('')}</select></label>` : '';
   return `<div class="bar"><div><h1>Agenda</h1><div class="sub" style="text-transform:none">${h(titulo.charAt(0).toUpperCase()+titulo.slice(1))}</div></div><button class="btn p" data-act="nuevaCita">Nueva cita</button></div>
   <div class="row" style="justify-content:space-between">
     <div class="tabs" role="group" aria-label="Vista de la agenda">${VISTAS_AG.map(([k,t])=>`<button data-act="vistaAg" data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>
@@ -410,7 +462,7 @@ function twin(m){
   const lab = 21;
   const contactos = as.filter(a=>['llamada','email','whatsapp'].includes(a.tipo)).length / lab * 5;
   const visitas = as.filter(a=>a.tipo==='visita').length / lab * 21;
-  const props = S.opp.filter(o=>o.ownerId===m.id).map(o=>({o, t:(o.historial||[]).find(x=>x[0]==='propuesta')?.[1]})).filter(x=>x.t && new Date(x.t).getTime()>=Date.now()-60*864e5 && addLab(x.t,5) < new Date());
+  const props = S.opp.filter(o=>o.ownerId===m.id).map(o=>({o, t:(o.historial||[]).find(x=>x[0]==='propuesta')?.[1]})).filter(x=>x.t && new Date(x.t).getTime()>=Date.now()-30*864e5 && addLab(x.t,5) < new Date());
   const seg = props.length ? props.filter(x=>S.act.some(a=>a.clienteId===x.o.clienteId && a.ts>x.t && new Date(a.ts) <= addLab(x.t,5) && ['llamada','email','whatsapp','visita'].includes(a.tipo))).length/props.length*100 : null;
   const dias = new Set(S.act.filter(a=>a.ownerId===m.id).map(a=>a.ts.slice(0,10))).size;
   const ind = [['Contactos por semana', contactos, exp.contactos_semana, .25, dias>=10], ['Visitas al mes', visitas, exp.visitas_mes, .35, dias>=10], ['Seguimiento a 5 días (%)', seg, exp.seguimiento_pct, null, props.length>=5]];
@@ -454,13 +506,14 @@ function vAjustes(){
   </div><div class="small">Si el color de botones no se lee bien con texto blanco, el CRM lo oscurece automáticamente.</div><div class="row"><button class="btn p" data-act="guardarAj">Guardar</button></div></section>
   <section class="card"><h2>Niveles de decisión</h2><div class="small">Descuento máximo y importe máximo por rol. Por encima, el presupuesto sube a quien tenga nivel en la cadena de mando.</div>
    <div class="form">${['comercial','mando','director'].map(r=>{ const n=(c.niveles||{})[r]||{}; return `<label class="f">${r}: dto. máx %<input id="n_${r}_d" type="number" value="${h(n.dto??(r==='comercial'?10:r==='mando'?25:100))}"></label><label class="f">${r}: importe máx €<input id="n_${r}_i" type="number" value="${h(n.importe??(r==='comercial'?15000:r==='mando'?60000:1000000))}"></label>`; }).join('')}</div><div class="row"><button class="btn p" data-act="guardarNiv">Guardar niveles</button></div></section>
+  ${S.owner ? `<section class="card"><h2>Datos de demostración</h2><div class="small">Carga la simulación de 6 meses del Equipo Andalucía (clientes, contactos, oportunidades, actividad del último mes, agenda, presupuestos y catálogo), con las fechas desplazadas a hoy, para mostrar cómo funciona. Se pueden quitar después sin tocar los datos reales.</div><div class="row"><button class="btn p" data-act="cargarDemo">Cargar demostración</button><button class="btn" data-act="quitarDemo">Quitar demostración</button>${S.demoProg?`<span class="small">${h(S.demoProg)}</span>`:''}</div></section>` : ''}
   <section class="card"><h2>Tablero de equipo</h2><div class="small">Actívalo si en la empresa varias personas se reparten las fases de la venta. Asigna el papel de cada persona en la tabla de Equipo (botón Editar).</div><div class="form"><label class="f">Plantilla<select id="aTab"><option value="">Sin tablero (cada comercial lleva sus ventas)</option>${Object.entries(PLANTILLAS).map(([k,p])=>`<option value="${k}" ${c.tablero===k?'selected':''}>${p.nombre}: ${p.cols.map(x=>x[1]+' ('+ROLES_EQUIPO[x[2]].toLowerCase()+')').join(' → ')}</option>`).join('')}</select></label></div><div class="row"><button class="btn p" data-act="guardarTablero">Guardar</button>${c.tablero && !tableroActivo()?'<span class="small">Falta asignar al menos dos papeles distintos.</span>':''}</div></section>
   <section class="card"><div class="bar"><h2>Equipo</h2><button class="btn s" data-act="nuevoMiembro">Añadir persona</button></div><div class="scroll"><table><thead><tr><th>Nombre</th><th>Rol</th><th>Provincia</th><th>Responsable</th><th>Papel</th><th>Perfil DNA</th><th>Usuario</th><th></th></tr></thead><tbody>${S.eq.map(x=>`<tr><td>${h(x.nombre)}</td><td>${h(x.rol)}</td><td>${h(x.provincia||'')}</td><td>${h(x.managerId?nombre(x.managerId):'—')}</td><td>${h(ROLES_EQUIPO[x.rolEquipo]||'—')}</td><td>${h(x.arquetipo||'—')}</td><td>${x.uid?(x.uid===S.uid?'<span class="chip ok">Tú</span>':'<span class="chip">Vinculado</span>'):`<button class="btn s" data-act="soy" data-id="${h(x.id)}">Soy yo</button>`}</td><td><button class="btn s" data-act="editMiembro" data-id="${h(x.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div></section>
   <section class="card"><h2>Instalar en el PC y en el móvil</h2><div class="small"><b>Móvil (iPhone):</b> abre este enlace en Safari › Compartir › Añadir a pantalla de inicio. <b>Android:</b> Chrome › menú › Añadir a pantalla de inicio. <b>PC:</b> en Chrome o Edge, menú › Guardar y compartir › Crear acceso directo (marca «Abrir como ventana»). También puedes fijarlo en tu barra lateral de Claude.</div></section>`;
 }
 
-const VR = {tablero:vTablero, inicio:vInicio, clientes:vClientes, embudo:vEmbudo, agenda:vAgenda, presupuestos:vPresupuestos, dictar:vDictar, equipo:vEquipo, ajustes:vAjustes};
-function render(){ shell(); const f = VR[S.view] || vInicio; try{ document.getElementById('main').innerHTML = f(); }catch(e){ document.getElementById('main').innerHTML = `<div class="card"><h2>Algo ha fallado al mostrar esta pantalla</h2><p class="sub">${h(e.message)}</p></div>`; } }
+const VR = {panel:vPanel, tablero:vTablero, inicio:vInicio, clientes:vClientes, embudo:vEmbudo, agenda:vAgenda, presupuestos:vPresupuestos, dictar:vDictar, equipo:vEquipo, ajustes:vAjustes};
+function render(){ const ks=vistasModo().map(x=>x[0]); if(!ks.includes(S.view)){ S.view=ks[0]; S.sel=null; try{ history.replaceState(null,'','#'+S.view); }catch(e){} } shell(); const f = VR[S.view] || vInicio; try{ document.getElementById('main').innerHTML = f(); }catch(e){ document.getElementById('main').innerHTML = `<div class="card"><h2>Algo ha fallado al mostrar esta pantalla</h2><p class="sub">${h(e.message)}</p></div>`; } }
 
 /* ---------- formularios ---------- */
 function form(titulo, campos, onOk){
@@ -509,6 +562,25 @@ const A = {
   async guardarAj(){ const f=document.getElementById('aLogo').files[0]; let logo = cfg().marca?.logo || ''; if(f){ const as = await claude.use('assets'); if(!as){ toast('No se pueden subir imágenes desde esta vista'); } else { try{ const r = await as.upload(f); logo = r.url; }catch(e){ toast('No se pudo subir el logo'); } } } const bot = legible(document.getElementById('aBot').value); await put('config','empresa',{...cfg(), empresa:document.getElementById('aEmp').value, modoVenta:document.getElementById('aModo').value, margenMinimo:+document.getElementById('aMar').value, marca:{...(cfg().marca||{}), cabecera:document.getElementById('aCab').value, boton:bot, logo}}); toast('Guardado'); },
   async guardarNiv(){ const n={}; ['comercial','mando','director'].forEach(r=>n[r]={dto:+document.getElementById(`n_${r}_d`).value, importe:+document.getElementById(`n_${r}_i`).value}); await put('config','empresa',{...cfg(), niveles:{...(cfg().niveles||{}), ...n}}); toast('Niveles guardados'); },
   nuevoMiembro(){ editarMiembro({}); },
+  async cargarDemo(){ if(S.demoProg && S.demoProg.startsWith('Cargando')) return; let demo; try{ S.demoProg='Descargando datos…'; render(); const r=await fetch('demo.json'); demo=await r.json(); }catch(e){ S.demoProg='No se pudo leer la demostración'; return render(); }
+    const dias = 7*Math.round((new Date(hoyISO()+'T12:00') - new Date(demo.d0+'T12:00'))/864e5/7); // semanas completas: cada cita conserva su día de la semana
+    const mueve = (v, local) => { if(!v) return v; const d=new Date(v.length<=10? v+'T12:00' : v); d.setDate(d.getDate()+dias); return v.length<=10 ? hoyISO2(d) : (local ? isoLocal(d) : d.toISOString()); };
+    const tareas=[];
+    for (const [id,c] of Object.entries(demo.clientes)) tareas.push(['clientes', id, {...c, creado:mueve(c.creado), demo:true}]);
+    for (const [id,o] of Object.entries(demo.oportunidades)) tareas.push(['oportunidades', id, {...o, historial:(o.historial||[]).map(([e,t])=>[e, mueve(t)]), cierre:mueve(o.cierre), creado:mueve(o.creado), demo:true}]);
+    for (const [id,a] of Object.entries(demo.actividades)) tareas.push(['actividades', id, {...a, ts:mueve(a.ts), demo:true}]);
+    for (const [id,e] of Object.entries(demo.agenda)) tareas.push(['agenda', id, {...e, inicio:mueve(e.inicio, true), demo:true}]);
+    for (const [id,p] of Object.entries(demo.presupuestos)) tareas.push(['presupuestos', id, {...p, creado:mueve(p.creado), enviado:mueve(p.enviado), demo:true}]);
+    let hechas=0, fallos=0; const total=tareas.length; S.demoProg=`Cargando 0 de ${total}…`; render();
+    const pinta = () => { S.demoProg=`Cargando ${hechas} de ${total}…`; const el=[...document.querySelectorAll('.small')].find(x=>x.textContent.startsWith('Cargando')); if(el) el.textContent=S.demoProg; };
+    const uno = async ([col,id,data]) => { for (let k=0;k<4;k++){ try{ await S.db.collection(col).doc(id).set(data); hechas++; return; }catch(e){ if(e.code==='quota_exceeded'){ fallos++; return; } await new Promise(r=>setTimeout(r, 800*(k+1))); } } fallos++; };
+    let i=0; await Promise.all([...Array(6)].map(async()=>{ while(i<tareas.length){ const t=tareas[i++]; await uno(t); if(hechas%50===0) pinta(); } }));
+    try{ await put('config','empresa',{...cfg(), catalogo: demo.catalogo, demo:{cargada:new Date().toISOString(), d0:demo.d0}}); }catch(e){}
+    S.demoProg = fallos ? `Cargados ${hechas} de ${total}; ${fallos} no se pudieron guardar. Pulsa de nuevo para completar.` : `Demostración cargada: ${hechas} registros.`; render(); },
+  async quitarDemo(){ const cols=[['clientes','cli'],['oportunidades','opp'],['actividades','act'],['agenda','ag'],['presupuestos','pre']]; let n=0; S.demoProg='Quitando la demostración…'; render(); for (const [col,k] of cols){ const ids=S[k].filter(x=>x.demo).map(x=>x.id); let i=0; await Promise.all([...Array(6)].map(async()=>{ while(i<ids.length){ const id=ids[i++]; try{ await S.db.collection(col).doc(id).delete(); n++; }catch(e){} } })); } S.demoProg=`Demostración quitada (${n} registros).`; render(); },
+  setModo(el){ S.modo=el.dataset.m; try{ localStorage.setItem('modoCRM', S.modo); }catch(e){} S.view = S.modo==='jefe' ? 'panel' : 'inicio'; S.sel=null; S.draft=null; S.agQuien=null; render(); scrollTo(0,0); },
+  verComercial(el){ const m=S.eq.find(x=>x.id===el.dataset.id); openDlg(`<h2>${h(m.nombre)}</h2><div class="small">${codigo(m.id)} · ${h(m.provincia||'')} · ${h(m.arquetipo||'')}</div>${cardTwin(m, twin(m), false)}<div class="row"><button class="btn" data-act="comoComercial" data-id="${h(m.id)}" data-close="1">Ver su vista comercial</button><button class="btn" data-close="1">Cerrar</button></div>`); },
+  comoComercial(el){ S.comoId=el.dataset.id; S.modo='comercial'; S.view='inicio'; S.sel=null; render(); scrollTo(0,0); },
   async vistaAg(el){ S.vistaAg=el.dataset.v; try{ localStorage.setItem('vistaAgenda', el.dataset.v); }catch(e){} render(); if(yo()) { try{ await S.db.collection('equipo').doc(yo().id).update({vistaAgenda:el.dataset.v}); }catch(e){} } },
   agMover(el){ const n=+el.dataset.n; const v=vistaAg(); const r=new Date(S.agRef||hoyISO()+'T12:00'); if(v==='dia') r.setDate(r.getDate()+n); else if(v==='semana') r.setDate(r.getDate()+7*n); else { r.setDate(1); r.setMonth(r.getMonth()+n); } S.agRef=dISO(r)+'T12:00'; render(); },
   agHoy(){ S.agRef=null; render(); },
@@ -570,6 +642,8 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el=e.target;
   if (el.dataset.l!=null && S.draft){ const l=S.draft.lineas[+el.dataset.l]; const k=el.dataset.k; l[k] = k==='especial'?el.checked : k==='concepto'?el.value : +el.value; if(k==='concepto'){ const p=(cfg().catalogo||[]).find(x=>x.nombre===el.value); if(p){ l.precio=p.precio; l.coste=p.coste||0; } } render(); }
+  if (el.id==='filtroCom'){ S.filtroCom=el.value||null; render(); }
+  if (el.id==='comoId'){ S.comoId=el.value||null; S.sel=null; S.draft=null; render(); }
   if (el.id==='agQuien'){ S.agQuien=el.value; render(); }
   if (el.id==='pCli' && S.draft){ S.draft.clienteId=el.value; render(); }
 });
@@ -578,6 +652,7 @@ addEventListener('hashchange', ()=>{ closeDlg(); const v=location.hash.slice(1);
 /* ---------- arranque ---------- */
 (async () => {
   const v0 = location.hash.slice(1); if (VR[v0]) S.view = v0;
+  try{ S.modo = localStorage.getItem('modoCRM') || null; }catch(e){}
   const db = await claude.use('db');
   if (!db){ document.getElementById('main').innerHTML = '<div class="card"><h2>No se puede conectar con los datos</h2><p class="sub">Abre el CRM desde su enlace de Claude con tu cuenta de la organización.</p></div>'; return; }
   S.db = db;

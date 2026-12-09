@@ -413,3 +413,13 @@ La página no puede usar el micrófono (restricción del entorno), así que: la 
 - **Preferencia por usuario:** la vista elegida se guarda en el perfil de la persona y se aplica en todos sus dispositivos (PC y móvil); por defecto, semanal.
 - Colores por tipo (visita, llamada, reunión o videollamada, tarea); detalle de cada cita con acceso a la videollamada, «Hecho», ver cliente y el recordatorio de grabar.
 - **Mandos:** selector «Agenda de»: la mía, todo el equipo o una persona concreta.
+
+## 23. Vistas «Comercial» y «Jefe de ventas» y datos de demostración
+
+- **Dos vistas** con selector en la cabecera (solo para mandos y administración; un comercial solo tiene la suya):
+  - **Comercial:** Hoy, Mis clientes, Mi embudo, Mi agenda, Presupuestos, Tablero (si hay trabajo en equipo) y Dictar; solo los datos propios.
+  - **Jefe de ventas:** Panel del equipo (ganado del mes, cartera ponderada, previsión, citas de la semana, Twin con desviación, tareas atrasadas y comparativa por comercial con códigos), Clientes con filtro por comercial, Embudo y Agenda del equipo, Valoraciones, Tablero, Equipo y Twin, y Ajustes.
+  - El responsable puede entrar en la vista comercial «como» cualquier comercial (desde el selector o desde la ficha del Panel) para revisar exactamente lo que ve.
+  - La vista elegida se recuerda en el dispositivo.
+- **Datos de demostración:** `harness/exportar_demo.py` convierte la simulación de 6 meses del Equipo Andalucía en `app/demo.json` (827 clientes con contactos, 871 oportunidades, 2.406 actividades del último mes, 118 citas, 19 presupuestos y el catálogo). En Ajustes, «Cargar demostración» la importa desplazando las fechas en semanas completas hasta hoy (cada cita conserva su día de la semana); «Quitar demostración» la elimina sin tocar datos reales (marca `demo`).
+- El seguimiento a 5 días del Twin en la app usa la misma ventana de 30 días que el resto de indicadores.
