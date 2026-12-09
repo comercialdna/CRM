@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 from . import interpreter
 
 UTC = timezone.utc
-VERSION = "0.9.1"
+VERSION = "0.9.2"
 
 
 class CRMError(Exception):
@@ -459,6 +459,9 @@ class CRM:
             if cl["contact_id"] == contact_id:  # solo se anonimiza lo que existía
                 cl.update(grabacion=None, transcripcion=None, compromisos_propuestos=[],
                           resumen="[suprimido]" if cl.get("resumen") else None)
+        for n in self.t["plaud_notes"].values():  # grabaciones de Plaud de reuniones con esta persona
+            if n["tenant_id"] == tid and n.get("contact_id") == contact_id:
+                n.update(transcripcion=None, resumen="[suprimido]", purgada=n.get("purgada") or now)
         for r in self.t["handover_reports"].values():
             if r["tenant_id"] == tid:
                 for x in r["roadmap"]:
@@ -1412,6 +1415,8 @@ class CRM:
         if hasattr(self, "run_quote_followups"):
             self.run_quote_followups(now)
         self._purge_recordings(now)
+        if hasattr(self, "_purge_plaud"):
+            self._purge_plaud(now)
         for c in self.t["ai_commands"].values():
             if c["estado"] in ("pendiente", "aclaracion") and now - c["creado"] > CMD_TTL:
                 c["estado"] = "caducado"
@@ -1654,9 +1659,9 @@ class CRM:
                     self._send(tenant_id, s["responsable_id"], c, f"Informe {f} del Twin", now, tipo="informe")
 
 
-from .premium import CumplimientoMixin, FelicitacionesMixin, HandoverMixin, ImplantacionMixin, MarcaMixin, MigracionMixin, PremiumMixin, PresupuestosMixin  # noqa: E402
+from .premium import CumplimientoMixin, PlaudMixin, FelicitacionesMixin, HandoverMixin, ImplantacionMixin, MarcaMixin, MigracionMixin, PremiumMixin, PresupuestosMixin  # noqa: E402
 
-for _mx in (PremiumMixin, HandoverMixin, ImplantacionMixin, MigracionMixin, FelicitacionesMixin, PresupuestosMixin, MarcaMixin, CumplimientoMixin):
+for _mx in (PremiumMixin, HandoverMixin, ImplantacionMixin, MigracionMixin, FelicitacionesMixin, PresupuestosMixin, MarcaMixin, CumplimientoMixin, PlaudMixin):
     for _k, _v in _mx.__dict__.items():
         if not _k.startswith("__"):
             setattr(CRM, _k, _v)

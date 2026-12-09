@@ -350,3 +350,23 @@ Requisitos acordados en el hilo principal: el Twin y la selección son sistemas 
 3. ISO 27001: políticas, registro de accesos y de incidentes ya generados por el CRM, pentest.
 4. ISO 42001: gestión de riesgos del Twin, versiones, validación (8 años simulados por versión), supervisión humana.
 5. ISO 27701 y, si se vende al sector público, ENS.
+
+## 19. Integración con Plaud (v0.9.2)
+
+Plaud (grabadoras de voz con IA: Note, NotePin) transcribe y resume reuniones presenciales. El CRM las incorpora a la ficha del cliente.
+
+### 19.1 Producción (API de la plataforma de desarrolladores de Plaud)
+- Acceso a la API bajo solicitud a Plaud (Partner API: autenticación por client_id y clave; límite de 10 peticiones/minuto; región UE anunciada).
+- Webhook `audio_transcribe.completed` firmado (HMAC-SHA256 en `X-Signature`): el CRM verifica la firma, es idempotente ante reintentos y rechaza cuentas Plaud sin usuario activo.
+- Implantación: secreto del webhook y correspondencia cuenta Plaud → usuario del CRM (`plaud_connect`).
+- El cliente se deduce de la cita de la agenda que solapa con la grabación (±30 min); si no hay, el comercial lo elige.
+- Nada entra en la ficha sin revisión del comercial (`confirm_plaud_note`): confirma cliente, resumen y compromisos (se crean como tareas).
+- Obligatorio confirmar que se informó al cliente de la grabación; si no, se descarta todo el contenido.
+- Se eliminan del resumen todos los campos de emoción, tono o sentimiento (Reglamento de IA, art. 5).
+- Transcripción purgada a 90 días (queda el resumen revisado); la supresión RGPD de un contacto alcanza también a sus notas de Plaud.
+- Pendiente con Plaud: dónde almacena el audio (región UE), contrato de encargado/subencargado y transferencias internacionales.
+- Pruebas: `pruebas/test_plaud.py` (15 comprobaciones).
+
+### 19.2 Ahora (CRM funcional)
+- Botón «Nota de Plaud» en la ficha del cliente: se pega o se sube el resumen o la transcripción exportados desde la app de Plaud (.txt, .md, .json), la IA prepara resumen y compromisos sin emociones ni valoraciones, el comercial revisa y guarda. Exige marcar que se informó al cliente. La transcripción no se almacena.
+- Alternativa sin desarrollo para equipos que ya usan Plaud: su integración con Zapier puede enviar cada resumen a un webhook cuando exista el endpoint de producción.

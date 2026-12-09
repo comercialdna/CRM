@@ -1177,3 +1177,98 @@ class CumplimientoMixin:
                                              "cifrado en reposo y tránsito (infraestructura)", "copias y pruebas de restauración",
                                              "pentest anual", "DPO si procede", "revisión de convenios colectivos"],
         }
+
+
+# ---------------------------------------------------------------------------
+# Integración Plaud (grabadoras de voz con IA): la grabación de una visita o reunión llega como
+# resumen + transcripción por webhook firmado de la plataforma de desarrolladores de Plaud.
+# Principios: nada se guarda en la ficha sin que el comercial lo revise; aviso al cliente obligatorio;
+# nunca se guardan análisis de emoción, tono o sentimiento (Reglamento de IA, art. 5); la transcripción se purga.
+RETENCION_TRANSCRIPCION_PLAUD = timedelta(days=90)
+CAMPOS_PROHIBIDOS_PLAUD = ("sentiment", "sentimiento", "emotion", "emocion", "emoción", "tone", "tono", "mood", "animo", "ánimo")
+
+
+def _sin_emociones(obj):
+    """Quita cualquier campo de emoción, tono o sentimiento que traiga la plantilla de resumen."""
+    if isinstance(obj, dict):
+        return {k: _sin_emociones(v) for k, v in obj.items() if not any(p in k.lower() for p in CAMPOS_PROHIBIDOS_PLAUD)}
+    if isinstance(obj, list):
+        return [_sin_emociones(x) for x in obj]
+    return obj
+
+
+class PlaudMixin:
+    def plaud_connect(self, actor, webhook_secret, usuarios_plaud):
+        """Implantación: secreto del webhook y correspondencia cuenta Plaud → usuario del CRM."""
+        from .model import PermissionDenied
+        if actor["rol"] not in ("admin_empresa", "director", "implantador_nea"):
+            raise PermissionDenied("integración Plaud")
+        self.require(actor["tenant_id"], "llamadas")
+        self.t["tenants"][actor["tenant_id"]]["plaud"] = {"secreto": webhook_secret, "usuarios": dict(usuarios_plaud), "activo": True}
+        self._audit(actor, "plaud_conectado", "tenants", self.t["tenants"][actor["tenant_id"]], None)
+
+    def plaud_webhook(self, tenant_id, cuerpo: bytes, firma: str, now):
+        """Entrada del webhook (evento de transcripción completada). Verifica la firma HMAC-SHA256."""
+        import hmac, hashlib, json
+        from .model import CRMError
+        cfg = self.t["tenants"][tenant_id].get("plaud")
+        if not cfg or not cfg.get("activo"):
+            raise CRMError("Integración Plaud no activa")
+        esperada = hmac.new(cfg["secreto"].encode(), cuerpo, hashlib.sha256).hexdigest()
+        if not firma or not hmac.compare_digest(esperada, firma.split("=")[-1]):
+            raise CRMError("Firma de Plaud no válida")
+        ev = json.loads(cuerpo)
+        datos = ev.get("data", ev)
+        if self.t.get("plaud_notes") and any(n["plaud_id"] == datos.get("id") for n in self.t["plaud_notes"].values()):
+            return None  # reintento del mismo evento: idempotente
+        uid = cfg["usuarios"].get(datos.get("owner") or datos.get("user"))
+        user = self.t["users"].get(uid)
+        if not user or not user["activo"]:
+            raise CRMError("Grabación de una cuenta Plaud sin usuario activo del CRM")
+        inicio = datetime.fromisoformat(datos["start_time"].replace("Z", "+00:00"))
+        # cliente: la cita de su agenda que solapa con la grabación (±30 min)
+        cita = min((e for e in self.t["events"].values() if e["user_id"] == user["id"] and e.get("contact_id")
+                    and abs((e["inicio"] - inicio).total_seconds()) <= 1800),
+                   key=lambda e: abs((e["inicio"] - inicio).total_seconds()), default=None)
+        con = self.t["contacts"].get(cita["contact_id"]) if cita else None
+        resumen = _sin_emociones(datos.get("summary") or {})
+        nota = self._new("plaud_notes", tenant_id=tenant_id, user_id=user["id"], plaud_id=datos.get("id"), recibido=now,
+                         inicio=inicio, duracion_s=datos.get("duration"), contact_id=con["id"] if con else None,
+                         account_id=con["account_id"] if con else None, event_id=cita["id"] if cita else None,
+                         resumen=resumen, transcripcion=datos.get("transcript"), estado="pendiente_revision", purgada=None)
+        cli = self.t["accounts"][con["account_id"]]["nombre"] if con else "cliente sin identificar"
+        self._send(tenant_id, user["id"], "push", f"Nota de Plaud lista para revisar ({cli})", now, tipo="plaud")
+        return nota
+
+    def plaud_pending(self, actor):
+        return [n for n in self.t["plaud_notes"].values() if n["user_id"] == actor["id"] and n["estado"] == "pendiente_revision"]
+
+    def confirm_plaud_note(self, actor, nota_id, now, cliente_informado, account_id=None, resumen_editado=None, compromisos=None):
+        """El comercial revisa: confirma el cliente, que avisó de la grabación, y qué compromisos crea como tareas."""
+        from .model import CRMError, PermissionDenied
+        n = self._get("plaud_notes", nota_id)
+        if n["user_id"] != actor["id"]:
+            raise PermissionDenied("nota de otra persona")
+        if n["estado"] != "pendiente_revision":
+            raise CRMError("Nota ya revisada")
+        if not cliente_informado:
+            # sin aviso al cliente no se incorpora nada: se descarta el contenido
+            n.update(estado="descartada", resumen=None, transcripcion=None, purgada=now, motivo="cliente no informado")
+            self._audit(actor, "plaud_descartada", "plaud_notes", n, now)
+            return n
+        acc_id = account_id or n["account_id"]
+        if not acc_id:
+            raise CRMError("Elige el cliente de esta reunión")
+        texto = resumen_editado or (n["resumen"].get("text") if isinstance(n["resumen"], dict) else str(n["resumen"] or ""))
+        act = self.log_activity(actor, "visita", n["inicio"], account_id=acc_id, contact_id=n["contact_id"], origen="plaud", resumen=texto)
+        tareas = []
+        for c in (compromisos if compromisos is not None else (n["resumen"] or {}).get("action_items", [])):
+            tareas.append(self.create_task(actor, c, (now + timedelta(days=2)).date(), now, account_id=acc_id, origen="plaud"))
+        n.update(estado="incorporada", account_id=acc_id, activity_id=act["id"], tareas=[t["id"] for t in tareas], revisado=now)
+        self._audit(actor, "plaud_incorporada", "plaud_notes", n, now)
+        return n
+
+    def _purge_plaud(self, now):
+        for n in self.t["plaud_notes"].values():
+            if n.get("transcripcion") and not n["purgada"] and now - n["recibido"] > RETENCION_TRANSCRIPCION_PLAUD:
+                n.update(transcripcion=None, purgada=now)  # queda el resumen revisado en la ficha
