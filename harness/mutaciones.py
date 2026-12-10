@@ -1,4 +1,6 @@
 """Pruebas de mutación: se rompe a propósito una pieza del CRM y el arnés debe detectarlo."""
+import os
+import signal
 import sys
 from sim import Sim
 from crm import model as M
@@ -8,16 +10,44 @@ from decimal import Decimal
 BASE = None
 
 
+# Límite de tiempo por mutación (segundos). La simulación sin mutar tarda ~50 s;
+# si una mutación deja el simulador colgado, eso también es un defecto detectado.
+LIMITE_S = int(os.environ.get("MUT_LIMITE_S", "300"))
+
+
+class _Bloqueo(Exception):
+    pass
+
+
+def _alarma(signum, frame):
+    raise _Bloqueo()
+
+
 def mut(name, patches):
+    """Aplica la mutación, ejecuta el simulador y devuelve (nombre, detectada, ids).
+
+    Se cuenta como detectada si aparece una incidencia nueva no baja, si el
+    simulador se rompe con una excepción (SIM-EXCEPCION:<tipo>) o si no termina
+    dentro de LIMITE_S (SIM-BLOQUEO). Así un defecto que tumba o cuelga el CRM
+    queda informado en vez de parar el arnés.
+    """
     orig = [(o, a, getattr(o, a)) for o, a, _ in patches]
     for o, a, f in patches:
         setattr(o, a, f)
+    previo = signal.signal(signal.SIGALRM, _alarma)
+    signal.alarm(LIMITE_S)
     try:
         r = Sim(seed=12, ciclo=99).run()
+        ids = sorted({i["id"] for i in r["incidencias"] if i["severidad"] != "baja"} - BASE)
+    except _Bloqueo:
+        ids = [f"SIM-BLOQUEO (>{LIMITE_S} s)"]
+    except Exception as e:  # noqa: BLE001 — cualquier caída del simulador es un defecto detectado
+        ids = [f"SIM-EXCEPCION:{type(e).__name__}"]
     finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previo)
         for o, a, f in orig:
             setattr(o, a, f)
-    ids = sorted({i["id"] for i in r["incidencias"] if i["severidad"] != "baja"} - BASE)
     return name, bool(ids), ids
 
 o_sync, o_q, o_hp, o_add, o_conf = M.CRM.sync_offline, M.CRM.create_quote, M.CRM.hiring_profile, M.CRM.add_candidate, M.CRM.wa_confirm

@@ -18,7 +18,7 @@ Módulo CRM multiempresa de la plataforma Comercial DNA, con marca blanca para c
 ```
 cd harness
 python3 run.py <ciclo> [semilla]         # simula un año
-python3 mutaciones.py                    # pruebas de mutación
+python3 mutaciones.py                    # pruebas de mutación (MUT_LIMITE_S=300: si el simulador se cuelga o se rompe, cuenta como detectada)
 python3 twin_eval.py <semilla> conservadora   # validación del Twin
 python3 sim_vivo.py <salida> [semilla] [seg_por_hora]  # prueba en vivo
 ```
